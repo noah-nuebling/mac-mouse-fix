@@ -94,6 +94,7 @@ Tito lidé utratili mnohem víc, než je standardní cena, a pohostili mě **Neu
 
 **listopad 2026**
 
+- 🇯🇵&nbsp;Y&nbsp;Amano - "Thank you for guiding me to the unknown world of Mac OS. I'm feeling like I can do anything."
 - 🇬🇧&nbsp;Abd31At
 - 🇸🇬&nbsp;Xikang&nbsp;Tang
 - 🇷🇴&nbsp;Tudor - "Lifesaver app"
