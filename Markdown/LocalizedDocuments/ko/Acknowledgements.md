@@ -100,6 +100,7 @@ These people spent a lot more than the standard price and treated me to an **Inc
 
 **11월 2026**
 
+- 🇬🇧&nbsp;Abd31At
 - 🇸🇬&nbsp;Xikang&nbsp;Tang
 - 🇷🇴&nbsp;Tudor - "Lifesaver app"
 - 🇺🇸&nbsp;Tom&nbsp;Kazakov
