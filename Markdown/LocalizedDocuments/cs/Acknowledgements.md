@@ -92,6 +92,10 @@ Děkujeme za vaši podporu! :)
 
 Tito lidé utratili mnohem víc, než je standardní cena, a pohostili mě **Neuvěřitelným milkšejkem**. (A někteří mi dokonce zanechali zprávu) Díky za *cukrovou nálož*!
 
+**prosinec 2026**
+
+- 🇳🇴&nbsp;Øyvind&nbsp;Skattum&nbsp;Vesteng - "Great tool, invaluable for my sanity at work!"
+
 **listopad 2026**
 
 - 🇯🇵&nbsp;Y&nbsp;Amano - "Thank you for guiding me to the unknown world of Mac OS. I'm feeling like I can do anything."

@@ -92,6 +92,10 @@ Grazie per il vostro supporto! :)
 
 Queste persone hanno speso molto più del prezzo standard e mi hanno offerto un **Milkshake Incredibile**. (E alcune hanno persino lasciato un messaggio) Grazie per la *scarica di zuccheri*!
 
+**dicembre 2026**
+
+- 🇳🇴&nbsp;Øyvind&nbsp;Skattum&nbsp;Vesteng - "Great tool, invaluable for my sanity at work!"
+
 **novembre 2026**
 
 - 🇯🇵&nbsp;Y&nbsp;Amano - "Thank you for guiding me to the unknown world of Mac OS. I'm feeling like I can do anything."

@@ -93,6 +93,10 @@ Cám ơn bạn đã hỗ trợ! :)
 
 Những người đã đóng góp nhiều hơn cả giá thông thường và ủng hộ tôi **ly sữa lắc siêu xịn**.(Và một số tin nhắn để lại) Cám ơn vì đã *ủng hộ tôi hết mình*!
 
+**Tháng 12 2026**
+
+- 🇳🇴&nbsp;Øyvind&nbsp;Skattum&nbsp;Vesteng - "Great tool, invaluable for my sanity at work!"
+
 **Tháng 11 2026**
 
 - 🇯🇵&nbsp;Y&nbsp;Amano - "Thank you for guiding me to the unknown world of Mac OS. I'm feeling like I can do anything."

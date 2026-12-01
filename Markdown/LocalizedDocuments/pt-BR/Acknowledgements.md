@@ -94,6 +94,10 @@ Obrigado pelo apoio! :)
 
 Essas pessoas contribuíram com um valor bem acima do preço padrão e me presentearam com um milk-shake incrível. (E algumas ainda deixaram uma mensagem!) Obrigado pelo pico de açúcar! 😄
 
+**dezembro 2026**
+
+- 🇳🇴&nbsp;Øyvind&nbsp;Skattum&nbsp;Vesteng - "Great tool, invaluable for my sanity at work!"
+
 **novembro 2026**
 
 - 🇯🇵&nbsp;Y&nbsp;Amano - "Thank you for guiding me to the unknown world of Mac OS. I'm feeling like I can do anything."

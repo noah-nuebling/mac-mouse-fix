@@ -92,6 +92,10 @@ Takk for støtten! :)
 
 Disse menneskene brukte mye mer enn standardprisen og spanderte en **fantastisk milkshake** på meg. (Og noen la til og med igjen en beskjed) Takk for *sukkerrushet*!
 
+**desember 2026**
+
+- 🇳🇴&nbsp;Øyvind&nbsp;Skattum&nbsp;Vesteng - "Great tool, invaluable for my sanity at work!"
+
 **november 2026**
 
 - 🇯🇵&nbsp;Y&nbsp;Amano - "Thank you for guiding me to the unknown world of Mac OS. I'm feeling like I can do anything."

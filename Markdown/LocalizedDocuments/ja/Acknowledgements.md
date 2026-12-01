@@ -92,6 +92,10 @@ Mac Mouse Fixを世界中の人々に届けていただき、ありがとうご�
 標準価格を大幅に上回るご支援をいただき、**とびきりのミルクシェイク**をご馳走してくださった方々です。（温かいメッセージを添えてくださった方もいらっしゃいます）
 おかげさまで、*フルパワーで開発に励むことができます。*ありがとうございます！
 
+**12月 2026**
+
+- 🇳🇴&nbsp;Øyvind&nbsp;Skattum&nbsp;Vesteng - "Great tool, invaluable for my sanity at work!"
+
 **11月 2026**
 
 - 🇯🇵&nbsp;Y&nbsp;Amano - "Thank you for guiding me to the unknown world of Mac OS. I'm feeling like I can do anything."
