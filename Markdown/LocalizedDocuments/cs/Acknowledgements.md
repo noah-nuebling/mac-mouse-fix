@@ -94,6 +94,7 @@ Tito lidé utratili mnohem víc, než je standardní cena, a pohostili mě **Neu
 
 **prosinec 2026**
 
+- 🇨🇭&nbsp;Hoiuie&nbsp;Vooie
 - 🇬🇧&nbsp;Patrick&nbsp;Milano
 - 🇳🇴&nbsp;Øyvind&nbsp;Skattum&nbsp;Vesteng - "Great tool, invaluable for my sanity at work!"
 
