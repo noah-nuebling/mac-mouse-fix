@@ -96,6 +96,7 @@ Essas pessoas contribuíram com um valor bem acima do preço padrão e me presen
 
 **dezembro 2026**
 
+- 🇻🇳&nbsp;Nguyen&nbsp;Viet&nbsp;Anh
 - 🇦🇷&nbsp;Manocchia&nbsp;Rench
 - 🇨🇭&nbsp;Hoiuie&nbsp;Vooie
 - 🇬🇧&nbsp;Patrick&nbsp;Milano

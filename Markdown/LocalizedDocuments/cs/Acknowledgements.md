@@ -94,6 +94,7 @@ Tito lidé utratili mnohem víc, než je standardní cena, a pohostili mě **Neu
 
 **prosinec 2026**
 
+- 🇻🇳&nbsp;Nguyen&nbsp;Viet&nbsp;Anh
 - 🇦🇷&nbsp;Manocchia&nbsp;Rench
 - 🇨🇭&nbsp;Hoiuie&nbsp;Vooie
 - 🇬🇧&nbsp;Patrick&nbsp;Milano

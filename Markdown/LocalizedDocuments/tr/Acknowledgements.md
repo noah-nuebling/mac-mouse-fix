@@ -95,6 +95,7 @@ Bu kişiler standart fiyattan çok daha fazlasını harcayarak bana **muhteşem 
 
 **Aralık 2026**
 
+- 🇻🇳&nbsp;Nguyen&nbsp;Viet&nbsp;Anh
 - 🇦🇷&nbsp;Manocchia&nbsp;Rench
 - 🇨🇭&nbsp;Hoiuie&nbsp;Vooie
 - 🇬🇧&nbsp;Patrick&nbsp;Milano

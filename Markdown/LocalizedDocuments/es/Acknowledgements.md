@@ -94,6 +94,7 @@ Estas personas gastaron mucho más que el precio estándar y me invitaron un **B
 
 **diciembre 2026**
 
+- 🇻🇳&nbsp;Nguyen&nbsp;Viet&nbsp;Anh
 - 🇦🇷&nbsp;Manocchia&nbsp;Rench
 - 🇨🇭&nbsp;Hoiuie&nbsp;Vooie
 - 🇬🇧&nbsp;Patrick&nbsp;Milano
