@@ -94,6 +94,7 @@ Queste persone hanno speso molto più del prezzo standard e mi hanno offerto un 
 
 **dicembre 2026**
 
+- 🇦🇷&nbsp;Manocchia&nbsp;Rench
 - 🇨🇭&nbsp;Hoiuie&nbsp;Vooie
 - 🇬🇧&nbsp;Patrick&nbsp;Milano
 - 🇳🇴&nbsp;Øyvind&nbsp;Skattum&nbsp;Vesteng - "Great tool, invaluable for my sanity at work!"
