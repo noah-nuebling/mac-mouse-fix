@@ -193,6 +193,9 @@ static NSDictionary *sideButtonActions;
                             || isclassd(win, NSToolTipPanel)                        /// Seen on macOS 27.2 [Oct 2026]
                             || [win.frameAutosaveName isEqual: @"SUStatusFrame"]    /// Sparkle window
                             || [win.frameAutosaveName isEqual: @"SUUpdateAlert"]    /// Sparkle window
+                            || isclassd([win contentView], _NSCanvasBackgroundView)       /// `NSConstraintBasedLayoutVisualizeMutuallyExclusiveConstraints` purple window [Dec 2026]
+                            || isclassd([win contentView], _NSVisualizedConstraintsView)  /// `NSConstraintBasedLayoutVisualizeMutuallyExclusiveConstraints` other window window [Dec 2026]
+                            || isclassd(win, SPRoundedWindow)                        /// Seen on macOS 27.? [Dec 2026]. No idea what this is. 
                         );
                     }
                 }];
