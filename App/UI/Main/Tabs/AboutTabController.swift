@@ -35,8 +35,37 @@ class AboutTabController: NSViewController {
 
     private var trackingArea: NSTrackingArea? = nil
     
-    /// IBActions
+    /// Outlets for constraints we need to adjust/replace for RTL languages (Added for Arabic (ar) [Dec 2026])
+    ///     - These look like `"<linkCell.leading == 0.25 * linkRow.centerX>"`
+    ///     - The `0.25` on the center X isn't flipped properly by AppKit for RTL, so we need to do it manually.
+    ///     -  Every `linkRow` has 4 of these constraints: [Dec 2026]
+    ///         `Col1`: `leftLinkCell.leading   == 0.250 * linkRow.centerX`
+    ///         `Col2`: `leftLinkCell.trailing  == 1.000 * linkRow.centerX`
+    ///         `Col3`: `rightLinkCell.leading  == 1.125 * linkRow.centerX`
+    ///         `Col4`: `rightLinkCell.trailing == 1.750 * linkRow.centerX`
+    ///     - Solution: For RTL languages, we mirror the multipliers of these constraints around 1.000 on the number line [Dec 2026]
+    @IBOutlet var LTRCenterXConstraint_Row1_Col1: NSLayoutConstraint!
+    @IBOutlet var LTRCenterXConstraint_Row1_Col2: NSLayoutConstraint!
+    @IBOutlet var LTRCenterXConstraint_Row1_Col3: NSLayoutConstraint!
+    @IBOutlet var LTRCenterXConstraint_Row1_Col4: NSLayoutConstraint!
     
+    @IBOutlet var LTRCenterXConstraint_Row2_Col1: NSLayoutConstraint!
+    @IBOutlet var LTRCenterXConstraint_Row2_Col2: NSLayoutConstraint!
+    @IBOutlet var LTRCenterXConstraint_Row2_Col3: NSLayoutConstraint!
+    @IBOutlet var LTRCenterXConstraint_Row2_Col4: NSLayoutConstraint!
+    
+    @IBOutlet var LTRCenterXConstraint_Row3_Col1: NSLayoutConstraint!
+    @IBOutlet var LTRCenterXConstraint_Row3_Col2: NSLayoutConstraint!
+    @IBOutlet var LTRCenterXConstraint_Row3_Col3: NSLayoutConstraint!
+    @IBOutlet var LTRCenterXConstraint_Row3_Col4: NSLayoutConstraint!
+    
+    @IBOutlet var LTRCenterXConstraint_Row4_Col1: NSLayoutConstraint!
+    @IBOutlet var LTRCenterXConstraint_Row4_Col2: NSLayoutConstraint!
+    @IBOutlet var LTRCenterXConstraint_Row4_Col3: NSLayoutConstraint!
+    @IBOutlet var LTRCenterXConstraint_Row4_Col4: NSLayoutConstraint!
+    
+    
+    /// IBActions
     @IBAction func sendEmail(_ sender: Any) {
         
         /// Create alert
@@ -81,7 +110,6 @@ class AboutTabController: NSViewController {
         super.viewDidLoad()
         
         /// Store self in MainAppState for global access
-        
         MainAppState.shared.aboutTabController = self
         
         // TODO: Links to Acknowledgements, Readme and Website should probably be localized.
@@ -112,19 +140,72 @@ class AboutTabController: NSViewController {
         ///     - Not using the completionHandler of `Licensing.licensingState` here since it's asynchronous. However, calling `licensingState()` will update isLicensed and then the UI will update. We could also have separated ConfigValue for the daysOfUse config value, but I don't think it'll be noticable if that doesn't update totally correctl
         ///         - Update: Oct 2024: This is totally outdated and I don't know what it means anymore.
         
-        /// Get cache
-        let (cachedLicenseConfig, cachedLicenseState, cachedTrialState) = License.checkLicenseAndTrial_Preliminary()
-        
-        /// Step 1: Set UI to cache
-        if cachedLicenseState.isLicensed {
-            updateUI_WithIsLicensedTrue(licenseState: cachedLicenseState) /// Don't dispatch to main here bc this should already be running on main (?)
-        } else {
-            updateUI_WithIsLicensedFalse(licenseConfig: cachedLicenseConfig, trialState: cachedTrialState)
+        do {
+            /// Get cache
+            let (cachedLicenseConfig, cachedLicenseState, cachedTrialState) = License.checkLicenseAndTrial_Preliminary()
+            
+            /// Step 1: Set UI to cache
+            if cachedLicenseState.isLicensed {
+                updateUI_WithIsLicensedTrue(licenseState: cachedLicenseState) /// Don't dispatch to main here bc this should already be running on main (?)
+            } else {
+                updateUI_WithIsLicensedFalse(licenseConfig: cachedLicenseConfig, trialState: cachedTrialState)
+            }
+            
+            /// 2. Get real values and update UI again
+            //updateUIToCurrentLicense()
         }
         
-        /// 2. Get real values and update UI again
-//        updateUIToCurrentLicense()
-        
+        /// Flip constraints for RTL languages (Arabic/ar) (See where the `LTRCenterXConstraint_...` constants are declared for more info) [Dec 2026]
+        if self.view.userInterfaceLayoutDirection == .rightToLeft {
+            for c in [
+                LTRCenterXConstraint_Row1_Col1,
+                LTRCenterXConstraint_Row1_Col2,
+                LTRCenterXConstraint_Row1_Col3,
+                LTRCenterXConstraint_Row1_Col4,
+                
+                LTRCenterXConstraint_Row2_Col1,
+                LTRCenterXConstraint_Row2_Col2,
+                LTRCenterXConstraint_Row2_Col3,
+                LTRCenterXConstraint_Row2_Col4,
+                
+                LTRCenterXConstraint_Row3_Col1,
+                LTRCenterXConstraint_Row3_Col2,
+                LTRCenterXConstraint_Row3_Col3,
+                LTRCenterXConstraint_Row3_Col4,
+                
+                LTRCenterXConstraint_Row4_Col1,
+                LTRCenterXConstraint_Row4_Col2,
+                LTRCenterXConstraint_Row4_Col3,
+                LTRCenterXConstraint_Row4_Col4
+            ] {
+                
+                /// No clue why you have to do this
+                guard let c else { fatalError() }
+                
+                /// Validate
+                assert(c.constant == 0) /// Otherwise this would also need mirroring [Dec 2026]
+                
+                /// Copy `c` with new mirrored multiplier that will work for RTL
+                let d = NSLayoutConstraint(
+                    item:       c.firstItem as Any,
+                    attribute:  c.firstAttribute,
+                    relatedBy:  c.relation,
+                    toItem:     c.secondItem,
+                    attribute:  c.secondAttribute,
+                    multiplier: 2 - c.multiplier, /// Mirror the multiplier along the 1.00 point on the number line. See explanations above [Dec 2026]
+                    constant:   0)
+                
+                /// Copy stuff that's not part of the constraint initializer
+                d.priority = c.priority;
+                d.identifier = c.identifier;
+                
+                /// Deactivate `c`
+                c.isActive = false; /// These are retained by our strong outlets which is unnecessary but doesn't matter [Dec 2026]
+                
+                /// Activate `d`
+                d.isActive = true; /// These are now retained by the view-hierarchy [Dec 2026]
+            }
+        }
     }
     
     /// Did appear

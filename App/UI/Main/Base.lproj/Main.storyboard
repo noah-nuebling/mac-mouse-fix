@@ -2625,6 +2625,22 @@ Also see CFBundleName in InfoPlist.xcstrings.</string>
                         <fragment content="Toolbar &gt; About Tab Title"/>
                     </attributedString>
                     <connections>
+                        <outlet property="LTRCenterXConstraint_Row1_Col1" destination="rzD-da-iKx" id="5dD-1H-UMm"/>
+                        <outlet property="LTRCenterXConstraint_Row1_Col2" destination="9si-za-ITs" id="eY5-xp-RUe"/>
+                        <outlet property="LTRCenterXConstraint_Row1_Col3" destination="IjC-VB-iY9" id="KOQ-Dg-WZ4"/>
+                        <outlet property="LTRCenterXConstraint_Row1_Col4" destination="WDw-0h-kWE" id="TLT-nQ-m6h"/>
+                        <outlet property="LTRCenterXConstraint_Row2_Col1" destination="IT2-ks-oRf" id="fDG-I3-EBf"/>
+                        <outlet property="LTRCenterXConstraint_Row2_Col2" destination="Ix4-SL-I7f" id="q4O-ov-n3r"/>
+                        <outlet property="LTRCenterXConstraint_Row2_Col3" destination="fNG-Mi-Rjy" id="Ims-Td-8qM"/>
+                        <outlet property="LTRCenterXConstraint_Row2_Col4" destination="BLX-yR-BfO" id="a4t-p8-Ruv"/>
+                        <outlet property="LTRCenterXConstraint_Row3_Col1" destination="kDr-ry-Ylv" id="qeL-X4-lvN"/>
+                        <outlet property="LTRCenterXConstraint_Row3_Col2" destination="NxX-kC-Kmm" id="Xvt-CS-taG"/>
+                        <outlet property="LTRCenterXConstraint_Row3_Col3" destination="Lwo-eg-lF5" id="hJu-Gt-VHu"/>
+                        <outlet property="LTRCenterXConstraint_Row3_Col4" destination="ceT-Je-3Lu" id="D36-EB-poa"/>
+                        <outlet property="LTRCenterXConstraint_Row4_Col1" destination="PUE-nE-acc" id="EfP-gD-Rg4"/>
+                        <outlet property="LTRCenterXConstraint_Row4_Col2" destination="A9P-JA-XrM" id="9jc-kw-cAh"/>
+                        <outlet property="LTRCenterXConstraint_Row4_Col3" destination="4HE-hd-ZBV" id="5Ft-Mu-VBH"/>
+                        <outlet property="LTRCenterXConstraint_Row4_Col4" destination="Omc-xB-uZP" id="JNy-Ex-JqY"/>
                         <outlet property="moneyCell" destination="15g-eT-Sq8" id="zZ1-w3-fe4"/>
                         <outlet property="moneyCellImage" destination="dnN-4Q-oW6" id="Wfc-ft-E3q"/>
                         <outlet property="moneyCellLink" destination="X0k-mF-gia" id="Rnt-tA-JLe"/>
