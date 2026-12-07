@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.Cocoa.XIB" version="3.0" toolsVersion="24412" targetRuntime="MacOSX.Cocoa" propertyAccessControl="none" useAutolayout="YES" customObjectInstantitationMethod="direct">
+<document type="com.apple.InterfaceBuilder3.Cocoa.XIB" version="3.0" toolsVersion="25098" targetRuntime="MacOSX.Cocoa" propertyAccessControl="none" useAutolayout="YES" customObjectInstantitationMethod="direct">
     <dependencies>
         <deployment identifier="macosx"/>
-        <plugIn identifier="com.apple.InterfaceBuilder.CocoaPlugin" version="24412"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.CocoaPlugin" version="25098"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <objects>
@@ -19,6 +19,16 @@
             <rect key="frame" x="0.0" y="0.0" width="394" height="114"/>
             <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
             <subviews>
+                <customView fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="8lq-H5-oKf" customClass="InvisibleKeyResponder">
+                    <rect key="frame" x="20" y="14" width="162" height="30"/>
+                    <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
+                    <userDefinedRuntimeAttributes>
+                        <userDefinedRuntimeAttribute type="string" keyPath="keyEquivalent" value="escape"/>
+                    </userDefinedRuntimeAttributes>
+                    <connections>
+                        <action selector="done:" target="-2" id="GJn-jA-eMA"/>
+                    </connections>
+                </customView>
                 <button horizontalHuggingPriority="1000" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="5ry-fl-BuF">
                     <rect key="frame" x="20" y="78" width="344" height="16"/>
                     <buttonCell key="cell" type="check" title="Lock Mouse Pointer During 'Click and Drag' Gestures" bezelStyle="regularSquare" imagePosition="left" state="on" inset="2" id="Mmp-uv-DmY">
@@ -26,14 +36,14 @@
                         <font key="font" metaFont="system"/>
                         <attributedString key="userComments">
                             <fragment>
-                                <mutableString key="content">'Click and Drag'
+                                <string key="content">'Click and Drag'
 should ideally match the text seen in the Action Table (See trigger.substring.drag.1). The 'quotes' in English exist to help the user draw the connection to the Action Table.
 
 If matching trigger.substring.drag.1 exactly isn't grammatically possible in your language, consider removing the 'quotes'.
 
 Also note that the trigger.substring.drag.1 string supports rendering *Markdown emphasis*, but this textfield does not. (As of [Dec 2025]) 
 So consider removing the *Markdown emphasis* when copying over the text from trigger.substring.drag.1
-(Example: 'Click and *Drag*' -&gt; 'Click and Drag')</mutableString>
+(Example: 'Click and *Drag*' -&gt; 'Click and Drag')</string>
                             </fragment>
                         </attributedString>
                     </buttonCell>
@@ -62,16 +72,6 @@ DQ
                         <action selector="done:" target="-2" id="FQ1-f2-RTR"/>
                     </connections>
                 </button>
-                <customView fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="8lq-H5-oKf" customClass="InvisibleKeyResponder">
-                    <rect key="frame" x="20" y="14" width="162" height="30"/>
-                    <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
-                    <userDefinedRuntimeAttributes>
-                        <userDefinedRuntimeAttribute type="string" keyPath="keyEquivalent" value="escape"/>
-                    </userDefinedRuntimeAttributes>
-                    <connections>
-                        <action selector="done:" target="-2" id="GJn-jA-eMA"/>
-                    </connections>
-                </customView>
             </subviews>
             <constraints>
                 <constraint firstItem="5ry-fl-BuF" firstAttribute="top" secondItem="Hz6-mo-xeY" secondAttribute="top" constant="20" id="3dl-Ll-km1"/>
