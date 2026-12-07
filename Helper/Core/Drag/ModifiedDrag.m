@@ -64,6 +64,12 @@
                             What I haven't observed: I haven't really reproduced the super bad circumstances which caused the jank. See `Reproduction` below [Oct 2026]
                         Caveat: Observations made on macOS 27. Didn't test older versions. If they don't have the `warpDelta` this could be detrimental.
                             Reason to maybe believe this: `CGWarpMouseCursorPosition` docs say that it doesn't produce a delta event, but the `warpDelta` seemingl contradicts that. [Oct 2026]
+                Update: [Nov 2026]
+                    Found 3 variants of `CGWarpMouseCursorPosition`:
+                        `SLSWarpCursorPosition`
+                        `SLSWarpCursorPositionAndKeepObscured`
+                        `SLWarpMouseCursorPosition`
+                        Maybe one of these would help? But it works fine now with the `WarpDeltaCompensator` [Oct 2026]
         `Reproduction`
             B) `warpDeltas` [Oct 2026]
                 - I always see the `warpDeltas` in logs, but it's not very noticable, the problem where it really janks out and makes the scrollPosition / puppetCursor jump can be hard to reproduce

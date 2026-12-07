@@ -7,6 +7,14 @@
 // --------------------------------------------------------------------------
 //
 
+/**
+    [Dec 2026]
+    MMF 3 App-specific settings ideas:
+        - (We have years of ideas about this, but I forgot where it all is right now [Dec 2026])
+        - Example for native application picker (with recents at the top):
+            System Settings > General > Language & Region > Applications → click "+"
+*/
+
 #import <Cocoa/Cocoa.h>
 
 NS_ASSUME_NONNULL_BEGIN
