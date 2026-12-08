@@ -748,24 +748,37 @@ NSMutableDictionary<NSFontDescriptorAttributeName, id> *getIntentionalFontAttrib
     
     NSMutableAttributedString *result = [self mutableCopy];
     
-    /// Add baseAttributes
-    ///     baseAttributes will override current attributes
-    [result addAttributes: baseAttributes range: NSMakeRange(0, result.length)]; /// I observed this *not* override the `NSFont`. Perhaps because the `NSFonts` were `isEqual:`. However this could lead to issues with our `IntentionalFontAttributes` mechanism in edge cases. [Oct 2025]
+    /// Add `baseAttributes` to `result` (Overrides current attributes)
+    for (NSAttributedStringKey key in baseAttributes) {
+        
+        /// Ignore `@"NSOriginalFont"` attribute [Dec 2026]
+        ///     What this is: This is a private attribute that apparently gets added when AppKit swaps out a Font for a fallback (says Claude)
+        ///     Why we remove this (bug): We skip this because it causes a bug where `Buttons > Add Field Hint` looses markdown emphasis while fieldEditor is active in Arabic (ar). Claude says in this scenario AppKit uses `@"NSOriginalFont"` if available for some reason (which just comes from `baseAttributes` and won't have the markdown emphasis for the bold words)
+        ///     Doubts: Maybe we should only remove this for `Buttons > Add Field Hint` instead of here in the base-function?
+        ///     A memory: I think I've also seen this or something like this in Hindi or some other scripts a while ago? Maybe something seen/addressed on the `claude-translation` branch? [Dec 2026]
+        ///     Reproduction: [Dec 2026, macOS 27, Arabic, RTL (`-AppleLanguages "(ar)" -AppleTextDirection YES`)]
+        ///     Credits: Claude Opus 5.5
+        if ([key isEqual: @"NSOriginalFont"]) continue;
+        
+        /// Add attribute
+        [result addAttribute: key value: [baseAttributes objectForKey: key] range: NSMakeRange(0, [result length])]; /// I observed this *not* override the `NSFont`. Perhaps because the `NSFonts` were `isEqual:`. However this could lead to issues with our `IntentionalFontAttributes` mechanism in edge cases. [Oct 2025]
     
-    /// Add original string attributes
-    ///     to undo overrides by the baseAttributes
+    }
+    
+    /// Add original `result` attributes back
+    ///     to undo overrides by the `baseAttributes`
     [self enumerateAttributesInRange: NSMakeRange(0, self.length) options: 0 usingBlock: ^(NSDictionary<NSAttributedStringKey,id> * _Nonnull attrs, NSRange range, BOOL * _Nonnull stop) {
             
         { /// Skip font (Cause we handle that separately below)
             NSMutableDictionary *attrs2 = [attrs mutableCopy];
-            attrs2[NSFontAttributeName] = nil;
+            [attrs2 removeObjectForKey: NSFontAttributeName];
             attrs = attrs2;
         }
         
         [result addAttributes: attrs range: range];
     }];
     
-    /// Add original font attributes back
+    /// Add original `result `font attributes back
     ///     (But only the intentional ones)
     __block NSAttributedString *result2 = result;
     [self enumerateAttribute: NSFontAttributeName inRange: NSMakeRange(0, result.length) options: 0 usingBlock: ^(NSFont *_Nullable ogFont, NSRange range, BOOL * _Nonnull stop) {
@@ -784,17 +797,8 @@ void assignAttributedStringKeepingBase(NSAttributedString *_Nonnull *_Nonnull as
     
     /// There are some places where we still do this manually which we could replace with this. Search for "attributesAtIndex:" to find them.
     
-    /// Get assigneeAttributes
     auto assigneeAttributes = [*assignee attributesAtIndex: 0 effectiveRange: NULL];
-    
-    /// Add assignee's attributes as base for the newValue
-    newValue = [newValue attributedStringByAddingAttributesAsBase: assigneeAttributes];
-    
-    /// Fill out base with default attributes just to be sure everything is filled out
-    newValue = [newValue attributedStringByFillingOutBase];
-    
-    /// Assign newValue to assignee
-    *assignee = newValue;
+    *assignee = [[newValue attributedStringByAddingAttributesAsBase: assigneeAttributes] attributedStringByFillingOutBase]; /// Fill out base with default attributes just to be sure everything is filled out;
 }
 
 #pragma mark Attachment fallback
