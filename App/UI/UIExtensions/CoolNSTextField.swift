@@ -21,7 +21,7 @@ class MarkdownTextField: CoolNSTextField {
         super.init(coder: coder)
         
         /// Configure
-        configureForAttributedString()
+        _configureForAttributedString()
         
         /// Increase paragraph spacing
         /// - (Should parametrize this probably and put it into CoolNSTextField but whatever)
@@ -78,7 +78,7 @@ class CoolNSTextField: NSTextField {
         
         let hintString = hintString.fillingOutBaseAsHint()
         self.init(labelWithAttributedString: hintString)
-        configureForAttributedString()
+        _configureForAttributedString()
     }
     
     // MARK: - Links
@@ -90,7 +90,7 @@ class CoolNSTextField: NSTextField {
 //        addCursorRect(bounds, cursor: .arrow)
 //    }
     
-    @objc func configureForAttributedString() {
+    @objc fileprivate func _configureForAttributedString() {
         
         /// Make it use attributedString
         ///     I think this will make is so the attributedStringValue actually has the attributes set for the textField in IB. Not totally sure.

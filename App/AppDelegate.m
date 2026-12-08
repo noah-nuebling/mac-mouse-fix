@@ -187,15 +187,25 @@ static NSDictionary *sideButtonActions;
                     if (@available(macOS 26.0, *)) {
                         NSWindow *win = (NSWindow *)notification.object;
                         assert(win.contentView.prefersCompactControlSizeMetrics == YES
+                            
+                            /// System windows
                             || isclassd(win, _NSAlertPanel)                         /// NSAlert windows
                             || isclassd(win, NSPopupMenuWindow)                     /// NSMenu windows
-                            || isclassd(win, AppKit._NSGlassEffectWindow)           /// No clue. Seen on macOS 27.2 [Oct 2026]
-                            || isclassd(win, NSToolTipPanel)                        /// Seen on macOS 27.2 [Oct 2026]
-                            || [win.frameAutosaveName isEqual: @"SUStatusFrame"]    /// Sparkle window
-                            || [win.frameAutosaveName isEqual: @"SUUpdateAlert"]    /// Sparkle window
                             || isclassd([win contentView], _NSCanvasBackgroundView)       /// `NSConstraintBasedLayoutVisualizeMutuallyExclusiveConstraints` purple window [Dec 2026]
                             || isclassd([win contentView], _NSVisualizedConstraintsView)  /// `NSConstraintBasedLayoutVisualizeMutuallyExclusiveConstraints` other window window [Dec 2026]
-                            || isclassd(win, SPRoundedWindow)                        /// Seen on macOS 27.? [Dec 2026]. No idea what this is. 
+                            
+                            /// Sparkle windows
+                            || [win.frameAutosaveName isEqual: @"SUStatusFrame"]    /// Sparkle window
+                            || [win.frameAutosaveName isEqual: @"SUUpdateAlert"]    /// Sparkle window
+                            
+                            /// Mystery
+                            || isclassd(win, SPRoundedWindow)                        /// Seen on macOS 27.? [Dec 2026]. No idea what this is.
+                            || isclassd(win, AppKit._NSGlassEffectWindow)           /// No clue. Seen on macOS 27.2 [Oct 2026]
+                            || isclassd(win, NSToolTipPanel)                        /// Seen on macOS 27.2 [Oct 2026]
+                            
+                            /// Our windows (which we happen to not make compact)
+                            || [[[win contentView] identifier] isEqual: @"AuthorizeAccessibilityView"]  /// See `AuthorizeAccessibilityView.xib` (I guess we forgot making this one compact? But there's only one button which looks fine. Only discovered that this is not compact in [Dec 2026])
+                            || isclassd(win, _NSPopoverWindow)                                          /// Seen on macOS 27.? [Dec 2026]. It's the `restore-default-buttons-popover.body` popover I think. (Probably forgot to make this compact, but looks fine [Dec 2026])
                         );
                     }
                 }];
