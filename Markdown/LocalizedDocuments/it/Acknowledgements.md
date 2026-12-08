@@ -471,7 +471,7 @@ Queste persone hanno speso molto più del prezzo standard e mi hanno offerto un 
 - 🇺🇸&nbsp;James&nbsp;Nakashima
 - 🇺🇸&nbsp;Usirin - "thanks for making one of the best software out there"
 - 🇳🇱&nbsp;Webaccounts
-- 🇬🇧&nbsp;Ag1986
+- 🇬🇧&nbsp;C64Downfall
 - 🇬🇪&nbsp;Dmytro&nbsp;Inkruento - "Thank you"
 - 🇺🇸&nbsp;Nothingbutlove
 - 🇩🇪&nbsp;Malte&nbsp;Zietsch
