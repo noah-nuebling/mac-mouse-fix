@@ -37,7 +37,7 @@ class AboutTabController: NSViewController {
     
     /// Outlets for constraints we need to adjust/replace for RTL languages (Added for Arabic (ar) [Dec 2026])
     ///     - These look like `"<linkCell.leading == 0.25 * linkRow.centerX>"`
-    ///     - The `0.25` on the center X isn't flipped properly by AppKit for RTL, so we need to do it manually.
+    ///     - The `0.25` on the `centerX` isn't flipped properly by AppKit for RTL, so we need to do it manually.
     ///     -  Every `linkRow` has 4 of these constraints: [Dec 2026]
     ///         `Col1`: `leftLinkCell.leading   == 0.250 * linkRow.centerX`
     ///         `Col2`: `leftLinkCell.trailing  == 1.000 * linkRow.centerX`
@@ -74,7 +74,7 @@ class AboutTabController: NSViewController {
         alert.alertStyle = .informational
         alert.messageText = MFLocalizedString("mail-alert.title", comment: "")
         alert.informativeText = MFLocalizedString("mail-alert.body", comment: "")
-//        alert.showsSuppressionButton = true
+        //alert.showsSuppressionButton = true
         let sendButton = alert.addButton(withTitle: MFLocalizedString("mail-alert.send", comment: ""))
         let backButton = alert.addButton(withTitle: MFLocalizedString("mail-alert.back", comment: ""))
         sendButton.keyEquivalent = IBUtility.keyChar(forLiteral: "return")!

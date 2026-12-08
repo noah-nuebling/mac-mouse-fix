@@ -271,7 +271,7 @@ We put this NOTE here, because:
                                                 <fragment content="Main Menu &gt; Help &gt; View Guides or Ask the Community..."/>
                                             </attributedString>
                                             <userDefinedRuntimeAttributes>
-                                                <userDefinedRuntimeAttribute type="string" keyPath="MFLinkID" value="GuidesAndCommunity"/>
+                                                <userDefinedRuntimeAttribute type="string" keyPath="MFLinkID" value="mmfredirect:mmf-guides-and-community"/>
                                             </userDefinedRuntimeAttributes>
                                         </menuItem>
                                     </items>
@@ -2036,7 +2036,7 @@ Also see CFBundleName in InfoPlist.xcstrings.</string>
                                                             <userDefinedRuntimeAttribute type="number" keyPath="leftPadding">
                                                                 <integer key="value" value="30"/>
                                                             </userDefinedRuntimeAttribute>
-                                                            <userDefinedRuntimeAttribute type="string" keyPath="MFLinkID" value="Feedback"/>
+                                                            <userDefinedRuntimeAttribute type="string" keyPath="MFLinkID" value="mmfredirect:mmf-feedback"/>
                                                         </userDefinedRuntimeAttributes>
                                                     </textField>
                                                 </subviews>
@@ -2086,7 +2086,7 @@ Also see CFBundleName in InfoPlist.xcstrings.</string>
                                                             <userDefinedRuntimeAttribute type="number" keyPath="leftPadding">
                                                                 <integer key="value" value="30"/>
                                                             </userDefinedRuntimeAttribute>
-                                                            <userDefinedRuntimeAttribute type="string" keyPath="MFLinkID" value="GitHub"/>
+                                                            <userDefinedRuntimeAttribute type="string" keyPath="MFLinkID" value="mmfredirect:mmf-github"/>
                                                         </userDefinedRuntimeAttributes>
                                                     </textField>
                                                 </subviews>
@@ -2155,7 +2155,7 @@ Also see CFBundleName in InfoPlist.xcstrings.</string>
                                                             <userDefinedRuntimeAttribute type="number" keyPath="leftPadding">
                                                                 <integer key="value" value="30"/>
                                                             </userDefinedRuntimeAttribute>
-                                                            <userDefinedRuntimeAttribute type="string" keyPath="MFLinkID" value="HelpTranslate"/>
+                                                            <userDefinedRuntimeAttribute type="string" keyPath="MFLinkID" value="mmfredirect:mmf-localization-contribution"/>
                                                         </userDefinedRuntimeAttributes>
                                                     </textField>
                                                 </subviews>
@@ -2205,7 +2205,7 @@ Also see CFBundleName in InfoPlist.xcstrings.</string>
                                                             <userDefinedRuntimeAttribute type="number" keyPath="leftPadding">
                                                                 <integer key="value" value="30"/>
                                                             </userDefinedRuntimeAttribute>
-                                                            <userDefinedRuntimeAttribute type="string" keyPath="MFLinkID" value="Website"/>
+                                                            <userDefinedRuntimeAttribute type="string" keyPath="MFLinkID" value="https://macmousefix.com/"/>
                                                         </userDefinedRuntimeAttributes>
                                                     </textField>
                                                 </subviews>
@@ -2327,7 +2327,7 @@ Also see CFBundleName in InfoPlist.xcstrings.</string>
                                                             <userDefinedRuntimeAttribute type="number" keyPath="leftPadding">
                                                                 <integer key="value" value="30"/>
                                                             </userDefinedRuntimeAttribute>
-                                                            <userDefinedRuntimeAttribute type="string" keyPath="MFLinkID" value="Guides"/>
+                                                            <userDefinedRuntimeAttribute type="string" keyPath="MFLinkID" value="mmfredirect:mmf-guides"/>
                                                         </userDefinedRuntimeAttributes>
                                                     </textField>
                                                 </subviews>
@@ -2410,7 +2410,7 @@ Also see CFBundleName in InfoPlist.xcstrings.</string>
                                                             <userDefinedRuntimeAttribute type="number" keyPath="leftPadding">
                                                                 <integer key="value" value="30"/>
                                                             </userDefinedRuntimeAttribute>
-                                                            <userDefinedRuntimeAttribute type="string" keyPath="MFLinkID" value="Acknowledgements"/>
+                                                            <userDefinedRuntimeAttribute type="string" keyPath="MFLinkID" value="mmfredirect:mmf-acknowledgements"/>
                                                         </userDefinedRuntimeAttributes>
                                                     </textField>
                                                 </subviews>
@@ -2460,7 +2460,7 @@ Also see CFBundleName in InfoPlist.xcstrings.</string>
                                                             <userDefinedRuntimeAttribute type="number" keyPath="leftPadding">
                                                                 <integer key="value" value="30"/>
                                                             </userDefinedRuntimeAttribute>
-                                                            <userDefinedRuntimeAttribute type="string" keyPath="MFLinkID" value="BuyMeAMilkshake"/>
+                                                            <userDefinedRuntimeAttribute type="string" keyPath="MFLinkID" value="mmfredirect:buy-me-a-milkshake"/>
                                                         </userDefinedRuntimeAttributes>
                                                     </textField>
                                                 </subviews>
