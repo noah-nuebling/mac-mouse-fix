@@ -5,6 +5,12 @@
       "comment" : "Class = \"NSButtonCell\"; title = \"Back\"; ObjectID = \"7yY-kF-Q7q\";",
       "extractionState" : "extracted_with_value",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "رجوع"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -174,6 +180,12 @@
       "comment" : "Class = \"NSTextFieldCell\"; placeholderString = \"Enter Your License Key\"; ObjectID = \"JJv-GH-7io\";",
       "extractionState" : "extracted_with_value",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أدخل مفتاح الترخيص الخاص بك"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",

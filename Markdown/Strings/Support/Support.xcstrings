@@ -4,6 +4,12 @@
     "1: intro" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "# {docname_support}\n\nمساعدة في حل المشكلات والإجابة عن الأسئلة المتعلقة بـ Mac Mouse Fix."
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -81,6 +87,12 @@
     "2: questions" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "## الأسئلة\n\nإجابات سريعة عن الأسئلة الشائعة [هنا](<{url}>)."
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -158,6 +170,12 @@
     "3: guides" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "## الأدلة\n\nيحاول Mac Mouse Fix قدر الإمكان أن يكون واضحًا بذاته. لكن بعض الأمور تحتاج إلى شرح أكثر تفصيلًا:\n\n- [{docname_captured_scroll_wheels}](<{url_1}>)\n- [{docname_captured_buttons_mmf3}](<{url_2}>) (Mac Mouse Fix 3)\n- [{docname_captured_buttons_mmf2}](<{url_3}>) (Mac Mouse Fix 2) {only_in_english}"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -235,6 +253,12 @@
     "4: guides.old" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "### أدلة أقدم\n\nأدلة للإصدارات الأقدم من Mac Mouse Fix أو macOS.\n\n- [{docname_enabling}](<{url_1}>) {only_in_english}\n    - لنظامي **macOS 13 Ventura** و**macOS 14 Sonoma**.\n- [{docname_ax_access}](<{url_2}>) {only_in_english}\n    - لمستخدمي **Mac Mouse Fix 2.2.1** وما قبله، أو **macOS 10.14 Mojave** وما قبله.\n- [{docname_opening}](<{url_3}>) {only_in_english}\n    - للإصدار **Mac Mouse Fix 2.2.3** وما قبله."
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -312,6 +336,12 @@
     "5: contact" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "## التواصل\n\nهل لا تزال لديك أسئلة؟ انقر [هنا]({url})."
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",

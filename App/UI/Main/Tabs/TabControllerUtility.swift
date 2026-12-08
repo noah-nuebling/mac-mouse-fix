@@ -60,6 +60,7 @@ func applyHardcodedTabWidth(_ tabName: String, _ tabController: NSViewController
                     "uk": 330,   /// 350 -> 330 Way the lines wrap feels more aesthetically pleasing and lines up with commas [Sep 2026]
                     "nb": 350,   /// 350 looks great [Sep 2026]
                     "it": 340,   /// 350 -> 340 makes text wrapping more aesthetic somehow (even though longer lines than English I think) (Questionable: Buttons tab is really wide by comparison) [Sep 2026]
+                    "ar": 280,   /// 350 -> 280. You could go even narrower, but the aspect ratio of the window starts looking more bad [Dec 2026]) (Note: Not sure why we like wrapping for Arabic but not for Chinese? Layout at the narrowest unwrapped width (340) looks a bit weird to me [Dec 2026])
                 ]
             case "scrolling":
                 map = [
@@ -78,6 +79,7 @@ func applyHardcodedTabWidth(_ tabName: String, _ tabController: NSViewController
                     "uk": 330,  /// 340 -> 330 Fits the words exactly/reduce unnecessary whitespace (long words, have to make it much wider to get different wrapping) [Sep 2026]
                     "nb": 340,  /// 340 looks great [Sep 2026]
                     "it": 370,  /// 340 -> 370 Smallest that doesn't make Scrolling > Speed > macOS hint wrap onto 3 lines [Sep 2026]
+                    "ar": 290,  /// 340 -> 290 Wraps in a good-looking way. Transition from mainTab at 280 looks good. (340 is narrowest that doesn't wrap at all and also looks ok, also see "general" > "ar" comments) [Dec 2026]
                 ]
             default:
                 fatalError("Calling this from unexpected tab: \(tabController)")

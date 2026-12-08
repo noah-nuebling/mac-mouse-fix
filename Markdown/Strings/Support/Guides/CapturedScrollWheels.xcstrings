@@ -4,6 +4,12 @@
     "1: intro" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "# {docname_captured_scroll_wheels}\n\nيلتقط Mac Mouse Fix **عجلة التمرير في الماوس افتراضيًا**، على غرار طريقة [التقاطه لأزرار الماوس](<{url}>)."
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -82,6 +88,12 @@
       "comment" : "For the step-by-step instructions, make sure to mirror the strings that are seen on the 'Scrolling' Tab in Mac Mouse Fix.\n\nHow to find the strings seen on the 'Scrolling' Tab:\n\nMost strings on the 'Scrolling' Tab have a comment containing 'Scrolling >' as of September 2025.\n\nHow to find the strings used in the message 'indicating that the scroll wheel is no longer being captured':\n\nSearch for 'capture-toast.scroll.uncaptured'",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "**لمنع التقاط عجلة التمرير:**\n\n1. انتقل إلى تبويب «التمرير» في Mac Mouse Fix\n2. أوقف **جميع** الخيارات\n    - بالنسبة إلى خيار «السرعة»، اضبطه على «نظام macOS»\n    - احذف جميع الإدخالات ضمن «مفاتيح التعديل» بالنقر على الزر 'x' بجوار كل مفتاح\n\nبعد ذلك، يُفترض أن تظهر لك رسالة تفيد بأنه لم يعد يتم التقاط **التمرير**."
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -159,6 +171,12 @@
     "3: uncapturing-purpose" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "**ماذا يحدث عندما لا تكون عجلة التمرير *ملتقَطة* بعد الآن؟**\n\nسيتجاهل Mac Mouse Fix عجلة التمرير تمامًا – فلن يستهلك أي طاقة معالج أو شحن بطارية أثناء التمرير، ولن يتدخل بأي شكل. وهذا يمنحك حرية كاملة لاستخدام تطبيقات أخرى مثل [MOS]({url}) للتعامل مع عجلة التمرير."
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -236,6 +254,12 @@
     "4: also-see" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "## انظر أيضًا\n\n- [{docname_captured_buttons_mmf3}](<{url}>)\n\n*(تم التحرير بمساعدة ممتازة من Claude 3.5 Sonnet)*"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",

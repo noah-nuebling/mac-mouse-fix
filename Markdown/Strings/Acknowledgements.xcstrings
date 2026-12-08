@@ -4,6 +4,12 @@
     "1: intro" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "# 🙌 شكر وتقدير\n\nشكرًا جزيلًا لكل من يستخدم Mac Mouse Fix ويشاركني ملاحظاته. من الرائع، ومن أكثر ما يحفّزني، أن أرى هذا العدد الكبير من الناس يستمتعون بشيء صنعته ويتفاعلون معه.\n\nوأودّ أن أخصّ بالشكر الأشخاص والمشاريع المذكورة في هذا المستند."
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -172,6 +178,12 @@
       "comment" : "Note: {sales_count} will be replaced by the number of times Mac Mouse Fix has been sold. \n\nMake sure to type '{sales_count}' exactly like in the original for the text-replacement to work.\n\n",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "## 💰 الدعم المالي\n\nشكرًا جزيلًا لكل من دعمني بميلك شيك ولجميع الـ **{sales_count}** شخصًا الذين اشتروا Mac Mouse Fix.\nبفضلكم، أستطيع أن أقضي وقتًا طويلًا في عمل أحبه.\n\nأما من دعمني بدفع أكثر من السعر المعتاد مقابل Mac Mouse Fix، فلهم ذكر خاص هنا:"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -255,6 +267,12 @@
     "4: money.generous" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "### ⭐️ المساهمون الكرماء\n\nشكرًا على دعمكم! :)"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -338,6 +356,12 @@
     "5: money.very-generous" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "### 🚀 المساهمون شديدو الكرم\n\nدفع هؤلاء أكثر بكثير من السعر المعتاد، وأهدَوني **ميلك شيك لا يُصدَّق**. (وترك بعضهم رسالة أيضًا) شكرًا على *جرعة السكر*!"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -421,6 +445,12 @@
     "6: money.github-sponsors" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "### ❤️ رعاة GitHub\n\n**شكرًا جزيلًا** لـ [كل من]({url}) يرعاني على GitHub! آمل أن أتمكن يومًا ما من الحصول على مصنع الميلك شيك بفضلكم. :)"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -504,6 +534,12 @@
     "7: money.paypal-donations" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "### ✨ تبرعات PayPal\n\nاشترى لي الكثير من الأشخاص الكرماء ميلك شيك عبر PayPal عندما كان Mac Mouse Fix مجانيًا بالكامل.\n\nإذا كنت من بينهم، فانقر [هنا]({url}) لتحصل على **ترخيص مجاني**!"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -587,6 +623,12 @@
     "8: software" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "## 👾 برامج أخرى"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -670,6 +712,12 @@
     "9: software.inspiration" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "**البرامج** التي ألهمت Mac Mouse Fix:\n\n- [SteerMouse]({url_1}) - برنامج رائد للماوس على Mac، ألهمني العديد من الميزات. مرّت لحظات ظننت فيها أن «هذا على الأرجح غير ممكن»، ثم رأيت أن «SteerMouse يفعل ذلك»، وبعد ثلاث سنوات اكتشفت كيف أنفّذه أنا أيضًا.\n- [Calftrail Touch]({url_2}) - الأساس لأعمال «الهندسة العكسية» التي تقوم عليها محاكاة لوحة التعقب في Mac Mouse Fix، وهي الأفضل في فئتها والأولى من نوعها!\n- [MOS]({url_3}) - ألهمني MOS خيار «السلاسة العالية» في التمرير في Mac Mouse Fix، وتنفيذ «الإعدادات الخاصة بكل تطبيق»، وغير ذلك.\n- [SensibleSideButtons]({url_4}) - نسخت شيفرته البرمجية لتنفيذ أولي لميزة «الرجوع/التقدّم صفحة واحدة في Safari والتطبيقات الأخرى»، كما قادني إلى اكتشاف مشروع Calftrail Touch.\n- [Gifski]({url_5}) - ألهمني كثيرًا في تصميم ملف [Readme.md]({url_6}) الخاص بـ Mac Mouse Fix ومحتواه.\n- [Vue Issue Helper]({url_7}) - الأساس لتصميم [مساعد الملاحظات في Mac Mouse Fix]({url_8}) وتنفيذه التقني."
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",

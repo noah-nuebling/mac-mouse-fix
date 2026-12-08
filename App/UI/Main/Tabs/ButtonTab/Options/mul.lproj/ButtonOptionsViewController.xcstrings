@@ -5,6 +5,12 @@
       "comment" : "Class = \"NSButtonCell\"; title = \"Done\"; ObjectID = \"COH-CF-CQd\";",
       "extractionState" : "extracted_with_value",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تم"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -113,6 +119,12 @@
       "comment" : "Class = \"NSTextFieldCell\"; title = \"Recommended for Trackball Mice\"; ObjectID = \"DQ6-Rq-6nC\"; Note = \"Context: Locking the Mouse Pointer during 'Click and Drag' Gestures is \\\"Recommended for Trackball Mice\\\"\";",
       "extractionState" : "extracted_with_value",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "موصى به لماوس كرة التتبع"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -221,6 +233,12 @@
       "comment" : "Class = \"NSButtonCell\"; title = \"Lock Mouse Pointer During 'Click and Drag' Gestures\"; ObjectID = \"Mmp-uv-DmY\"; Note = \"'Click and Drag'\\nshould ideally match the text seen in the Action Table (See trigger.substring.drag.1). The 'quotes' in English exist to help the user draw the connection to the Action Table.\\n\\nIf matching trigger.substring.drag.1 exactly isn't grammatically possible in your language, consider removing the 'quotes'.\\n\\nAlso note that the trigger.substring.drag.1 string supports rendering *Markdown emphasis*, but this textfield does not. (As of [Dec 2025]) \\nSo consider removing the *Markdown emphasis* when copying over the text from trigger.substring.drag.1\\n(Example: 'Click and *Drag*' -> 'Click and Drag')\";",
       "extractionState" : "extracted_with_value",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "قفل مؤشر الماوس أثناء إيماءات «انقر واسحب»"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",

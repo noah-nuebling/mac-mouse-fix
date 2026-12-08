@@ -36,7 +36,7 @@
         @"zh": @2.8,   // Chinese (Simplifed)   || Pre LLM value: 3.5 (Why was this so much higher than post-LLM?)
         @"ko": @1.6,   // Korean                || Pre LLM value: 1.75
         @"vi": @1.0,   // Vietnamese            || Pre LLM value: 0.75
-        @"ar": @1.1,   // Arabic
+        @"ar": @1.1,   // Arabic                || Note: Arabic looked really short to me almost like Chinese (visually), but Claude says x1.1 is correct for character counts, and even visually I'm apparently underestimating Arabic width. [Dec 2026]
         @"ca": @0.9,   // Catalan
         @"cs": @1.0,   // Czech
         @"nl": @1.0,   // Dutch

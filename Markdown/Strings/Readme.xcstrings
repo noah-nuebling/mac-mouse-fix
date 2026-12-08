@@ -4,6 +4,12 @@
     "01: intro.title" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mac Mouse Fix"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -87,6 +93,12 @@
     "02: intro.subtitle" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اجعل ماوسك الذي ثمنه 10 دولارات أفضل من لوحة تعقب Apple!"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -170,6 +182,12 @@
     "03: intro.links.website" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الموقع&nbsp;↗"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -254,6 +272,12 @@
       "comment" : "Note: &nbsp; creates a so called 'non-breaking-space' character, which is like a normal space that prevents line breaks. &amp; creates an ampersand (&) character",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "المساعدة&nbsp;والملاحظات"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -337,6 +361,12 @@
     "05: intro.links.releases" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الإصدارات"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -420,6 +450,12 @@
     "06: intro.links.acknowledgements" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "شكر وتقدير"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -504,6 +540,12 @@
       "comment" : "Note: This label will be shown next to a box containing the number of times Mac Mouse Fix has been downloaded so far",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "التنزيلات"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -587,6 +629,12 @@
     "08: intro.body" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mac Mouse Fix تطبيق يجعل ماوسك أفضل.\n\nأريد أن أجعل Mac Mouse Fix أفضل برنامج تشغيل للماوس *على الإطلاق*! لا تزال بعض الميزات مفقودة حاليًا، لكنني أعتقد أنه يحوّل بالفعل **الماوس العادي إلى أفضل جهاز إدخال لأجهزة Mac** من بعض النواحي. بمستوى لوحة تعقب Apple أو ماوس Logitech MX Master، أو حتى أفضل منهما.\n\nلمزيد من المعلومات حول كيفية تحسين Mac Mouse Fix لماوسك بالتحديد، زر [الموقع]({url})."
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -670,6 +718,12 @@
     "09: features" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "## الميزات\n\nانظر [الموقع]({url_1}) للاطلاع على نظرة عامة على ميزات Mac Mouse Fix، بما في ذلك عروض فيديو توضيحية!\n\nولمزيد من التفاصيل، انظر [الإصدارات]({url_2})."
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -753,6 +807,12 @@
     "10: install" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "## التثبيت\n\nنزّل أحدث إصدار من Mac Mouse Fix من [الموقع]({url_1}).\n\nيمكنك أيضًا تثبيت Mac Mouse Fix عبر [Homebrew]({url_2})! ما عليك سوى كتابة الأمر التالي في Terminal:\n\n```bash\nbrew install mac-mouse-fix\n```\n\nيمكنك تنزيل الإصدارات الأقدم من Mac Mouse Fix من قسم [الإصدارات]({url_3})."
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -836,6 +896,12 @@
     "11: macos-compat" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "## التوافق مع نظام macOS\n\nأحدث إصدار من Mac Mouse Fix مخصص لنظام **macOS 11 Big Sur** أو أحدث.\n  \nإذا كنت تستخدم نظام **macOS 10.11 El Capitan** أو أحدث، فيمكنك استخدام [أحدث إصدار من Mac Mouse Fix 2]({url}). وقد تعمل الإصدارات Mac Mouse Fix 3.0.0 وما بعدها على جهازك، لكن ستظهر فيها مشكلات في الشكل وقد لا تعمل بعض الميزات كما ينبغي."
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -919,6 +985,12 @@
     "12: price" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "## الأسعار\n\nانظر [الموقع]({url}) للاطلاع على نظرة عامة على أسعار Mac Mouse Fix 3.<br>\nسيظل Mac Mouse Fix 2 وما قبله مجانيًا إلى الأبد."
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1002,6 +1074,12 @@
     "13: uninstall" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "## إلغاء التثبيت\n\nيمكنك إلغاء تثبيت Mac Mouse Fix ببساطة بنقله إلى سلة المهملات. \n\nلكن ستبقى ملفات على نظامك. وللتخلص من هذه الملفات، أوصي بتطبيق [AppCleaner من FreeMacSoft]({url}) الرائع.\n\nفي نظام macOS، لا يمكن للتطبيقات حذف هذه الملفات المتبقية بنفسها عند حذف التطبيق. لهذا السبب أوصي بشدة باستخدام تطبيق مثل AppCleaner."
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1085,6 +1163,12 @@
     "14: what-people-say" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "## ماذا يقول الناس\n\nشكرًا جزيلًا لكل من شاركني حماسه لـ Mac Mouse Fix!<br>\nفي [الموقع]({url}) ستجد مجموعة من الكلمات الطيبة التي قالها الناس عن التطبيق."
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1168,6 +1252,12 @@
     "15: tips" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "## نصائح"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1251,6 +1341,12 @@
     "16: tips.swish" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "**أدر النوافذ بنقرة وسحبة بسيطتين**"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1328,6 +1424,12 @@
     "17: tips.swish.body" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "[Swish]({url}) هو أفضل طريقة لديّ لإدارة النوافذ على نظام macOS. فبسحبة بسيطة على لوحة التعقب، يتيح لك وضع أي نافذة بحيث تشغل نصف الشاشة أو ربعها أو الشاشة كاملة.\n\nصُمم Swish لإيماءات لوحة التعقب، لكن مع Mac Mouse Fix يمكنك استخدامه مع أي ماوس من جهة خارجية! ما عليك سوى الانتقال إلى Mac Mouse Fix وتعيين إجراء «انقر واسحب» لأي زر على «التمرير والتنقل»، وبعدها يمكنك محاذاة النوافذ بنقرة وسحبة بسيطتين.\n\nأي شيء يمكنك فعله بالسحب بإصبعين على لوحة تعقب Apple يعمل بالجودة نفسها مع ميزة «التمرير والتنقل» في Mac Mouse Fix."
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1405,6 +1507,12 @@
     "18: tips.apple-keys" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "**تحكّم في سطوع الشاشة أو مستوى الصوت أو تشغيل الوسائط مباشرةً من الماوس**"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1482,6 +1590,12 @@
     "19: tips.apple-keys.body" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يتيح لك Mac Mouse Fix استخدام **أي مفتاح في لوحة المفاتيح** مباشرةً من الماوس -\nحتى المفاتيح الخاصة الموجودة فقط في لوحات مفاتيح Apple، التي تتيح لك التحكم في سطوع الشاشة ومستوى الصوت وتشغيل الوسائط وغير ذلك.\n\nإذا لم تكن لديك لوحة مفاتيح Apple في متناول يدك، **فاضغط مع الاستمرار على Option (⌥)** لاختيار مفاتيح Apple الخاصة."
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1559,6 +1673,12 @@
     "20: questions" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "## الأسئلة"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1636,6 +1756,12 @@
     "21: questions.apple-silicon" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "**هل Mac Mouse Fix أصلي على Apple Silicon؟**"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1713,6 +1839,12 @@
     "22: questions.apple-silicon.body" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "نعم، يعمل Mac Mouse Fix بنسبة 100% بشكل أصلي على Apple Silicon."
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1790,6 +1922,12 @@
     "23: questions.click-delay" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "**لماذا يوجد تأخير عند النقر؟**"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1868,6 +2006,12 @@
       "comment" : "Some text like 'Double Click' is quoted, because it appears exactly\nin the Mac Mouse Fix UI.\n\nFor example, 'Double Click' appears on the 'Buttons' tab in Mac Mouse Fix (See: trigger.substring.click.2)\n\nIf you're using Xcloc Editor.app, you can find all the related strings like this:\n- Go to 'All Project Files' (Command-J)\n- Select the search-field (Command-F) \n- Enter the English string (such as 'Double Click') \n-> Now you can see all the occurrences and translations of this English string!\n\nTry to keep the different translations consistent, especially, when the strings are 'quoted' (or \"double quoted\") or *emphasized*. \nThe goal is to help the reader draw the connection to the Mac Mouse Fix UI.\n\nPro Tip: You can highlight all occurrences of the English string *as well as* its translation like this:\n- Turn on Regular Expressions (Command-Option-R) \n- Use a search-string like ‘double click|doppelklicken’ (English version and translation separated by a ‘|’ character.)\n-> Now you can more easily spot whether all the translations are consistent.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "عند النقر، قد ينتظر Mac Mouse Fix ليرى ما إذا كنت ستنقر مرتين.<br>\nلإزالة التأخير لزر ما، احذف أي إجراءات «انقر مرتين» لهذا الزر."
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -1945,6 +2089,12 @@
     "27: questions.app-expose" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "**هل يمكنني فتح App Exposé بإيماءة النقر والسحب؟**"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2022,6 +2172,12 @@
     "28: questions.app-expose.body" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "نعم! ما عليك سوى اختيار إجراء «Spaces وMission Control» ثم النقر والسحب *للأسفل*.\n\nإذا لم ينجح ذلك، فالأرجح أن إيماءة لوحة التعقب «App Exposé» معطّلة على جهاز Mac.<br>\nيمكنك تفعيل الإيماءة من إعدادات النظام أو بتشغيل الأمر التالي في Terminal:\n\n```\ndefaults write com.apple.Dock showAppExposeGestureEnabled -bool TRUE; killall Dock\n```"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2099,6 +2255,12 @@
     "29: questions.app-specific-settings" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "**هل توجد «إعدادات خاصة بكل تطبيق» أو «ملفات تعريف»؟**"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2177,6 +2339,12 @@
       "comment" : "1) Don't translate 'More... > App-specific settings' - that's because Mac Mouse Fix 2 doesn't support localization. \n\n2) In English, the words 'Mac Mouse Fix' are purposefully aligned in the first two lines:\n'In Mac Mouse Fix 2, ...'  and \n'In Mac Mouse Fix 3, ...'\nto make the text easier to scan.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "في Mac Mouse Fix 2، يمكنك **تعطيل ميزات مثل التمرير السلس** ضمن `More... > App-specific settings`.\n\nأما في Mac Mouse Fix 3 فهذه الميزة غير موجودة بعد. <br>\nمن المخطط إضافة «الإعدادات الخاصة بكل تطبيق» و«الإعدادات الخاصة بكل ماوس»، لكن ليس لدي جدول زمني بعد لموعد إصدارها.\n\n**نصيحة:** إلى أن تصل «الإعدادات الخاصة بكل تطبيق» إلى Mac Mouse Fix 3، يمكنك فعل ما يلي:\n- افتح تبويب `عام`\n- شغّل `إظهار في شريط القائمة`\n- يمكنك الآن **تعطيل ميزات مثل التمرير السلس** مباشرةً من شريط القائمة\n\nيهمّني أيضًا أن أعرف ما هي *حالة الاستخدام* لديك. لا تتردد في إرسال [طلب ميزة]({url}). ستساعد ملاحظاتك في جعل الميزة بأفضل صورة ممكنة عندما تصل."
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2254,6 +2422,12 @@
     "31: questions.mouse-support" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "**هل ماوسي مدعوم؟**"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2331,6 +2505,12 @@
     "32: questions.mouse-support.body" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "على الأرجح نعم. إذا أردت التأكد، فالأفضل أن تنزّل Mac Mouse Fix وتجربه.\n\nيعمل Mac Mouse Fix بشكل جيد جدًا مع معظم أنواع الماوس. لكن في بعض أنواع الماوس المصممة للعمل مع برامج تشغيل خاصة مثل Logitech Options، لا يستطيع Mac Mouse Fix حاليًا التعرف على جميع الأزرار. \n\nوذلك لأن هذه الأجهزة تتواصل مع حاسوبك عبر بروتوكول خاص بها بدلًا من بروتوكول USB القياسي.<br>\nأود أن أضيف توافقًا كاملًا مع هذه الأجهزة في وقت ما، لكن ذلك يتطلب جهدًا كبيرًا جدًا ولن يتحقق قريبًا."
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2408,6 +2588,12 @@
     "33: questions.mouse-buttons-not-working" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "**بعض أزرار الماوس لا يتم التعرف عليها**"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2485,6 +2671,12 @@
     "34: questions.mouse-buttons-not-working.body" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "انظر السؤال **«هل ماوسي مدعوم؟»** أعلاه."
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2562,6 +2754,12 @@
     "35: questions.magic-mouse-support" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "**هل Magic Mouse مدعوم؟**"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2639,6 +2837,12 @@
     "36: questions.magic-mouse-support.body" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "قد أضيف في المستقبل ميزات تحسّن Apple Magic Mouse، لكن Mac Mouse Fix حاليًا ليس له أي تأثير عليه."
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2716,6 +2920,12 @@
     "37: questions.tilt-wheel" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "**هل عجلات التمرير القابلة للإمالة مدعومة؟**"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2793,6 +3003,12 @@
     "38: questions.tilt-wheel.body" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تتيح لك بعض أنواع الماوس إمالة عجلة التمرير لليسار أو لليمين للتمرير أفقيًا. وسيجعل Mac Mouse Fix هذا يبدو أكثر طبيعية وأسهل في التحكم. لكن لا يمكن حاليًا تشغيل إجراءات أخرى، مثل التبديل بين أسطح المكتب، بإمالة عجلة التمرير. أود تنفيذ هذه الميزة في وقت ما، لكنها تتطلب جهدًا كبيرًا جدًا ولن تتحقق قريبًا."
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2870,6 +3086,12 @@
     "39: questions.pointer-acceleration" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "**إيقاف تسارع المؤشر**"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2947,6 +3169,12 @@
     "40: questions.pointer-acceleration.body" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لا يتيح لك Mac Mouse Fix إيقاف تسارع المؤشر، لكن إذا كنت تستخدم **macOS 14 Sonoma** أو أحدث، فيمكنك إيقاف تسارع المؤشر من `إعدادات النظام > الماوس > متقدم... > تسارع المؤشر`.\n\nأخطط لإضافة طرق رائعة لتحسين تسارع المؤشر في المستقبل، لكنني لست متأكدًا من موعد ذلك."
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3024,6 +3252,12 @@
     "41: questions.version-2-vs-3" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "**ما الفرق بين Mac Mouse Fix 2 و3؟**"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3101,6 +3335,12 @@
     "42: questions.version-2-vs-3.body" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "**التسعير:** <br>\nMac Mouse Fix 2 مجاني بنسبة 100%، وأنوي مواصلة دعمه. <br>\nMac Mouse Fix 3 مجاني لمدة 30 يومًا، ثم يكلّف بضعة دولارات لامتلاكه. \n\n**الميزات:** <br>\nإليك [مقارنة بين الميزات]({url_1}). كتبتها بعد وقت قصير من إصدار Mac Mouse Fix 3، لذا قد تكون قديمة قليلًا. <br>\nيمكنك أيضًا تنزيل Mac Mouse Fix [2]({url_2}) و[3]({url_3}) مجانًا لتقييمهما بنفسك!"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3178,6 +3418,12 @@
     "43: questions.data-collection" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "**هل يجمع Mac Mouse Fix بياناتي؟**"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3255,6 +3501,12 @@
     "44: questions.data-collection.body" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لا يحتوي Mac Mouse Fix على إعلانات، ولا يجمع أي معلومات شخصية عنك.\n\nلكن عند شرائك التطبيق، يجمع مزوّد المبيعات Gumroad.com بعض المعلومات الشخصية، مثل عنوان بريدك الإلكتروني، وتكون هذه المعلومات مرئية لي. وهذا ضروري لتمكيني من إصدار المبالغ المستردة وإرسال مفتاح الترخيص إلى بريدك الإلكتروني وغير ذلك. ولا يمكنني إيقاف ذلك. لمعرفة المزيد عن البيانات التي تُجمع عند شرائك Mac Mouse Fix، انظر [سياسة الخصوصية في Gumroad]({url})."
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3332,6 +3584,12 @@
     "45: questions.license-sharing" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "**على كم جهاز يمكنني استخدام ترخيصي؟**"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3409,6 +3667,12 @@
     "46: questions.license-sharing.body" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يعمل ترخيصك على **جميع أجهزة Mac الخاصة بك**. <br>\nالهدف هو أن تشتري ترخيصًا وتفعّله ولا تضطر إلى القلق بشأنه بعد ذلك. <br>\nوإذا سجّلت الدخول بحساب Apple نفسه، فسيتزامن الترخيص تلقائيًا مع أجهزتك الأخرى عبر iCloud!\n\nإذا واجهت مشكلات في تفعيل ترخيصك، فيمكنك [مراسلتي عبر البريد الإلكتروني]({url}). <br>\nأتأخر أحيانًا في الرد. وأعتذر عن ذلك. لكنني سأعود إليك!\n\nهناك قيد واحد: <br>\nالتراخيص غير مخصصة للمشاركة العلنية. الترخيص الواحد مخصص لشخص واحد. وقد يتم إبطال التراخيص التي تُشارَك علنًا. (المشاركة مع والدتك لا بأس بها.)"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3486,6 +3750,12 @@
     "47: questions.license-future-versions" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "**هل سيعمل ترخيصي مع الإصدارات المستقبلية؟**"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3563,6 +3833,12 @@
     "48: questions.license-future-versions.body" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يغطي ترخيصك جميع إصدارات Mac Mouse Fix 3.x.\n\nقد تتطلب الإصدارات المستقبلية، مثل 4.0، عملية شراء جديدة، لكنني سأحاول تجنب ذلك ما لم يكن ضروريًا لدعم استمرار تطوير التطبيق."
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3640,6 +3916,12 @@
     "49: questions.refund-policy" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "**هل توجد سياسة استرداد؟**"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3717,6 +3999,12 @@
     "50: questions.refund-policy.body" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لا توجد سياسة استرداد رسمية، لكن التطبيق مجاني لمدة 30 يومًا.\n\nإذا واجهت أي مشكلات بعد شراء التطبيق، فتواصل معي وسأبذل قصارى جهدي لمساعدتك."
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3794,6 +4082,12 @@
     "51: questions.open-source" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "**هل سيظل Mac Mouse Fix مفتوح المصدر بعد أن أصبح مدفوعًا؟**"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3871,6 +4165,12 @@
     "52: questions.open-source.body" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "نعم، سيظل Mac Mouse Fix مفتوح المصدر!\n\nأشجّع الجميع على استخدام الشيفرة المصدرية لـ Mac Mouse Fix في مشاريعهم الخاصة، ما داموا لا ينشرون نسخة مطابقة لـ Mac Mouse Fix.\n\nتعرّف على التفاصيل في [رخصة MMF]({url}) التي يُرخَّص بموجبها Mac Mouse Fix 3 وما بعده."
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3948,6 +4248,12 @@
     "53: questions.free-for-donators" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "**هل يمكنني الحصول على Mac Mouse Fix مجانًا إذا كنت قد تبرعت من قبل؟**"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4025,6 +4331,12 @@
     "54: questions.free-for-donators.body" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "نعم! إذا تبرعت عبر PayPal، فانقر [هنا]({url}) لتحصل على **ترخيص مجاني**."
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4102,6 +4414,12 @@
     "55: contributing" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "## كيف يمكنك المساهمة\n\nهناك عدة طرق لمساعدة المشروع.<br>\nاطّلع على [شكر وتقدير]({url}) لمعرفة المزيد عمّن ساهم بالفعل!"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4179,6 +4497,12 @@
     "56: contributing.feedback" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "**تقديم الملاحظات**"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4256,6 +4580,12 @@
     "57: contributing.feedback.body" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يمكنك المساعدة بمشاركة **أفكارك** و**مشكلاتك** و**ملاحظاتك** عبر [مساعد الملاحظات]({url})."
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4333,6 +4663,12 @@
     "58: contributing.money" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "**المساهمة المالية**"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4410,6 +4746,12 @@
     "59: contributing.money.body" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "آمل أن أتمكن من إعالة نفسي ماليًا من خلال Mac Mouse Fix. وبهذه الطريقة يمكنني مواصلة تحسين التطبيق والعمل عليه. إذا أردت المساعدة، فيمكنك:\n1. شراء Mac Mouse Fix بالنقر على الزر في التطبيق، أو بالنقر [هنا]({url_1}).\n2. [التبرع لي]({url_2}) عبر PayPal. لا أحصل على مبلغ كبير من ذلك، لكن التبرع دائمًا لطيف ومحفّز.\n3. [رعايتي]({url_3}) على GitHub. الرعاية الشهرية طريقة رائعة لدعم المشروع ومساعدتي في الحصول على دخل أكثر استقرارًا."
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4487,6 +4829,12 @@
     "60: contributing.translations" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "**إضافة ترجمات**"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4564,6 +4912,12 @@
     "61: contributing.translations.body" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يتوفر Mac Mouse Fix بالإنجليزية والألمانية، إضافةً إلى اللغات المذكورة في [شكر وتقدير]({url_1}).\n\nإذا أردت **المساعدة في ترجمة المشروع**، فانظر [دليل الترجمة]({url_2}).<br>\nوإذا أردت **الإبلاغ عن ترجمات ناقصة أو غير مثالية**، فهذا مفيد جدًا أيضًا. وأفضل طريقة للإبلاغ عن المشكلات هي التعليق أسفل [دليل الترجمة]({url_3})."
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4641,6 +4995,12 @@
     "62: contributing.code" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "**المساهمة بالشيفرة البرمجية**"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4718,6 +5078,12 @@
     "63: contributing.code.body" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إذا أردت المساهمة بشيفرة برمجية، فهذا رائع! سأكون سعيدًا بأي [طلبات سحب]({url}) (pull requests).\n\nلكنني قد لا أقبل جميع طلبات السحب. وإذا أردت التأكد من أن عملك لن يذهب سدى، فيمكنك تقديم طلب سحب أولي *يصف* التغييرات التي تريد إجراءها فقط، ولا يحتوي إلا على القليل من الشيفرة أو لا شيء منها. عندها يمكنني أن أعطيك رأيي وأخبرك ما إذا كنت سأعتمد التغييرات التي تريد إجراءها بهذه الطريقة."
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4795,6 +5161,12 @@
     "64: contributing.footer" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "**شكرًا** لكل من ساهم ودعمني بالفعل في محاولة صنع أفضل برنامج تشغيل للماوس *على الإطلاق*! :)🚀"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4872,6 +5244,12 @@
     "questions.blender" : {
       "extractionState" : "stale",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "**كيف أدور حول الأجسام في تطبيقات 3D مثل Blender؟**"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4949,6 +5327,12 @@
     "questions.blender.body" : {
       "extractionState" : "stale",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "في تطبيقات 3D مثل Blender، تنقر عادةً مع السحب بزر الماوس الأوسط للدوران حول الأجسام.<br>\nلكن إذا عيّنت إجراءات لزر الماوس الأوسط في Mac Mouse Fix، فلن يعمل ذلك بعد الآن.\n\nولحل ذلك، أعرف خيارين:\n1. عيّن النقر والسحب بأحد أزرار الماوس لميزة «التمرير والتنقل». تحاكي هذه الميزة السحب بإصبعين على لوحة تعقب Apple. وهذا يتيح لك، من بين أمور أخرى، الدوران في تطبيقات 3D!\n2. *ألغِ التقاط* زر الماوس الأوسط بحذف جميع الإجراءات المعيّنة له في Mac Mouse Fix. انظر [هذا الدليل]({url}) لمزيد من المعلومات."
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",

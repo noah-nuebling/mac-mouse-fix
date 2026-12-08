@@ -4,6 +4,12 @@
     "accessibility.settings-link.pre-ventura" : {
       "comment" : "Will be used in a context like this: \n   1. Open 'Security & Privacy' Preferences\n   2. Switch on 'Mac Mouse Fix Helper'\n\nBackground info: 'System Preferences' were renamed to 'System Settings' in macOS Ventura. The translation for Ventura and later is defined by 46z-Nd-nh4.title and other entries in AuthorizeAccessibilityView. This here is the string for earlier versions.",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "فتح تفضيلات «الأمن والخصوصية»"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -111,6 +117,12 @@
     "already-using-defaults-toast.3" : {
       "comment" : "This toast notification appears in response to selecting the 'restore-buttons-alert.radio1' radio button.",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أنت تستخدم **بالفعل** الإعداد الافتراضي للماوس ذي **3 أزرار**"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -218,6 +230,12 @@
     "already-using-defaults-toast.5" : {
       "comment" : "This toast notification appears in response to selecting the 'restore-buttons-alert.radio2' radio button.",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أنت تستخدم **بالفعل** الإعداد الافتراضي للماوس ذي **5 أزرار أو أكثر**"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -319,6 +337,12 @@
     "app-version" : {
       "comment" : "Note: %@ will be the app version, e.g. '3.0.0 (22027)'",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الإصدار %@"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2082,6 +2106,12 @@
       "comment" : "",
       "extractionState" : "stale",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "زر الماوس %@"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2405,6 +2435,12 @@
     "capture-toast.button-name.middle" : {
       "comment" : "Note: These button names will be inserted into other \"capture-toast.buttons.[...]\" strings.\n\nExample: \nMiddle Button and Button 4 are now captured by Mac Mouse Fix.",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الزر الأوسط"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2512,6 +2548,12 @@
     "capture-toast.button-name.numbered" : {
       "comment" : "Note: For visual consistency, capitalization of the these button-name strings should probably follow the capitalization of the trigger.substring.button-name.[...] strings.\nSee trigger.substring.button-modifier.2",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الزر %@"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2619,6 +2661,12 @@
     "capture-toast.button-name.primary" : {
       "comment" : "",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الزر الأساسي"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2726,6 +2774,12 @@
     "capture-toast.button-name.secondary" : {
       "comment" : "",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الزر الثانوي"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2833,6 +2887,57 @@
     "capture-toast.buttons.captured.body" : {
       "comment" : "Note: This is a \"pluralizable\" string, which means it has different versions depending on how many buttons the string is talking about.\n\nNote: \"%2$@\" will be replaced with the names of the captured buttons.\nExample where those buttons are \"Middle Button\" and \"Button 4\":\n\"Middle Button and Button 4 are now captured by Mac Mouse Fix.\"\nIf you're editing this in Xcode: Click the disclosure triangles (>) to edit the different versions of the string. Do not localize or modify \"@pluralizable\" - it's just a placeholder. \n",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%#@pluralizable@"
+          },
+          "substitutions" : {
+            "pluralizable" : {
+              "formatSpecifier" : "d",
+              "variations" : {
+                "plural" : {
+                  "few" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "تم التقاط %2$@ الآن بواسطة Mac Mouse Fix"
+                    }
+                  },
+                  "many" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "تم التقاط %2$@ الآن بواسطة Mac Mouse Fix"
+                    }
+                  },
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "تم التقاط %2$@ الآن بواسطة Mac Mouse Fix"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "تم التقاط %2$@ الآن بواسطة Mac Mouse Fix"
+                    }
+                  },
+                  "two" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "تم التقاط %2$@ الآن بواسطة Mac Mouse Fix"
+                    }
+                  },
+                  "zero" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "تم التقاط %2$@ الآن بواسطة Mac Mouse Fix"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3297,6 +3402,57 @@
     "capture-toast.buttons.captured.hint" : {
       "comment" : "Note: The core idea that we want to convey with these ui strings is that, from now on, the button is being 'intercepted' by Mac Mouse Fix. We used the word 'capture' instead of 'intercept' since I think it sounds nicer in English. In your language, you might want to use something closer to 'intercept'.\n\nAlso see: The CapturedButtonsMMF3 document which explains the concept in more detail.",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%#@pluralizable@"
+          },
+          "substitutions" : {
+            "pluralizable" : {
+              "formatSpecifier" : "d",
+              "variations" : {
+                "plural" : {
+                  "few" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "لم تعد التطبيقات الأخرى ترى هذه الأزرار"
+                    }
+                  },
+                  "many" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "لم تعد التطبيقات الأخرى ترى هذه الأزرار"
+                    }
+                  },
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "لم تعد التطبيقات الأخرى ترى هذا الزر"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "لم تعد التطبيقات الأخرى ترى هذه الأزرار"
+                    }
+                  },
+                  "two" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "لم تعد التطبيقات الأخرى ترى هذين الزرين"
+                    }
+                  },
+                  "zero" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "لم تعد التطبيقات الأخرى ترى هذه الأزرار"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3761,6 +3917,12 @@
     "capture-toast.buttons.link" : {
       "comment" : "Note: This links to the CapturedButtonsMMF3 document.",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "[اعرف المزيد](%@)"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3862,6 +4024,57 @@
     "capture-toast.buttons.uncaptured.body" : {
       "comment" : ".",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%#@pluralizable@"
+          },
+          "substitutions" : {
+            "pluralizable" : {
+              "formatSpecifier" : "d",
+              "variations" : {
+                "plural" : {
+                  "few" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "لم يعد يتم التقاط %2$@ بواسطة Mac Mouse Fix"
+                    }
+                  },
+                  "many" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "لم يعد يتم التقاط %2$@ بواسطة Mac Mouse Fix"
+                    }
+                  },
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "لم يعد يتم التقاط %2$@ بواسطة Mac Mouse Fix"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "لم يعد يتم التقاط %2$@ بواسطة Mac Mouse Fix"
+                    }
+                  },
+                  "two" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "لم يعد يتم التقاط %2$@ بواسطة Mac Mouse Fix"
+                    }
+                  },
+                  "zero" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "لم يعد يتم التقاط %2$@ بواسطة Mac Mouse Fix"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4326,6 +4539,57 @@
     "capture-toast.buttons.uncaptured.hint" : {
       "comment" : ".",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%#@pluralizable@"
+          },
+          "substitutions" : {
+            "pluralizable" : {
+              "formatSpecifier" : "d",
+              "variations" : {
+                "plural" : {
+                  "few" : {
+                    "stringUnit" : {
+                      "state" : "new",
+                      "value" : ""
+                    }
+                  },
+                  "many" : {
+                    "stringUnit" : {
+                      "state" : "new",
+                      "value" : ""
+                    }
+                  },
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "new",
+                      "value" : ""
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "new",
+                      "value" : ""
+                    }
+                  },
+                  "two" : {
+                    "stringUnit" : {
+                      "state" : "new",
+                      "value" : ""
+                    }
+                  },
+                  "zero" : {
+                    "stringUnit" : {
+                      "state" : "new",
+                      "value" : ""
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -4791,6 +5055,12 @@
     "capture-toast.scroll.captured.body" : {
       "comment" : "",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تم التقاط **التمرير** الآن بواسطة Mac Mouse Fix"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4880,6 +5150,12 @@
     "capture-toast.scroll.link" : {
       "comment" : "Note: This links to the CapturedScrollWheels document",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "[اعرف المزيد](%@)"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4981,6 +5257,12 @@
     "capture-toast.scroll.uncaptured.body" : {
       "comment" : "",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لم يعد يتم التقاط **التمرير** بواسطة Mac Mouse Fix"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5061,6 +5343,12 @@
     "drag-effect.dock-swipe" : {
       "comment" : "",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spaces وMission Control"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5162,6 +5450,12 @@
     "drag-effect.dock-swipe.hint" : {
       "comment" : "",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "حرّك الماوس:\n - للأعلى لإظهار Mission Control\n - للأسفل لإظهار نوافذ التطبيق\n - لليسار أو لليمين للانتقال بين Spaces\n \nيعمل مثل السحب بـ 3 أصابع على لوحة تعقب Apple"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5263,6 +5557,12 @@
     "drag-effect.scroll-swipe" : {
       "comment" : "",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "التمرير والتنقل"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5364,6 +5664,12 @@
     "drag-effect.scroll-swipe.hint" : {
       "comment" : "",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مرّر بحرية بتحريك الماوس في أي اتجاه\n \nكما يمكنك التنقل بين الصفحات في Safari وحذف الرسائل في Mail وغير ذلك بتحريك الماوس لليسار واليمين\n \nيعمل مثل السحب بإصبعين على لوحة تعقب Apple"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5465,6 +5771,12 @@
     "effect.app-expose" : {
       "comment" : "Note: Apple refers to this feature by different names like 'Application Windows' or 'App Exposé'. In English I chose the same name that is used at\nSystem Settings > Keyboard > Keyboard Shortcuts > Mission Control > Application Windows. (Under macOS 26 Tahoe)\n\nFurther details: Under macOS Sonoma, this feature is called 'App Exposé' in Trackpad settings, but 'Application Windows' in Keyboard Shortcut settings, and other places I found. I also saw 'Show all windows of the front app' and 'Show all open windows for the current app' in Apple's documentation. I went with 'Application Windows' because it's short and 'App Exposé' felt a bit outdated. (Exposé was the predecessor to Mission Control, and the term mostly doesn't occur anymore in macOS now.)",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "نوافذ التطبيق"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5566,6 +5878,12 @@
     "effect.app-expose.hint" : {
       "comment" : "",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إظهار جميع نوافذ التطبيق النشط"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5667,6 +5985,12 @@
     "effect.apple-keys-submenu" : {
       "comment" : "Note: This is the title for a hidden submenu that lets you remap your buttons to keyboard keys that only appear on Apple Keyboards such as the 'Brightness Up' or 'Do Not Disturb' keys. (You can hold option (⎇) to reveal the submenu)",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : " مفاتيح حصرية"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5768,6 +6092,12 @@
     "effect.apple-keys-submenu.hint" : {
       "comment" : "",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اختر مفاتيح متاحة فقط على لوحات مفاتيح Apple"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5869,6 +6199,12 @@
     "effect.apple-shortcut.hint" : {
       "comment" : "",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يعمل مثل الضغط على '%@' على لوحة مفاتيح Apple"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5970,6 +6306,12 @@
     "effect.back" : {
       "comment" : "",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "رجوع"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6071,6 +6413,12 @@
     "effect.back.hint" : {
       "comment" : "",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الرجوع صفحة واحدة في Safari والتطبيقات الأخرى"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6172,6 +6520,12 @@
     "effect.click.middle" : {
       "comment" : "",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "نقرة وسطى"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6273,6 +6627,12 @@
     "effect.click.middle.hint" : {
       "comment" : "",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "افتح الروابط في علامة تبويب جديدة، والصق النص في Terminal، وغير ذلك.\n \nيعمل مثل النقر على زر الماوس الأوسط (ويسمى أيضًا زر عجلة التمرير أو زر الماوس 3) في الماوس العادي."
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6374,6 +6734,12 @@
     "effect.click.primary" : {
       "comment" : "",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "نقرة أساسية"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6457,6 +6823,12 @@
     "effect.click.primary.hint" : {
       "comment" : "",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يعمل مثل النقر على زر الماوس الأساسي (ويسمى أيضًا الزر الأيسر أو زر الماوس 1) في الماوس العادي."
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6558,6 +6930,12 @@
     "effect.click.secondary" : {
       "comment" : "",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "نقرة ثانوية"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6641,6 +7019,12 @@
     "effect.click.secondary.hint" : {
       "comment" : "",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يعمل مثل النقر على زر الماوس الثانوي (ويسمى أيضًا الزر الأيمن أو زر الماوس 2) في الماوس العادي."
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6742,6 +7126,12 @@
     "effect.desktop" : {
       "comment" : "",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إظهار سطح المكتب"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6843,6 +7233,12 @@
     "effect.desktop.hint" : {
       "comment" : "",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إظهار سطح المكتب"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6944,6 +7340,12 @@
     "effect.forward" : {
       "comment" : "",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إلى الأمام"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7045,6 +7447,12 @@
     "effect.forward.hint" : {
       "comment" : "",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الانتقال صفحة واحدة إلى الأمام في Safari والتطبيقات الأخرى"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7146,6 +7554,12 @@
     "effect.launchpad" : {
       "comment" : "",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Launchpad"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7247,6 +7661,12 @@
     "effect.launchpad.hint" : {
       "comment" : "",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "فتح Launchpad"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7348,6 +7768,12 @@
     "effect.left-space" : {
       "comment" : "The English string takes after\nSystem Settings > Keyboard > Keyboard Shortcuts... > Mission Control > Mission Control > Move left a space.\nBut it looks like for some languages, the translation inside macOS is suboptimal, so maybe you can come up with something better.\n[Dec 2025, macOS 26 Tahoe]",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الانتقال إلى Space على اليسار"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7449,6 +7875,12 @@
     "effect.left-space.hint" : {
       "comment" : "Try to keep the translations of Space / Spaces consistent.\n\nIf you're using Xcloc Editor.app, you can find all the translations for 'Spaces' like this:\n- Go to 'All Project Files' (Command-J)\n- Select the search-field (Command-F)\n- Enter 'space'\n-> Now you can see all the occurrences and translations for 'space'!\n\nNote to self:\nThis hint is similar to questions.click-delay.body",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الانتقال إلى Space واحد على اليسار"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7550,6 +7982,12 @@
     "effect.look-up" : {
       "comment" : "Note: 'Look Up' is a feature for looking up words in the dictionary and other places. It can be triggered by pressing Command-Control-D, or by a 'force click' on a Trackpad. \n\nApple uses the term 'Look Up' at\nSystem Settings > Trackpad > Point & Click > Look up & data detectors (in macOS Tahoe)\nThey also have support website about the feature.",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "بحث وQuick Look"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7651,6 +8089,12 @@
     "effect.look-up.hint" : {
       "comment" : "Note: 'Force click' looks a bit weirdly capitalized but it's exactly how Apple spells it on their support website.",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ابحث عن الكلمات في القاموس، واعرض الملفات في Finder بـ Quick Look، وغير ذلك.\n \nيعمل مثل النقر بقوة (Force click) على لوحة تعقب Apple."
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7752,6 +8196,12 @@
     "effect.mission-control" : {
       "comment" : "",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mission Control"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7853,6 +8303,12 @@
     "effect.mission-control.hint" : {
       "comment" : "",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إظهار Mission Control"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7954,6 +8410,12 @@
     "effect.record-shortcut" : {
       "comment" : "",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اختصار لوحة المفاتيح..."
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8055,6 +8517,12 @@
     "effect.record-shortcut.hint" : {
       "comment" : "",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اكتب اختصارًا للوحة المفاتيح، ثم استخدمه من الماوس"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8156,6 +8624,12 @@
     "effect.right-space" : {
       "comment" : "",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الانتقال إلى Space على اليمين"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8257,6 +8731,12 @@
     "effect.right-space.hint" : {
       "comment" : "",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الانتقال إلى Space واحد على اليمين"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8358,6 +8838,12 @@
     "effect.shortcut.hint" : {
       "comment" : "",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يعمل مثل الضغط على '%@' على لوحة المفاتيح"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8459,6 +8945,12 @@
     "effect.smart-zoom" : {
       "comment" : "",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تكبير ذكي"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8560,6 +9052,12 @@
     "effect.smart-zoom.hint" : {
       "comment" : "",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "كبّر أو صغّر في Safari والتطبيقات الأخرى.\n \nيعمل مثل النقر مرتين بإصبعين على لوحة تعقب Apple."
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8661,6 +9159,12 @@
     "enable-timeout-toast" : {
       "comment" : ".",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إذا واجهت **مشكلات في تفعيل** التطبيق، فانقر [هنا](%@)"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8744,6 +9248,12 @@
     "forbidden-capture-toast.1" : {
       "comment" : "Note: This message shows when the user tries to assign an action to the primary mouse button (aka left click) inside Mac Mouse Fix.",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لا يمكن استخدام **زر الماوس الأساسي**\nيُرجى تجربة زر آخر"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8845,6 +9355,12 @@
     "forbidden-capture-toast.2" : {
       "comment" : ".",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لا يمكن استخدام **زر الماوس الثانوي**\nيُرجى تجربة زر آخر"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8946,6 +9462,12 @@
     "free-country" : {
       "comment" : "",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mac Mouse Fix مجاني حاليًا في بلدك (%@)"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9047,6 +9569,12 @@
     "is-disabled-toast" : {
       "comment" : "Note: The \"Login Items Settings\" can be found at \"System Settings > General > Login Items & Extensions\" under macOS 13 Ventura and later. You should probably use the same terminology that is used inside macOS' System Settings.",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تم **تعطيل** Mac Mouse Fix في إعدادات النظام\n\nلتفعيل Mac Mouse Fix:\n\n1. انتقل إلى [إعدادات عناصر تسجيل الدخول](%@)\n2. شغّل «Mac Mouse Fix.app»"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9148,6 +9676,12 @@
     "is-strange-helper-alert.body" : {
       "comment" : "",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لا يمكن تفعيل Mac Mouse Fix لأن هناك **إصدارًا آخر** من Mac Mouse Fix على جهاز الكمبيوتر\n\nلتفعيل Mac Mouse Fix:\n\n1. احذف [الإصدار الآخر](%@)\n2. أفرغ سلة المهملات\n3. أعد تشغيل جهاز Mac\n4. حاول مرة أخرى!"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9249,6 +9783,12 @@
     "is-strange-helper-alert.title" : {
       "comment" : "",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "فشل التفعيل"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9350,6 +9890,12 @@
     "join-list" : {
       "comment" : "Note: This string joins elements in a list except the second-to-last and last one.\nNote: The English string contains a space after the comma.",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "، "
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9451,6 +9997,12 @@
     "join-list.last" : {
       "comment" : "Note: This format string joins the second-to-last element and the last element in a list of items\nNote: \"%1$@\" will be replaced by the second-to-last element, and \"%2$@\" will be replaced by the last element.",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ و%2$@"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -9552,6 +10104,12 @@
     "license-button.activate" : {
       "comment" : "",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تفعيل الترخيص"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9653,6 +10211,12 @@
     "license-button.deactivate" : {
       "comment" : "",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إلغاء تفعيل الترخيص"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9754,6 +10318,12 @@
     "license-toast.activate" : {
       "comment" : "",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تم **تفعيل** ترخيصك! 🎉"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9855,6 +10425,12 @@
     "license-toast.activation-overload" : {
       "comment" : "Note: \"%2$d\", \"%3$d\", and \"%1$@\" are so-called \"C Format Specifers\". They will be replaced by numbers or text when the program runs. Make sure to type the format specifiers exactly like in the English version so that the text-replacement-code works correctly.",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تم تفعيل هذا الترخيص **%2$d** مرة. الحد الأقصى هو **%3$d**.\n\nولهذا السبب، تم إبطال الترخيص. ويهدف ذلك إلى منع القرصنة. إذا كانت لديك أسباب أخرى لتفعيل الترخيص هذا العدد من المرات، فنعتذر عن الإزعاج.\n\nما عليك سوى [التواصل معي](%1$@) وسأزوّدك بترخيص جديد! شكرًا لتفهمك."
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9956,6 +10532,12 @@
     "license-toast.already-active" : {
       "comment" : "",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تطبيقك **مرخّص بالفعل** بهذا المفتاح"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10057,6 +10639,12 @@
     "license-toast.deactivate" : {
       "comment" : "",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تم **إلغاء تفعيل** ترخيصك"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10158,6 +10746,12 @@
     "license-toast.free-country" : {
       "comment" : "",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تعذّر **تفعيل** هذا الترخيص، لكن Mac Mouse Fix **مجاني حاليًا في بلدك**."
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10259,6 +10853,12 @@
     "license-toast.gumroad-error" : {
       "comment" : "",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "حدث **خطأ في خادم الترخيص**\n\nوفيما يلي رسالته:\n\n%@"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10376,6 +10976,12 @@
     "license-toast.no-internet" : {
       "comment" : "",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "هناك **مشكلة في الاتصال بالإنترنت**\n\nتأكد من أن جهاز الكمبيوتر متصل بالإنترنت وأن أي جدار حماية لا يمنع Mac Mouse Fix من الاتصال بالإنترنت.\n\nإذا لم يحل ذلك المشكلة، فتواصل معي [هنا](%@)."
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10476,6 +11082,12 @@
     },
     "license-toast.server-response-invalid" : {
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "هناك **مشكلة في خادم الترخيص**\n\nيُرجى المحاولة مرة أخرى لاحقًا.\n\nإذا استمرت المشكلة، فتواصل معي [هنا](%@)."
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10559,6 +11171,12 @@
     "license-toast.unknown-error" : {
       "comment" : "",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "حدث **خطأ غير معروف**:\n\n%@"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10660,6 +11278,12 @@
     "license-toast.unknown-key" : {
       "comment" : "",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "«**%@**» ليس مفتاح ترخيص صالحًا\n\nتأكد من إدخال مفتاح Mac Mouse Fix تمامًا كما استلمته."
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10761,6 +11385,12 @@
     "license-toast.unknown-reason" : {
       "comment" : "",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "فشل تفعيل ترخيصك لأسباب **غير معروفة**\n\nيُرجى كتابة **تقرير عن الخلل** [هنا](%@)"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10862,6 +11492,12 @@
     "macos-scrolling-hint" : {
       "comment" : "%1$@ will be the name of the System Settings app.\n\nConsider putting the destination in the System Settings on its own line just like English to make the text easier to scan.",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اضبط السرعة في\n[%1$@ > الماوس > سرعة التمرير](%2$@)"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10963,6 +11599,12 @@
     "mail-alert.back" : {
       "comment" : "",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "رجوع"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11064,6 +11706,12 @@
     "mail-alert.body" : {
       "comment" : "",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لا يمكنني الرد إلا نادرًا، لكنني أقرأ جميع الرسائل، وتساعدني ملاحظاتك على تحسين Mac Mouse Fix. شكرًا على ملاحظاتك!"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11165,6 +11813,12 @@
     "mail-alert.send" : {
       "comment" : "",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "كتابة بريد إلكتروني"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11266,6 +11920,12 @@
     "mail-alert.title" : {
       "comment" : "",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "كتابة بريد إلكتروني؟"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11367,6 +12027,12 @@
     "modifer-key.tool.command" : {
       "comment" : "",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الأوامر (⌘)"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11468,6 +12134,12 @@
     "modifer-key.tool.control" : {
       "comment" : "",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تحكم (^)"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11569,6 +12241,12 @@
     "modifer-key.tool.option" : {
       "comment" : "",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Option (⌥)"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11670,6 +12348,12 @@
     "modifer-key.tool.shift" : {
       "comment" : "",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shift (⇧)"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11772,6 +12456,12 @@
       "comment" : "",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يتتبع المحتوى حركة الإصبع"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11879,6 +12569,12 @@
     "precise-scrolling-hint" : {
       "comment" : "The mention of keyboard modifiers is meant to draw attention to the keyboard modifers section of the UI which appears right below. (Search for: 'Scrolling > Keyboard Modifiers')",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مرّر بدقة، حتى بدون مفتاح تعديل، بتحريك عجلة&nbsp;التمرير *ببطء*"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11986,6 +12682,12 @@
     "restore-buttons-alert.back" : {
       "comment" : "",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إلغاء"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12087,6 +12789,12 @@
     "restore-buttons-alert.commit" : {
       "comment" : "",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "استعادة"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12188,6 +12896,12 @@
     "restore-buttons-alert.hint" : {
       "comment" : "Note: '%1$@' will be the name of the mouse, such as 'Logitech M720 Triathlon'",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يفيد الماوس الخاص بك (**%1$@**) بأنه يحتوي على **%2$d** أزرار"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12289,6 +13003,12 @@
     "restore-buttons-alert.radio1" : {
       "comment" : "",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ماوس بـ 3 أزرار"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12390,6 +13110,12 @@
     "restore-buttons-alert.radio2" : {
       "comment" : "If '5+' seems unnatural in your language, translate it as something like '5 or more'. Don't translate '5+' as 'more than 5' (common mistake)",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ماوس بـ 5 أزرار أو أكثر"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12491,6 +13217,12 @@
     "restore-buttons-alert.title" : {
       "comment" : ".",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "استعادة الإعدادات الافتراضية لـ ..."
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12592,6 +13324,12 @@
     "restore-default-buttons-popover.body" : {
       "comment" : "Note: There's a linebreak in English so the popover doesn't become too wide and to aid with readability.",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "**انقر هنا** لتحميل الإعدادات الموصى بها\nللماوس الخاص بك (**%@**)"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12693,6 +13431,12 @@
     "revive-toast" : {
       "comment" : "Note: \"%1$@\" will be a list of mouse features like \"Scrolling\" or \"Buttons\" for which Mac Mouse Fix was enabled. \"%2$@\" will be the menu bar icon.\n\nNote 2: \"&nbsp;\" Creates a \"non-breaking space\" character which prevents the menu bar icon from ending up \"orphaned\" on a separate line from the \"Menu Bar\" text.\n\nNote 3: The mentioned feature in the menu bar lets you disable Mac Mouse Fix's effect on your mouse-buttons/scroll-wheel directly from the menubar. The feature is aimed at temporarily disabling specific features while working with an incompatible app. To permanently disable the features, users should change the settings in the main app instead of the menu bar. Perhaps you can phrase this so it's a bit more obvious than in English? But really, the design should change.\n\nNote 4: The word 'enable' in this context doesn't necessarily have to match the 'Enable Mac Mouse Fix' switch I think.",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تم **تفعيل** Mac Mouse Fix لـ %1$@\nكان قد عُطّل مؤقتًا من شريط&nbsp;القائمة&nbsp;%2$@"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12800,6 +13544,12 @@
     "revive-toast.feature-buttons" : {
       "comment" : "Note: This string will be inserted into the \"revive-toast\" message\nNote 2: These 'feature names' should match the tab names seen in the MMF UI. To find the tab names, search for strings with a \"Comment\" containing \"Toolbar >\"\".",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "**الأزرار**"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12901,6 +13651,12 @@
     "revive-toast.feature-scrolling" : {
       "comment" : ".",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "**التمرير**"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -13002,6 +13758,12 @@
     "scroll-effect.4-pinch" : {
       "comment" : "",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "سطح المكتب وLaunchpad"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -13103,6 +13865,12 @@
     "scroll-effect.4-pinch.hint" : {
       "comment" : "",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مرّر للأعلى لفتح Launchpad وللأسفل لإظهار سطح المكتب\n \nيعمل مثل الضم بـ 4 أصابع على لوحة تعقب Apple"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -13205,6 +13973,12 @@
       "comment" : "",
       "extractionState" : "stale",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مبدّل التطبيقات"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -13307,6 +14081,12 @@
       "comment" : "",
       "extractionState" : "stale",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "انتقل بسرعة بين التطبيقات المفتوحة\n \nيعمل مثل الضغط مع الاستمرار على Command (⌘) ثم الضغط على Tab (⇥) في لوحة المفاتيح"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -13408,6 +14188,12 @@
     "scroll-effect.horizontal" : {
       "comment" : "",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تمرير أفقي"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -13509,6 +14295,12 @@
     "scroll-effect.horizontal.hint" : {
       "comment" : "",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مرّر لليسار واليمين، وتنقّل بين الصفحات في Safari، واحذف الرسائل في Mail، وغير ذلك\n \nيعمل مثل السحب أفقيًا بإصبعين على لوحة تعقب Apple"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -13610,6 +14402,12 @@
     "scroll-effect.precise" : {
       "comment" : "",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تمرير دقيق"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -13711,6 +14509,12 @@
     "scroll-effect.precise.hint" : {
       "comment" : "",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مرّر مسافات صغيرة واستخدم عناصر الواجهة الحساسة بدقة"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -13812,6 +14616,12 @@
     "scroll-effect.rotate" : {
       "comment" : "",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تدوير"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -13913,6 +14723,12 @@
     "scroll-effect.rotate.hint" : {
       "comment" : "",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "دوّر المحتوى في خرائط Apple والتطبيقات الأخرى\n \nيعمل مثل التدوير بإصبعين على لوحة تعقب Apple"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -14014,6 +14830,12 @@
     "scroll-effect.spaces" : {
       "comment" : "",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الانتقال بين Spaces"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -14115,6 +14937,12 @@
     "scroll-effect.spaces.hint" : {
       "comment" : "",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مرّر للأعلى للانتقال إلى Space على اليسار وللأسفل للانتقال إلى Space على اليمين\n \nيعمل مثل السحب أفقيًا بـ 3 أصابع على لوحة تعقب Apple"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -14216,6 +15044,12 @@
     "scroll-effect.swift" : {
       "comment" : "",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تمرير سريع"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -14317,6 +15151,12 @@
     "scroll-effect.swift.hint" : {
       "comment" : "",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مرّر مسافات طويلة بأقل جهد"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -14418,6 +15258,12 @@
     "scroll-effect.zoom" : {
       "comment" : "",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تكبير أو تصغير"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -14519,6 +15365,12 @@
     "scroll-effect.zoom.hint" : {
       "comment" : "",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "كبّر أو صغّر في Safari والخرائط والتطبيقات الأخرى\n \nيعمل مثل الضم للتكبير على لوحة تعقب Apple"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -14620,6 +15472,12 @@
     "system-settings-name" : {
       "comment" : "Note: The name of the system settings app in macOS 13 Ventura and later.",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إعدادات النظام"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -14721,6 +15579,12 @@
     "system-settings-name.pre-ventura" : {
       "comment" : "Note: The name of the system settings app in macOS 12 Monterey and below.",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تفضيلات النظام"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -14822,6 +15686,12 @@
     "thanks.01" : {
       "comment" : "Note: The weird thank-you messages are rare. Feel free to change them if you'd like to leave an easter egg. You can also leave them blank (insert a space character), just make sure to fill out thanks.01 - thanks.03",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "⭐️ شكرًا لشرائك Mac Mouse Fix!"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -14923,6 +15793,12 @@
     "thanks.02" : {
       "comment" : "",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "🙌 شكرًا لشرائك Mac Mouse Fix!"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -15024,6 +15900,12 @@
     "thanks.03" : {
       "comment" : "",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "🚀 شكرًا لدعمك Mac Mouse Fix!"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -15125,6 +16007,12 @@
     "thanks.04" : {
       "comment" : "",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "🌟 شكرًا لاقتنائك Mac Mouse Fix!"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -15226,6 +16114,12 @@
     "thanks.05" : {
       "comment" : "",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "🧠 قرار شراء رائع! ;)"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -15327,6 +16221,12 @@
     "thanks.06" : {
       "comment" : "",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "🔥 ذوق رائع في برامج إصلاح الماوس! ;)"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -15428,6 +16328,12 @@
     "thanks.09" : {
       "comment" : "",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "👽 شاركه مع أصدقائك على Spacebook!"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -15529,6 +16435,12 @@
     "thanks.10" : {
       "comment" : ".",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "🦆 Entengang für immer"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -15630,6 +16542,12 @@
     "thanks.13" : {
       "comment" : "",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "🐹 يجب أن نشتري له ربطة عنق فراشة."
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -15731,6 +16649,12 @@
     "thanks.21" : {
       "comment" : "",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "🐠 ماذا... تكون... أنت؟"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -15832,6 +16756,12 @@
     "thanks.22" : {
       "comment" : "",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "🐁 الحيوان الأليف الخاص بالتاجر!"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -15909,6 +16839,12 @@
     "thanks.25" : {
       "comment" : "",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "🌏 الفئران أولًا، ثم العالم!! >:)"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -16010,6 +16946,12 @@
     "trial-counter.active" : {
       "comment" : "Note: You can use whatever formatting looks natural in your language, such as \"x of y\" instead of \"x/y\".",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اليوم المجاني **%1$d من %2$d**"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -16111,6 +17053,12 @@
     "trial-counter.expired" : {
       "comment" : "",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "انتهت الأيام المجانية"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -16212,6 +17160,12 @@
     "trial-notif.activate-license-button" : {
       "comment" : "",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تفعيل الترخيص"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -16313,6 +17267,12 @@
     "trial-notif.body" : {
       "comment" : "",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مرحبًا! لقد استخدمت Mac Mouse Fix خلال **%1$d** من الأيام حتى الآن. أتمنى أن يعجبك!\n\nإذا أردت الاستمرار في استخدام Mac Mouse Fix، يمكنك [شراءه الآن](%2$@)."
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -16414,6 +17374,12 @@
     "trigger.substring.button-modifier.1" : {
       "comment" : "Note: %@ will be a button name\nExample where %@ is 'Button 4': Click Button 4 + Double Click and Drag Button 5",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "انقر %@ +"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -16515,6 +17481,12 @@
     "trigger.substring.button-modifier.2" : {
       "comment" : "Note: All the \"trigger.substring.[...]\" strings should be lowercase unless there's a specific reason to capitalize them. In English, that reason is that we're using \"Title Case\", but this isn't common in other languages. For example, in German, the substring \"Click and Drag %@\" is localized as \"klicke %@ und ziehe\". Notice that not even the first word is capitalized. That's because these substrings are joined programmatically to create a combined string. So only capitalize words if there's a specific reason (such as \"Title Case\" in English, or capitalization of nouns in German). If you wanna deviate from this that's also fine, just try to stay consistent.",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "انقر مرتين %@ +"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -16616,6 +17588,12 @@
     "trigger.substring.button-modifier.3" : {
       "comment" : "",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "انقر ثلاث مرات %@ +"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -16717,6 +17695,12 @@
     "trigger.substring.button-name.middle" : {
       "comment" : ".",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الزر الأوسط"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -16824,6 +17808,12 @@
     "trigger.substring.button-name.numbered" : {
       "comment" : "",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الزر %@"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -16925,6 +17915,12 @@
     "trigger.substring.button-name.primary" : {
       "comment" : "",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الزر الأساسي"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -17032,6 +18028,12 @@
     "trigger.substring.button-name.secondary" : {
       "comment" : "",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الزر الثانوي"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -17139,6 +18141,12 @@
     "trigger.substring.click.1" : {
       "comment" : "Note: \"%@\" will be a button name (or nothing, if the button name can be inferred from context)\nExample where %@ is \"Button 5\": ⌥⌘ Double Click Button 4 + Click Button 5",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "انقر %@"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -17240,6 +18248,12 @@
     "trigger.substring.click.2" : {
       "comment" : "",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "انقر مرتين %@"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -17341,6 +18355,12 @@
     "trigger.substring.click.3" : {
       "comment" : "",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "انقر ثلاث مرات %@"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -17442,6 +18462,12 @@
     "trigger.substring.drag.1" : {
       "comment" : "",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "انقر و*اسحب* %@"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -17543,6 +18569,12 @@
     "trigger.substring.drag.2" : {
       "comment" : "",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "انقر مرتين و*اسحب* %@"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -17644,6 +18676,12 @@
     "trigger.substring.drag.3" : {
       "comment" : "",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "انقر ثلاث مرات و*اسحب* %@"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -17745,6 +18783,12 @@
     "trigger.substring.drag.flags" : {
       "comment" : "Example: ⌥⌘ and Drag\nNote: This will be used for Drag Actions that only need keyboard modifiers to be activated (And no mouse buttons)\nNote: The modifier flags such as '⌥⌘' will always appear at the _start_ of this string, not at the end.\nNote: Also see trigger.substring.scroll.flags",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "و*اسحب*"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -17846,6 +18890,12 @@
     "trigger.substring.hold.1" : {
       "comment" : "Remember: The strings starting with \"trigger.substring.[...]\" should be lowercase in most languages. See trigger.substring.button-modifier.2 for the explanation.",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اضغط مطولًا %@"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -17947,6 +18997,12 @@
     "trigger.substring.hold.2" : {
       "comment" : "",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "انقر مرتين واضغط مطولًا %@"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -18048,6 +19104,12 @@
     "trigger.substring.hold.3" : {
       "comment" : "",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "انقر ثلاث مرات واضغط مطولًا %@"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -18149,6 +19211,12 @@
     "trigger.substring.scroll.1" : {
       "comment" : "",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "انقر و*مرّر* %@"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -18250,6 +19318,12 @@
     "trigger.substring.scroll.2" : {
       "comment" : "",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "انقر مرتين و*مرّر* %@"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -18351,6 +19425,12 @@
     "trigger.substring.scroll.3" : {
       "comment" : "",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "انقر ثلاث مرات و*مرّر* %@"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -18452,6 +19532,12 @@
     "trigger.substring.scroll.flags" : {
       "comment" : "Example: ⌥⌘ and Scroll\nNote: Also see trigger.substring.drag.flags",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "و*مرّر*"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -18553,6 +19639,12 @@
     "trigger.y.group-row.button-name.middle" : {
       "comment" : "Note: The \"trigger.y.group-row.button-name.[...]\" button names are used as headers to group together actions which are triggered by the same button.\nNote: The \".y\" is there to influence the sorting when you sort by \"Key\" so you hopefully don't have to jump around as much while translating.",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الزر الأوسط"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -18660,6 +19752,12 @@
     "trigger.y.group-row.button-name.numbered" : {
       "comment" : "Note: The comment next to capture-toast.button-name.numbered also applies here.",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الزر %@"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -18761,6 +19859,12 @@
     "trigger.y.group-row.button-name.primary" : {
       "comment" : "",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الزر الأساسي"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -18868,6 +19972,12 @@
     "trigger.y.group-row.button-name.secondary" : {
       "comment" : "",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الزر الثانوي"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -18975,6 +20085,12 @@
     "type-shortcut-prompt" : {
       "comment" : "",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اكتب اختصارًا للوحة المفاتيح"
+          }
+        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",

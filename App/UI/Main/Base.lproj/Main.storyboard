@@ -1401,8 +1401,8 @@ your mouse. (**Logitech M720 Triathlon**)&gt;</string>
                                                 </buttonCell>
                                                 <accessibility identifier="axScrollingRestoreDefaultModifiersButton"/>
                                             </button>
-                                            <gridView horizontalHuggingPriority="1000" verticalHuggingPriority="1000" horizontalCompressionResistancePriority="1000" verticalCompressionResistancePriority="1000" xPlacement="none" yPlacement="none" rowAlignment="none" rowSpacing="10" translatesAutoresizingMaskIntoConstraints="NO" id="93c-HE-afM">
-                                                <rect key="frame" x="59" y="0.0" width="232" height="70"/>
+                                            <gridView horizontalHuggingPriority="1000" verticalHuggingPriority="1000" horizontalCompressionResistancePriority="1000" verticalCompressionResistancePriority="1000" xPlacement="none" yPlacement="none" rowAlignment="none" rowSpacing="10" columnSpacing="0.0" translatesAutoresizingMaskIntoConstraints="NO" id="93c-HE-afM">
+                                                <rect key="frame" x="62" y="0.0" width="226" height="70"/>
                                                 <rows>
                                                     <gridRow id="Ntm-Z4-RP1"/>
                                                     <gridRow id="sPl-WB-CmO"/>
@@ -1417,7 +1417,7 @@ your mouse. (**Logitech M720 Triathlon**)&gt;</string>
                                                             <rect key="frame" x="0.0" y="40" width="113" height="30"/>
                                                             <subviews>
                                                                 <textField focusRingType="none" horizontalHuggingPriority="1000" verticalHuggingPriority="1000" horizontalCompressionResistancePriority="1000" verticalCompressionResistancePriority="1000" translatesAutoresizingMaskIntoConstraints="NO" id="AeU-6d-NTc">
-                                                                    <rect key="frame" x="7" y="16" width="100" height="14"/>
+                                                                    <rect key="frame" x="13" y="16" width="87" height="14"/>
                                                                     <textFieldCell key="cell" lineBreakMode="clipping" title="Scroll Horizontally" id="6Nj-Ed-W5T">
                                                                         <font key="font" metaFont="smallSystem"/>
                                                                         <color key="textColor" name="labelColor" catalog="System" colorSpace="catalog"/>
@@ -1457,9 +1457,9 @@ your mouse. (**Logitech M720 Triathlon**)&gt;</string>
                                                                 <constraint firstItem="GIU-sd-HRi" firstAttribute="leading" relation="greaterThanOrEqual" secondItem="Six-Ec-wMk" secondAttribute="leading" id="AQk-OX-k4Q"/>
                                                                 <constraint firstItem="PpE-2r-BrM" firstAttribute="centerX" secondItem="Six-Ec-wMk" secondAttribute="centerX" id="EIi-1S-JGX"/>
                                                                 <constraint firstItem="AeU-6d-NTc" firstAttribute="centerX" secondItem="Six-Ec-wMk" secondAttribute="centerX" id="GgT-Ue-MLf"/>
-                                                                <constraint firstItem="AeU-6d-NTc" firstAttribute="leading" secondItem="Six-Ec-wMk" secondAttribute="leading" priority="999" constant="5" id="Ke5-He-6eV"/>
+                                                                <constraint firstItem="AeU-6d-NTc" firstAttribute="leading" secondItem="Six-Ec-wMk" secondAttribute="leading" priority="999" constant="15" id="Ke5-He-6eV"/>
                                                                 <constraint firstItem="PpE-2r-BrM" firstAttribute="top" secondItem="AeU-6d-NTc" secondAttribute="bottom" constant="6" id="MBO-TV-kcg"/>
-                                                                <constraint firstItem="AeU-6d-NTc" firstAttribute="leading" relation="greaterThanOrEqual" secondItem="Six-Ec-wMk" secondAttribute="leading" constant="5" id="WDV-OW-yQc"/>
+                                                                <constraint firstItem="AeU-6d-NTc" firstAttribute="leading" relation="greaterThanOrEqual" secondItem="Six-Ec-wMk" secondAttribute="leading" constant="15" id="WDV-OW-yQc"/>
                                                                 <constraint firstAttribute="bottom" secondItem="PpE-2r-BrM" secondAttribute="bottom" constant="5" id="bSg-Ew-OD8"/>
                                                                 <constraint firstItem="AeU-6d-NTc" firstAttribute="top" secondItem="Six-Ec-wMk" secondAttribute="top" id="nRY-ez-2RA"/>
                                                                 <constraint firstItem="GIU-sd-HRi" firstAttribute="trailing" secondItem="PpE-2r-BrM" secondAttribute="leading" constant="-4" id="nZp-2g-rzn"/>
@@ -1469,7 +1469,7 @@ your mouse. (**Logitech M720 Triathlon**)&gt;</string>
                                                     </gridCell>
                                                     <gridCell row="Ntm-Z4-RP1" column="FzS-n2-Mpi" id="zJJ-cS-kkb">
                                                         <customView key="contentView" horizontalHuggingPriority="1000" verticalHuggingPriority="1000" horizontalCompressionResistancePriority="1000" verticalCompressionResistancePriority="1000" translatesAutoresizingMaskIntoConstraints="NO" id="Oos-ni-ewS" userLabel="Mod Capture Layout">
-                                                            <rect key="frame" x="119" y="40" width="113" height="30"/>
+                                                            <rect key="frame" x="113" y="40" width="113" height="30"/>
                                                             <subviews>
                                                                 <textField focusRingType="none" horizontalHuggingPriority="1000" verticalHuggingPriority="1000" horizontalCompressionResistancePriority="1000" verticalCompressionResistancePriority="1000" translatesAutoresizingMaskIntoConstraints="NO" id="xXa-Kc-t6I">
                                                                     <rect key="frame" x="15" y="16" width="83" height="14"/>
@@ -1510,7 +1510,7 @@ your mouse. (**Logitech M720 Triathlon**)&gt;</string>
                                                             </subviews>
                                                             <constraints>
                                                                 <constraint firstAttribute="bottom" secondItem="HZF-jc-NcN" secondAttribute="bottom" constant="5" id="Frz-yG-Tmw"/>
-                                                                <constraint firstItem="xXa-Kc-t6I" firstAttribute="leading" secondItem="Oos-ni-ewS" secondAttribute="leading" priority="999" constant="5" id="Gik-wu-xZ9"/>
+                                                                <constraint firstItem="xXa-Kc-t6I" firstAttribute="leading" secondItem="Oos-ni-ewS" secondAttribute="leading" priority="999" constant="15" id="Gik-wu-xZ9"/>
                                                                 <constraint firstItem="HZF-jc-NcN" firstAttribute="centerX" secondItem="Oos-ni-ewS" secondAttribute="centerX" id="H1F-AM-sKr"/>
                                                                 <constraint firstItem="Qpy-8X-Aos" firstAttribute="trailing" secondItem="HZF-jc-NcN" secondAttribute="leading" constant="-4" id="N7S-lZ-BPN"/>
                                                                 <constraint firstItem="HZF-jc-NcN" firstAttribute="top" secondItem="xXa-Kc-t6I" secondAttribute="bottom" constant="6" id="PRV-D1-3FH"/>
@@ -1518,7 +1518,7 @@ your mouse. (**Logitech M720 Triathlon**)&gt;</string>
                                                                 <constraint firstItem="xXa-Kc-t6I" firstAttribute="centerX" secondItem="Oos-ni-ewS" secondAttribute="centerX" id="eB8-5T-90C"/>
                                                                 <constraint firstItem="Qpy-8X-Aos" firstAttribute="centerY" secondItem="HZF-jc-NcN" secondAttribute="centerY" id="iC6-76-ogu"/>
                                                                 <constraint firstItem="xXa-Kc-t6I" firstAttribute="top" secondItem="Oos-ni-ewS" secondAttribute="top" id="u2C-BG-Koc"/>
-                                                                <constraint firstItem="xXa-Kc-t6I" firstAttribute="leading" relation="greaterThanOrEqual" secondItem="Oos-ni-ewS" secondAttribute="leading" constant="5" id="yfw-kl-g52"/>
+                                                                <constraint firstItem="xXa-Kc-t6I" firstAttribute="leading" relation="greaterThanOrEqual" secondItem="Oos-ni-ewS" secondAttribute="leading" constant="15" id="yfw-kl-g52"/>
                                                             </constraints>
                                                         </customView>
                                                     </gridCell>
@@ -1569,8 +1569,8 @@ your mouse. (**Logitech M720 Triathlon**)&gt;</string>
                                                                 <constraint firstItem="Abk-fb-uRV" firstAttribute="centerX" secondItem="Jp2-3z-uFa" secondAttribute="centerX" id="RF5-z7-C8q"/>
                                                                 <constraint firstItem="PDK-GT-YZg" firstAttribute="top" secondItem="Jp2-3z-uFa" secondAttribute="top" id="S1C-Fi-C3v"/>
                                                                 <constraint firstAttribute="bottom" secondItem="Abk-fb-uRV" secondAttribute="bottom" constant="5" id="SXV-er-Y0q"/>
-                                                                <constraint firstItem="PDK-GT-YZg" firstAttribute="leading" secondItem="Jp2-3z-uFa" secondAttribute="leading" priority="999" constant="5" id="UqL-dN-Yno"/>
-                                                                <constraint firstItem="PDK-GT-YZg" firstAttribute="leading" relation="greaterThanOrEqual" secondItem="Jp2-3z-uFa" secondAttribute="leading" constant="5" id="e0f-gq-KC7"/>
+                                                                <constraint firstItem="PDK-GT-YZg" firstAttribute="leading" secondItem="Jp2-3z-uFa" secondAttribute="leading" priority="999" constant="15" id="UqL-dN-Yno"/>
+                                                                <constraint firstItem="PDK-GT-YZg" firstAttribute="leading" relation="greaterThanOrEqual" secondItem="Jp2-3z-uFa" secondAttribute="leading" constant="15" id="e0f-gq-KC7"/>
                                                                 <constraint firstItem="Abk-fb-uRV" firstAttribute="top" secondItem="PDK-GT-YZg" secondAttribute="bottom" constant="6" id="euk-IU-0fM"/>
                                                                 <constraint firstItem="I3L-q5-tw4" firstAttribute="leading" relation="greaterThanOrEqual" secondItem="Jp2-3z-uFa" secondAttribute="leading" id="pai-PB-IoL"/>
                                                                 <constraint firstItem="I3L-q5-tw4" firstAttribute="centerY" secondItem="Abk-fb-uRV" secondAttribute="centerY" id="sLw-pD-i3h"/>
@@ -1579,7 +1579,7 @@ your mouse. (**Logitech M720 Triathlon**)&gt;</string>
                                                     </gridCell>
                                                     <gridCell row="sPl-WB-CmO" column="FzS-n2-Mpi" id="6NV-IL-ql6">
                                                         <customView key="contentView" horizontalHuggingPriority="1000" verticalHuggingPriority="1000" horizontalCompressionResistancePriority="1000" verticalCompressionResistancePriority="1000" translatesAutoresizingMaskIntoConstraints="NO" id="0nj-L8-QVU" userLabel="Mod Capture Layout">
-                                                            <rect key="frame" x="119" y="0.0" width="113" height="30"/>
+                                                            <rect key="frame" x="113" y="0.0" width="113" height="30"/>
                                                             <subviews>
                                                                 <textField focusRingType="none" horizontalHuggingPriority="1000" verticalHuggingPriority="1000" horizontalCompressionResistancePriority="1000" verticalCompressionResistancePriority="1000" translatesAutoresizingMaskIntoConstraints="NO" id="ZTR-Oj-cl0">
                                                                     <rect key="frame" x="14" y="16" width="85" height="14"/>
@@ -1624,10 +1624,10 @@ your mouse. (**Logitech M720 Triathlon**)&gt;</string>
                                                                 <constraint firstItem="gqo-T2-Nmz" firstAttribute="centerX" secondItem="0nj-L8-QVU" secondAttribute="centerX" id="Qva-PW-Gbu"/>
                                                                 <constraint firstItem="VJe-D7-Rvn" firstAttribute="centerY" secondItem="gqo-T2-Nmz" secondAttribute="centerY" id="TqV-KX-lT2"/>
                                                                 <constraint firstItem="VJe-D7-Rvn" firstAttribute="trailing" secondItem="gqo-T2-Nmz" secondAttribute="leading" constant="-4" id="dHp-fj-cCd"/>
-                                                                <constraint firstItem="ZTR-Oj-cl0" firstAttribute="leading" secondItem="0nj-L8-QVU" secondAttribute="leading" priority="999" constant="5" id="hGq-z9-uu0"/>
+                                                                <constraint firstItem="ZTR-Oj-cl0" firstAttribute="leading" secondItem="0nj-L8-QVU" secondAttribute="leading" priority="999" constant="15" id="hGq-z9-uu0"/>
                                                                 <constraint firstItem="ZTR-Oj-cl0" firstAttribute="centerX" secondItem="0nj-L8-QVU" secondAttribute="centerX" id="kJ1-Sl-gAQ"/>
                                                                 <constraint firstAttribute="bottom" secondItem="gqo-T2-Nmz" secondAttribute="bottom" constant="5" id="lMC-xd-fNq"/>
-                                                                <constraint firstItem="ZTR-Oj-cl0" firstAttribute="leading" relation="greaterThanOrEqual" secondItem="0nj-L8-QVU" secondAttribute="leading" constant="5" id="rtk-LZ-TbL"/>
+                                                                <constraint firstItem="ZTR-Oj-cl0" firstAttribute="leading" relation="greaterThanOrEqual" secondItem="0nj-L8-QVU" secondAttribute="leading" constant="15" id="rtk-LZ-TbL"/>
                                                                 <constraint firstItem="VJe-D7-Rvn" firstAttribute="leading" relation="greaterThanOrEqual" secondItem="0nj-L8-QVU" secondAttribute="leading" id="seC-li-h1F"/>
                                                             </constraints>
                                                         </customView>
