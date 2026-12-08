@@ -69,6 +69,7 @@
                     <menu key="submenu" title="File" id="bib-Uj-vzu">
                         <items>
                             <menuItem title="New" keyEquivalent="n" id="Was-JA-tGl">
+                                <attributedString key="attributedTitle"/>
                                 <connections>
                                     <action selector="newDocument:" target="-1" id="4Si-XN-c54"/>
                                 </connections>
