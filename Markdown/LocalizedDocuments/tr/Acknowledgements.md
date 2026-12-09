@@ -95,6 +95,7 @@ Bu kişiler standart fiyattan çok daha fazlasını harcayarak bana **muhteşem 
 
 **Aralık 2026**
 
+- 🇺🇸&nbsp;Chris&nbsp;Allen
 - 🇧🇬&nbsp;Mattias&nbsp;Mckanic
 - 🇦🇷&nbsp;Eliyahu&nbsp;Emarion
 - 🇻🇳&nbsp;Nguyen&nbsp;Viet&nbsp;Anh

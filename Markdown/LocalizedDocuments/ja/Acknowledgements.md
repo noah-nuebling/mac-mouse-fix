@@ -94,6 +94,7 @@ Mac Mouse Fixを世界中の人々に届けていただき、ありがとうご�
 
 **12月 2026**
 
+- 🇺🇸&nbsp;Chris&nbsp;Allen
 - 🇧🇬&nbsp;Mattias&nbsp;Mckanic
 - 🇦🇷&nbsp;Eliyahu&nbsp;Emarion
 - 🇻🇳&nbsp;Nguyen&nbsp;Viet&nbsp;Anh

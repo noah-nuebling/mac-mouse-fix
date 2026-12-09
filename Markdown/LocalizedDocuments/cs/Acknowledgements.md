@@ -94,6 +94,7 @@ Tito lidé utratili mnohem víc, než je standardní cena, a pohostili mě **Neu
 
 **prosinec 2026**
 
+- 🇺🇸&nbsp;Chris&nbsp;Allen
 - 🇧🇬&nbsp;Mattias&nbsp;Mckanic
 - 🇦🇷&nbsp;Eliyahu&nbsp;Emarion
 - 🇻🇳&nbsp;Nguyen&nbsp;Viet&nbsp;Anh

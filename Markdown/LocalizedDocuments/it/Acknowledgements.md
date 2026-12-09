@@ -94,6 +94,7 @@ Queste persone hanno speso molto più del prezzo standard e mi hanno offerto un 
 
 **dicembre 2026**
 
+- 🇺🇸&nbsp;Chris&nbsp;Allen
 - 🇧🇬&nbsp;Mattias&nbsp;Mckanic
 - 🇦🇷&nbsp;Eliyahu&nbsp;Emarion
 - 🇻🇳&nbsp;Nguyen&nbsp;Viet&nbsp;Anh

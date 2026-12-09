@@ -95,6 +95,7 @@ Những người đã đóng góp nhiều hơn cả giá thông thường và �
 
 **Tháng 12 2026**
 
+- 🇺🇸&nbsp;Chris&nbsp;Allen
 - 🇧🇬&nbsp;Mattias&nbsp;Mckanic
 - 🇦🇷&nbsp;Eliyahu&nbsp;Emarion
 - 🇻🇳&nbsp;Nguyen&nbsp;Viet&nbsp;Anh
