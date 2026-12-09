@@ -16,11 +16,11 @@
 /// MFLinkID
 ///     - Constants for all the URLs we're using throughout the app [Dec 2026]
 ///     - URLs starting with `mmfredirect:` aren't real URLs, they get preprocessed into links for our `redirection-service`. See implementation [Dec 2026]
-///     - We're also still using the raw strings (instead of `MFLinkID` constants from IB. (For `HyperLink's` `MFLinkID` property, the strings still get fed through this module. [Dec 2026])
+///     - We're also still using the raw strings (instead of `MFLinkID` constants) from IB. (For `HyperLink`'s `MFLinkID` property. These strings still get fed through this module. [Dec 2026])
 ///     - Usage consideration: Use `mailto:` links directly, without `mmfredirect:`, since that goes through Safari instead of opening Mail directly (Not sure if stale [Dec 2026])
 
 /// [Dec 2026]
-///     Looks like we're still using some raw `mailto:` links directly in some places. Did I miss others? Any reason for this?
+///     Looks like we're still using some raw `mailto:` links directly in some places in code. Did I miss others? Any reason for this?
 ///         TODO: Collect all urls/links here so it's consistent.
 
 typedef NSString * MFLinkID;
