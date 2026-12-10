@@ -148,6 +148,8 @@ typedef enum {
     /// Process message
     
     {
+        NSMutableAttributedString *_message = [message mutableCopy];
+    
         /// Give first line 'title' style and give remaining lines 'hint' style
         ///     Discussion: [Sep 2025]
         ///         Context / Why we're doing this:
@@ -163,36 +165,42 @@ typedef enum {
         ///             - This is a little 'magical'. We could instead have separate args for the title and subtitle, but then we'd kinda have to split up all the localizable strings into title and subtitle and I'm too lazy for that now. This approach also may be more flexible, since the caller could theoretically override the hint styling, which I might use for the 'Learn More' links at the end of the CaptureToasts.
         ///             - `attributedStringByTrimmingWhitespace` is a bit of a hack. Before, we had some toasts with a single and others with a double linebreak after the first 'title' line. But that looks weird now. The 'semantic' difference is still in the localizable strings but not displayed anymore.
         {
-            auto splitMessage    = [message split: @"\n" maxSplit: 1];
+            
+            NSMutableDictionary *baseAttributes_Title    = [_labelAttributesFromIB mutableCopy]; /// `_labelAttributesFromIB` makes the text centered, prevents orphaned words (`NSLineBreakStrategyPushOut`). Not sure if anything else [Sep 2025] || Orphan-prevention doesn't seem to work (at least in German) Not sure why. `NSLineBreakStrategyPushOut` is present. [Oct 2025]
+            NSMutableDictionary *baseAttributes_Subtitle = [_labelAttributesFromIB mutableCopy];
+            [baseAttributes_Title    addEntriesFromDictionary: [NSAttributedString defaultAttributes]];
+            [baseAttributes_Subtitle addEntriesFromDictionary: [NSAttributedString hintAttributes]];
+            
+            auto splitMessage    = [_message split: @"\n" maxSplit: 1];
             if (splitMessage.count > 1) {
-                auto messageTitle    = splitMessage.firstObject;
-                auto messageSubtitle = splitMessage.lastObject;
+                NSMutableAttributedString *messageTitle    = [[splitMessage firstObject] mutableCopy];
+                NSMutableAttributedString *messageSubtitle = [[splitMessage lastObject] mutableCopy];
                 
-                messageTitle    = [messageTitle    attributedStringByTrimmingWhitespace];
-                messageSubtitle = [messageSubtitle attributedStringByTrimmingWhitespace]; /// Remove double linebreaks. See discussion above.
+                [[messageTitle    mutableString] trimWhitespace];
+                [[messageSubtitle mutableString] trimWhitespace]; /// Remove double linebreaks. See discussion above.
                 { /// Prepend separator to messageSubtitle
-                    NSAttributedString *separator = [@"\n\n" attributed];
+                    NSMutableAttributedString *separator = [@"\n\n" attributed];
                     if ((1)) {
                         /// Set separator size
                         ///     Discussion: [Oct 2025]
                         ///         - By setting the separator size to 4.0, the margin above and below the title looks equal.
                         ///         - But that makes paragraph gaps inside the subtitle larger than the gap between the title and subtitle. Which seems awkward, but it looks fine to me. We can leave the separator size equal to the subtitle size to make those gaps equal.
-                        separator = [separator attributedStringBySettingFontSize: 4.0];
+                        [separator setValue: @(4.0) forAttributePath: kMFAttributedStringPath_FontSize()];
                     }
                     messageSubtitle = astringf(@"%@%@", separator, messageSubtitle);
                 }
                 
-                messageTitle    = [messageTitle    attributedStringByFillingOutBase];
-                messageSubtitle = [messageSubtitle attributedStringByFillingOutBaseAsHint]; /// Style everything after the first line as greyed out, small, hint text
+                [messageTitle    fillOutBaseAttributes: baseAttributes_Title];
+                [messageSubtitle fillOutBaseAttributes: baseAttributes_Subtitle]; /// Style everything after the first line as greyed out, small, hint text
                 
-                message = astringf(@"%@%@", messageTitle, messageSubtitle);
+                _message = astringf(@"%@%@", messageTitle, messageSubtitle);
             }
             else {
-                message = [message attributedStringByFillingOutBase];
+                [_message fillOutBaseAttributes: baseAttributes_Title];
             }
         }
         
-        message = [message attributedStringByAddingAttributesAsBase: _labelAttributesFromIB]; /// This makes the text centered, prevents orphaned words (`NSLineBreakStrategyPushOut`). Not sure if anything else [Sep 2025] || Orphan-prevention doesn't seem to work (at least in German) Not sure why. `NSLineBreakStrategyPushOut` is present. [Oct 2025]
+        message = _message;
     }
     
     /// Set message

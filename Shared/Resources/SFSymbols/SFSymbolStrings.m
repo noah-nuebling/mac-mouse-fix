@@ -37,7 +37,7 @@
     /// Update: Unused now since we use CoolSFSymbols.otf to display sfSymbols representing keys on an Apple Keyboard, in a way that also works in plaintext (tooltips.)
     
     /// Call core
-    NSAttributedString *string = [SFSymbolStrings stringWithSymbolName:symbolName stringFallback:fallbackString font:font];
+    NSMutableAttributedString *string = [[SFSymbolStrings stringWithSymbolName:symbolName stringFallback:fallbackString font:font] mutableCopy];
     
     /// Check darkmode
     BOOL isDarkmode = NO;
@@ -47,14 +47,14 @@
     /// Not sure why this stuff also works for the fallback but it does
         
     if (isDarkmode) {
-        string = [string attributedStringByAddingWeight:0.4 forRange:NULL];
-        string = [string attributedStringByAddingBaseLineOffset:0.39 forRange:NULL];
+        [string setValue: @(0.4)  forAttributePath: kMFAttributedStringPath_FontWeight()];
+        [string setValue: @(0.39) forAttributePath: kMFAttributedStringPath_BaselineOffset()];
     } else {
-        string = [string attributedStringByAddingWeight:0.3 forRange:NULL];
-        string = [string attributedStringByAddingBaseLineOffset:0.39 forRange:NULL];
+        [string setValue: @(0.3)  forAttributePath: kMFAttributedStringPath_FontWeight()];
+        [string setValue: @(0.39) forAttributePath: kMFAttributedStringPath_BaselineOffset()];
     }
     
-    string = [string attributedStringBySettingFontSize:11.4];
+    [string setValue: @(11.4) forAttributePath: kMFAttributedStringPath_FontSize()];
     
     /// Return
     return string;

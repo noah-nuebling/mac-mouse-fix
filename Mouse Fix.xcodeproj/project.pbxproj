@@ -104,11 +104,12 @@
 		4F5F3EF32756F1DB00C350C0 /* ScrollModifiers.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4F5F3EF22756F1DB00C350C0 /* ScrollModifiers.swift */; };
 		4F626E99292A842D00E6FFD5 /* KeyCaptureMode.m in Sources */ = {isa = PBXBuildFile; fileRef = 4F626E98292A842D00E6FFD5 /* KeyCaptureMode.m */; };
 		4F67978C2DCFB76100516167 /* DevToggles.m in Sources */ = {isa = PBXBuildFile; fileRef = 4F67978B2DCFB76100516167 /* DevToggles.m */; };
+		4F6CB85230CA04C8004864F4 /* NSAttributedString+Additions.m in Sources */ = {isa = PBXBuildFile; fileRef = 4F79A82A2605074000076A7E /* NSAttributedString+Additions.m */; };
+		4F6CB85330CA04C8004864F4 /* NSAttributedString+Additions.m in Sources */ = {isa = PBXBuildFile; fileRef = 4F79A82A2605074000076A7E /* NSAttributedString+Additions.m */; };
 		4F6F67A028A8141800C6C40F /* ButtonTabController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4F6F679F28A8141800C6C40F /* ButtonTabController.swift */; };
 		4F70ECB7267E810900325A76 /* IOUtility.m in Sources */ = {isa = PBXBuildFile; fileRef = 4F70ECB6267E810900325A76 /* IOUtility.m */; };
 		4F79A7EF26042E2E00076A7E /* Toast.xib in Resources */ = {isa = PBXBuildFile; fileRef = 4F79A7EE26042E2E00076A7E /* Toast.xib */; };
 		4F79A81C2604317200076A7E /* ToastController.m in Sources */ = {isa = PBXBuildFile; fileRef = 4F79A81B2604317200076A7E /* ToastController.m */; };
-		4F79A82B2605074000076A7E /* NSAttributedString+Additions.m in Sources */ = {isa = PBXBuildFile; fileRef = 4F79A82A2605074000076A7E /* NSAttributedString+Additions.m */; };
 		4F79A83626051E4A00076A7E /* Toast.m in Sources */ = {isa = PBXBuildFile; fileRef = 4F79A83526051E4A00076A7E /* Toast.m */; };
 		4F79C2EA260976950067B381 /* RemapTableTranslator.m in Sources */ = {isa = PBXBuildFile; fileRef = 4F79C2E9260976950067B381 /* RemapTableTranslator.m */; };
 		4F7AB0552606698A0008055E /* UIStrings.m in Sources */ = {isa = PBXBuildFile; fileRef = 4F7AB0542606698A0008055E /* UIStrings.m */; };
@@ -403,7 +404,6 @@
 		4FF93059288026FC0007CCA7 /* PolynomialCappedAccelerationCurve.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4FF93058288026FC0007CCA7 /* PolynomialCappedAccelerationCurve.swift */; };
 		4FFA4E3528B795F30062A1FE /* LicenseUtility.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4FFA4E3428B795F30062A1FE /* LicenseUtility.swift */; };
 		4FFA4E3628B795F30062A1FE /* LicenseUtility.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4FFA4E3428B795F30062A1FE /* LicenseUtility.swift */; };
-		4FFA4E3828B79D410062A1FE /* NSAttributedString+Additions.m in Sources */ = {isa = PBXBuildFile; fileRef = 4F79A82A2605074000076A7E /* NSAttributedString+Additions.m */; };
 		4FFA4E3B28B79D980062A1FE /* String+Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4FDE75A328B25E1A00662314 /* String+Extensions.swift */; };
 		4FFA4E3C28B79D9B0062A1FE /* NSAttributedString+Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4FDE75A628B25FB300662314 /* NSAttributedString+Extensions.swift */; };
 		4FFA4E3E28B7AA250062A1FE /* NotificationLabel.m in Sources */ = {isa = PBXBuildFile; fileRef = 4FD82DDA260575B100664D6F /* NotificationLabel.m */; };
@@ -3544,6 +3544,7 @@
 				4F0D906C2E89731D005859A0 /* TabControllerUtility.swift in Sources */,
 				4FEC9668278BBDC600548604 /* NSColor+Additions.m in Sources */,
 				4FF1DC7B2CC1130700A839AB /* License.m in Sources */,
+				4F6CB85230CA04C8004864F4 /* NSAttributedString+Additions.m in Sources */,
 				4FA40CF628A0CCC600499E53 /* Math.swift in Sources */,
 				4FBC82962DAE93AD00354981 /* MFObserver.m in Sources */,
 				4FF6660025F2C92700689B77 /* Hyperlink.m in Sources */,
@@ -3640,7 +3641,6 @@
 				4FBC834B2DAFD7DB00354981 /* HashablePair.swift in Sources */,
 				4FF27DD72B95B108004744E1 /* Shorthands.swift in Sources */,
 				4F319CBB26252A2D004E5F63 /* ButtonGroupRowView.m in Sources */,
-				4F79A82B2605074000076A7E /* NSAttributedString+Additions.m in Sources */,
 				4FAA3DA92C55DF4F00CBA413 /* InvisibleKeyResponder.m in Sources */,
 				4FA2ADAD308287A000925D0C /* NSTimer+Additions.m in Sources */,
 				4F2E8FD72D52877F00689058 /* MFPlistEncoder.m in Sources */,
@@ -3741,6 +3741,7 @@
 				4F41506429255F880040BA7D /* NSImage+Additions.m in Sources */,
 				4FF7973B2C8245D700C18001 /* Links.m in Sources */,
 				4F2281112C62A36300B9FFEC /* SFSymbolStrings.m in Sources */,
+				4F6CB85330CA04C8004864F4 /* NSAttributedString+Additions.m in Sources */,
 				4FF6669225F2C93A00689B77 /* RoughScroll_old_.m in Sources */,
 				4FF6669825F2C93A00689B77 /* SubPixelator.m in Sources */,
 				4FA3ACC62DED91E100A460FD /* CurveVisualizer.swift in Sources */,
@@ -3837,7 +3838,6 @@
 				4FE479E12933C87A00B75E9B /* ButtonModifiers.m in Sources */,
 				4FA83A29268271E200F3A31B /* PointerSpeed.m in Sources */,
 				4F5971E62901763D00A32656 /* MathObjc.m in Sources */,
-				4FFA4E3828B79D410062A1FE /* NSAttributedString+Additions.m in Sources */,
 				4FFA4E4228B7D2890062A1FE /* FadeAnimations.swift in Sources */,
 				4FAA5602293A41AF00BA782C /* BezierCappedAccelerationCurve.swift in Sources */,
 				4F1B41A62D4BACBA00026C94 /* NSData+Additions.m in Sources */,

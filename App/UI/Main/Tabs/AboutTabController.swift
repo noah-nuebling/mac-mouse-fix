@@ -411,7 +411,7 @@ class AboutTabController: NSViewController {
             }
             
             /// Parse markdown in message
-            let messageAttributed = MarkdownParser.attributedString(withCoolMarkdown: message, fillOutBase: false)!
+            let messageAttributed = MarkdownParser.attributedString(withCoolMarkdown: message)!
             
             /// Replace text
             assignAttributedStringKeepingBase(&trialSectionManager!.currentSection.textField!.attributedStringValue, messageAttributed)

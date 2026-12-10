@@ -79,8 +79,13 @@ import Foundation
             
             let hintStringRaw = String(format: MFLocalizedString("restore-buttons-alert.hint", comment: "Note: '%1$@' will be the name of the mouse, such as 'Logitech M720 Triathlon'"), name!, nOfButtons)
             
-//            let hintString = MarkdownParser.attributedString(withCoolMarkdown: hintStringRaw)?.settingSecondaryLabelColor(forSubstring: nil).settingFontSize(NSFont.smallSystemFontSize).aligningSubstring(nil, alignment: .center).trimmingWhitespace()
-            let hintString = MarkdownParser.attributedString(withCoolMarkdown: hintStringRaw, fillOutBase: true)?.adding(.secondaryLabelColor, for: nil).settingFontSize(NSFont.smallSystemFontSize).adding(.center, for: nil).trimmingWhitespace()
+            //let hintString = MarkdownParser.attributedString(withCoolMarkdown: hintStringRaw)?.settingSecondaryLabelColor(forSubstring: nil).settingFontSize(NSFont.smallSystemFontSize).aligningSubstring(nil, alignment: .center).trimmingWhitespace()
+            let hintString = MarkdownParser.attributedString(withCoolMarkdown: hintStringRaw)
+            hintString?.fillOutBaseAttributes(NSAttributedString.defaultAttributes())
+            hintString?.setValue(NSColor.secondaryLabelColor,            forAttributePath: kMFAttributedStringPath_Color())
+            hintString?.setValue(NSFont.smallSystemFontSize,             forAttributePath: kMFAttributedStringPath_FontSize())
+            hintString?.setValue(NSTextAlignment.center.rawValue,        forAttributePath: kMFAttributedStringPath_Alignment())
+            hintString?.mutableString.trimWhitespace()
             
             if let hintString = hintString {
                 hint = CoolNSTextField(labelWithAttributedString: hintString)
@@ -492,8 +497,9 @@ import Foundation
             let message = String(format: MFLocalizedString("restore-default-buttons-popover.body", comment: "Note: There's a linebreak in English so the popover doesn't become too wide and to aid with readability."), deviceName)
             
             if let attributes = restoreDefaultPopover_stringAttributesFromIB,
-               let newString = MarkdownParser.attributedString(withCoolMarkdown: message, fillOutBase: false)?.addingAttributes(asBase: attributes)
+               let newString = MarkdownParser.attributedString(withCoolMarkdown: message)
            {
+                newString.fillOutBaseAttributes(attributes)
                 self.restoreDefaultPopoverLabel.attributedStringValue = newString
             }
             

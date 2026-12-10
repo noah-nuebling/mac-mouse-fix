@@ -19,6 +19,8 @@
 #import "Mac_Mouse_Fix-Swift.h"
 #import "Localization.h"
 
+#define range(i, n) (int i = 0; i < (n); i++)
+
 @implementation CaptureToasts
 
 typedef enum {
@@ -105,18 +107,18 @@ static NSAttributedString *createSimpleNotificationBody(BOOL didGetCaptured, MFC
     
     /// Get learn more string
     NSString *learnMoreStringRaw = getLocalizedString(inputType, @"link");
-    NSAttributedString *learnMoreString = learnMoreStringRaw ? [MarkdownParser attributedStringWithCoolMarkdown: learnMoreStringRaw fillOutBase: NO] : nil;
+    NSMutableAttributedString *learnMoreString = learnMoreStringRaw ? [MarkdownParser attributedStringWithCoolMarkdown: learnMoreStringRaw] : nil;
     
     /// TEST: Override learn more string size to be system default size despite being part of the 'subtitle' of the Toast
-    if ((1)) learnMoreString = [learnMoreString attributedStringBySettingFontSize: NSFont.systemFontSize];
+    if ((1)) [learnMoreString setValue: @(NSFont.systemFontSize) forAttributePath: kMFAttributedStringPath_FontSize()];
     
     /// Apply markdown to rawBody
-    NSAttributedString *body = [MarkdownParser attributedStringWithCoolMarkdown: rawBody fillOutBase: NO];
+    NSAttributedString *body = [MarkdownParser attributedStringWithCoolMarkdown: rawBody];
     
     if (rawHint.length > 0) {
         
         /// Apply markdown to hint
-        NSAttributedString *hint = [MarkdownParser attributedStringWithCoolMarkdown: rawHint fillOutBase: NO];
+        NSAttributedString *hint = [MarkdownParser attributedStringWithCoolMarkdown: rawHint];
         
         /// Attach hint
         body = astringf(@"%@\n%@", body, hint);
@@ -132,21 +134,22 @@ static NSAttributedString *createSimpleNotificationBody(BOOL didGetCaptured, MFC
     return body;
 }
 
-static NSAttributedString *createButtonsNotificationBody(NSArray<NSString *> *capturedItemArray, NSArray<NSString *> *uncapturedItemArray) {
+static NSAttributedString *createButtonsNotificationBody(NSArray<NSString *> *capturedItemArrayArg, NSArray<NSString *> *uncapturedItemArrayArg) {
     
     /// Create body
-    NSAttributedString *body = @"".attributed;
+    NSMutableAttributedString *body = [@"" attributed];
+    
+    /// Make mutable
+    NSMutableArray *capturedItemArray   = [capturedItemArrayArg mutableCopy];
+    NSMutableArray *uncapturedItemArray = [uncapturedItemArrayArg mutableCopy];
     
     /// Extract captured/uncaptured count
-    NSInteger capturedCount = capturedItemArray.count;
-    NSInteger uncapturedCount = uncapturedItemArray.count;
+    NSInteger capturedCount = [capturedItemArray count];
+    NSInteger uncapturedCount = [uncapturedItemArray count];
     
     /// Add markdown emphasis to items
-    NSString *(^addMDEmphasis)(NSString *) = ^NSString *(NSString *item) {
-        return stringf(@"**%@**", item);
-    };
-    capturedItemArray = [capturedItemArray map:addMDEmphasis];
-    uncapturedItemArray = [uncapturedItemArray map:addMDEmphasis];
+    for range(i, [capturedItemArray count])   [capturedItemArray   replaceObjectAtIndex: i withObject: stringf(@"**%@**", [capturedItemArray objectAtIndex: i])];
+    for range(i, [uncapturedItemArray count]) [uncapturedItemArray replaceObjectAtIndex: i withObject: stringf(@"**%@**", [uncapturedItemArray objectAtIndex: i])];
     
     /// Create natural language list of items
     NSString *capturedItemEnumeration = [UIStrings naturalLanguageListFromStringArray:capturedItemArray];
@@ -173,16 +176,16 @@ static NSAttributedString *createButtonsNotificationBody(NSArray<NSString *> *ca
     }
     
     /// Apply Markdown
-    NSAttributedString *capturedBody   = [MarkdownParser attributedStringWithCoolMarkdown: capturedBodyRaw    fillOutBase: NO];
-    NSAttributedString *uncapturedBody = [MarkdownParser attributedStringWithCoolMarkdown: uncapturedBodyRaw  fillOutBase: NO];
-    NSAttributedString *capturedHint   = [MarkdownParser attributedStringWithCoolMarkdown: capturedHintRaw    fillOutBase: NO];
-    NSAttributedString *uncapturedHint = [MarkdownParser attributedStringWithCoolMarkdown: uncapturedHintRaw  fillOutBase: NO];
+    NSMutableAttributedString *capturedBody   = [MarkdownParser attributedStringWithCoolMarkdown: capturedBodyRaw];
+    NSMutableAttributedString *uncapturedBody = [MarkdownParser attributedStringWithCoolMarkdown: uncapturedBodyRaw];
+    NSMutableAttributedString *capturedHint   = [MarkdownParser attributedStringWithCoolMarkdown: capturedHintRaw];
+    NSMutableAttributedString *uncapturedHint = [MarkdownParser attributedStringWithCoolMarkdown: uncapturedHintRaw];
     
     
     /// Capitalize the two bodys
     ///     Note: That's because the start of the body might be the natural language list, which is not capitalized.
-    capturedBody = [capturedBody attributedStringByCapitalizingFirst];
-    uncapturedBody = [uncapturedBody attributedStringByCapitalizingFirst];
+    [[capturedBody   mutableString] capitalizeFirst];
+    [[uncapturedBody mutableString] capitalizeFirst];
     
     /// Attach bodys to combined body
     /// Note:
@@ -205,16 +208,16 @@ static NSAttributedString *createButtonsNotificationBody(NSArray<NSString *> *ca
     }
         
     /// Get learn more string
-    NSAttributedString *learnMoreString = [MarkdownParser attributedStringWithCoolMarkdown: getLocalizedString(kMFCapturedInputTypeButtons, @"link") fillOutBase: false];
+    NSMutableAttributedString *learnMoreString = [MarkdownParser attributedStringWithCoolMarkdown: getLocalizedString(kMFCapturedInputTypeButtons, @"link")];
     
     /// TEST: Override learn more string size to be system default size despite being part of the 'subtitle' of the Toast
-    if ((1)) learnMoreString = [learnMoreString attributedStringBySettingFontSize: NSFont.systemFontSize];
+    if ((1)) [learnMoreString setValue: @([NSFont systemFontSize]) forAttributePath: kMFAttributedStringPath_FontSize()];
     
     /// Attach learnMore string to body
     body = astringf(@"%@%@", body, learnMoreString);
     
     /// Trim
-    body = [body attributedStringByTrimmingWhitespace];
+    [[body mutableString] trimWhitespace];
     
     /// Return
     return body;
@@ -321,9 +324,11 @@ static NSString *getLocalizedString(MFCapturedInputType inputType, NSString *sim
 }
 
 static NSArray *buttonStringArrayFromButtonNumberArray(NSArray<NSNumber *> *buttons) {
-    return [buttons map:^id _Nonnull(NSNumber * _Nonnull button) {
-        return [UIStrings getButtonString:button.intValue context:kMFButtonStringUsageContextCaptureNotification];
-    }];
+    
+    NSMutableArray *result = [NSMutableArray new];
+    for (NSNumber *button in buttons)
+        [result addObject: [UIStrings getButtonString: [button intValue] context: kMFButtonStringUsageContextCaptureNotification]];
+    return result;
 }
 //static NSString *buttonStringFromButtonNumberArray(NSArray<NSNumber *> *buttons) {
 //    NSArray *buttonStrings = buttonStringArrayFromButtonNumberArray(buttons);

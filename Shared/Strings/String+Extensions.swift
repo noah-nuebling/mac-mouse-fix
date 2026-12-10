@@ -18,8 +18,8 @@ extension String {
         if fontSize == nil {
             return NSAttributedString(string: self).image()
         } else {
-            var s = NSAttributedString(string: self)
-            s = s.settingFontSize(fontSize!)
+            let s = NSMutableAttributedString(string: self)
+            s.setValue(fontSize, forAttributePath: kMFAttributedStringPath_FontSize())
             return s.image()
         }
     }

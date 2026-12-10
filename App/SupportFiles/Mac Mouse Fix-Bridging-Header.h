@@ -65,5 +65,6 @@
 #import "Localization.h"
 #import "Threads.h"
 #import "SecureStorage.h"
+#import "MFDescriptionWithIndent.h"
 
 #endif /* Mac_Mouse_Fix_Bridging_Header_h */

@@ -13,7 +13,7 @@ import Foundation
     
     @objc static func showDeactivationToast() {
         let messageRaw = MFLocalizedString("license-toast.deactivate", comment: "")
-        let message = MarkdownParser.attributedString(withCoolMarkdown: messageRaw, fillOutBase: false)!
+        let message = MarkdownParser.attributedString(withCoolMarkdown: messageRaw)!
         ToastController.attachNotification(withMessage: message, forDuration: kMFToastDurationAutomatic)
     }
     
@@ -26,7 +26,7 @@ import Foundation
             message = MFLocalizedString("license-toast.already-active", comment: "")
         }
         
-        ToastController.attachNotification(withMessage: MarkdownParser.attributedString(withCoolMarkdown: message, fillOutBase: false)!, /// Is it safe to force-unwrap this?
+        ToastController.attachNotification(withMessage: MarkdownParser.attributedString(withCoolMarkdown: message)!, /// Is it safe to force-unwrap this?
                                            forDuration: kMFToastDurationAutomatic)
     }
     
@@ -149,7 +149,7 @@ import Foundation
         ///             > Swapped for `MainAppState.shared.window`. Now *all* uses of `[ToastNotificationController attachNotificationWithMessage:]` use `MainAppState.shared.window`. We could just build it into `[ToastNotificationController attachNotificationWithMessage:]`.
         ///        >>> Update: [Oct 2025] Moved this all into `ToastController` (Formerly ToastNotificationController) –– Can delete this discussion
 
-        ToastController.attachNotification(withMessage: MarkdownParser.attributedString(withCoolMarkdown: message, fillOutBase: false)!,
+        ToastController.attachNotification(withMessage: MarkdownParser.attributedString(withCoolMarkdown: message)!,
                                            forDuration: kMFToastDurationAutomatic)
     }
     

@@ -27,7 +27,7 @@ import Foundation
                 
                 var rawMessage = MFLocalizedString("enable-timeout-toast", comment: ".") /// Used to have a &nbsp; here but we assume that's unnecessary with NSLineBreakStrategyPushOut (haven't tested) [Nov 2025]
                 rawMessage = String(format: rawMessage, Links.link(kMFLinkID_VenturaEnablingGuide) ?? "")
-                ToastController.attachNotification(withMessage: MarkdownParser.attributedString(withCoolMarkdown: rawMessage, fillOutBase: false)!, forDuration: 10.0)
+                ToastController.attachNotification(withMessage: MarkdownParser.attributedString(withCoolMarkdown: rawMessage)!, forDuration: 10.0)
             }
         ],
         [
@@ -36,7 +36,7 @@ import Foundation
                 var messageRaw = MFLocalizedString("is-disabled-toast", comment: "Note: The \"Login Items Settings\" can be found at \"System Settings > General > Login Items & Extensions\" under macOS 13 Ventura and later. You should probably use the same terminology that is used inside macOS' System Settings.")
                 messageRaw = String(format: messageRaw, Links.link(kMFLinkID_MacOSSettingsLoginItems) ?? "")
                 
-                let message = MarkdownParser.attributedString(withCoolMarkdown: messageRaw, fillOutBase: false)
+                let message = MarkdownParser.attributedString(withCoolMarkdown: messageRaw)
                 mfrun(CFRunLoopGetMain()) { /// UI stuff needs to be called from the main thread
                     if let window = NSApp.mainWindow, let message = message {
                         ToastController.attachNotification(withMessage: message, forDuration: kMFToastDurationAutomatic)
@@ -51,7 +51,7 @@ import Foundation
             "block":
             {
                 let messageRaw = MFLocalizedString("forbidden-capture-toast.1", comment: "Note: This message shows when the user tries to assign an action to the primary mouse button (aka left click) inside Mac Mouse Fix.")
-                let message = MarkdownParser.attributedString(withCoolMarkdown: messageRaw, fillOutBase: false)!;
+                let message = MarkdownParser.attributedString(withCoolMarkdown: messageRaw)!;
                 ToastController.attachNotification(withMessage: message, forDuration: kMFToastDurationAutomatic)
             },
         ],
@@ -60,7 +60,7 @@ import Foundation
             "block":
             {
                 let messageRaw = MFLocalizedString("forbidden-capture-toast.2", comment: ".")
-                let message = MarkdownParser.attributedString(withCoolMarkdown: messageRaw, fillOutBase: false)!;
+                let message = MarkdownParser.attributedString(withCoolMarkdown: messageRaw)!;
                 ToastController.attachNotification(withMessage: message, forDuration: kMFToastDurationAutomatic)
             },
         ],
@@ -69,7 +69,7 @@ import Foundation
             "block":
             {
                 let messageRaw = MFLocalizedString("already-using-defaults-toast.3", comment: "This toast notification appears in response to selecting the 'restore-buttons-alert.radio1' radio button.") /// Old note: (Removed because doesn't help localizers I think. We dont' wanna train localizers to ignore comments, so we don't want useless ones.) "Note: This text is displayed in a notification after the user tries to load the default settings for mice with 3 buttons on the Buttons Tab.")
-                let message = MarkdownParser.attributedString(withCoolMarkdown: messageRaw, fillOutBase: false)!
+                let message = MarkdownParser.attributedString(withCoolMarkdown: messageRaw)!
                 mfrun(CFRunLoopGetMain()) {
                     ToastController.attachNotification(withMessage: message, forDuration: kMFToastDurationAutomatic)
                 }
@@ -80,7 +80,7 @@ import Foundation
             "block":
             {
                 let messageRaw = MFLocalizedString("already-using-defaults-toast.5", comment: "This toast notification appears in response to selecting the 'restore-buttons-alert.radio2' radio button.")
-                let message = MarkdownParser.attributedString(withCoolMarkdown: messageRaw, fillOutBase: false)!
+                let message = MarkdownParser.attributedString(withCoolMarkdown: messageRaw)!
                 mfrun(CFRunLoopGetMain()) {
                     ToastController.attachNotification(withMessage: message, forDuration: kMFToastDurationAutomatic)
                 }
@@ -152,10 +152,10 @@ import Foundation
                 """
             ),
             revivedFeatures, "%@") /// Note on `&nbsp;`: [Sep 2025] We're already using `NSLineBreakStrategyPushOut` to prevent orphaned words, but it doesn't seem to work for the CoolMenuBarIcon.
-        var message = MarkdownParser.attributedString(withCoolMarkdown: messageRaw, fillOutBase: false)!
+        var message = MarkdownParser.attributedString(withCoolMarkdown: messageRaw)!
         let symbolString = SFSymbolStrings.string(withSymbolName: "CoolMenuBarIcon", stringFallback: "<Mac Mouse Fix Menu Bar Item>", font: ToastController.defaultFont()) ///NSAttributedString(symbol: "CoolMenuBarIcon", hPadding: 0.0, vOffset: -6, fallback: "<Mac Mouse Fix Menu Bar Item>")
         var args: [NSAttributedString?] = [symbolString]
-        message = NSAttributedString(attributedFormat: message, args: &args, argcount: Int32(args.count))
+        message = NSMutableAttributedString(attributedFormat: message, args: &args, argcount: Int32(args.count))
         
         /// Show message
         ToastController.attachNotification(withMessage: message, forDuration: kMFToastDurationAutomatic)

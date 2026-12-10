@@ -13,9 +13,7 @@ class MarkdownTextField: CoolNSTextField {
     
     /// This is intended to be used in IB, and it will parse the string set in IB as markdown automatically
     
-    required init?(coder: NSCoder) {
-        
-        /// Init from IB
+    required init?(coder: NSCoder) { /// Init from IB
         
         /// Init super
         super.init(coder: coder)
@@ -27,12 +25,15 @@ class MarkdownTextField: CoolNSTextField {
         /// - (Should parametrize this probably and put it into CoolNSTextField but whatever)
         /// - Turing this off, because 1. Any linebreak with a `\n` character is considered a new paragraph, so this messes up existing UI strings 2. If we're using several paragraphs in any of the UI text we need to STOP. cause that's too much text.
         if (false) {
-            self.attributedStringValue = self.attributedStringValue.addingParagraphSpacing(5.0, for: nil)
+            let str = self.attributedStringValue.mutableCopy() as! NSMutableAttributedString;
+            str.setValue(5.0, forAttributePath: kMFAttributedStringPath_ParagraphSpacing())
+            self.attributedStringValue = str
         }
         
         /// Fill out attributedString
         ///     With textField properties
-        if (false) {
+        #if false
+        {
             var str = self.attributedStringValue.copy() as! NSAttributedString /// attributedStringValue is empty from what I've seen
             if let font = self.font {
                 str = str.adding(font, for: nil)
@@ -42,10 +43,12 @@ class MarkdownTextField: CoolNSTextField {
                 str = str.adding(color, for: nil)
             }
         }
+        #endif
         
         /// Disable orphaned words [Oct 2025]
         if (false) { /// Disable cause I'm not sure this has unintended consequences. See `getIntentionalFontAttributes` mechanism [Oct 2025] || Also note that this won't apply for all textfields in the app. E.g. NSAlerts.
-            self.attributedStringValue = self.attributedStringValue.disablingOrphanedWords(for: nil)
+            let str = self.attributedStringValue.mutableCopy() as! NSMutableAttributedString
+            str.setValue(NSParagraphStyle.LineBreakStrategy.pushOut.rawValue, forAttributePath: kMFAttributedStringPath_LineBreakStrategy())
         }
         
         /// Parse md
@@ -55,7 +58,7 @@ class MarkdownTextField: CoolNSTextField {
         ///        It still worked in commit 2463689a86ef44f9631fda01b089e1f51f52e350
         ///        Update: Works now (after some refactors) We might have forgotten `fillOutBase: false` (Maybe MarkdownParser shouldn't have that feature to begin with.) [Oct 2025]
         
-        guard let md = MarkdownParser.attributedString(withCoolMarkdown: self.stringValue, fillOutBase: false) else { return }
+        guard let md = MarkdownParser.attributedString(withCoolMarkdown: self.stringValue) else { return }
         assignAttributedStringKeepingBase(&self.attributedStringValue, md)
     }
     
@@ -76,7 +79,9 @@ class CoolNSTextField: NSTextField {
     }
     convenience init(hintWithAttributedString hintString: NSAttributedString) { /// Wny is this not in a NSTextField extension?
         
-        let hintString = hintString.fillingOutBaseAsHint()
+        let hintString = hintString.mutableCopy() as! NSMutableAttributedString
+        hintString.fillOutBaseAttributes(NSAttributedString.hintAttributes())
+        
         self.init(labelWithAttributedString: hintString)
         _configureForAttributedString()
     }

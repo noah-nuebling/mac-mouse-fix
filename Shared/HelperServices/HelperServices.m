@@ -591,7 +591,7 @@ NSString *launchctl_print(NSString *identifier) {
         assert([identifier isEqual:kMFLaunchdHelperIdentifier]);
         
         NSString *launchctlOutput = launchctl_list(identifier);
-        NSString *executablePath = [launchctlOutput substringWithRegex:@"(?<=\"Program\" = \").*(?=\";)"];
+        NSString *executablePath = [launchctlOutput substringMatchingRegex: @"(?<=\"Program\" = \").*(?=\";)"];
         
         return executablePath;
     }

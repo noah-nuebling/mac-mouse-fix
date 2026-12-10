@@ -105,7 +105,9 @@ func applyHardcodedTabWidth(_ tabName: String, _ tabController: NSViewController
             /// Remove manual linebreaks
             for t in widthControllingTextFields {
                 /// - [ ] TODO: Insert an assert(false) here if we still find manual linebreaks. (?)
-                t?.attributedStringValue = t!.attributedStringValue.replacing("\n", with: " ".attributed())
+                let str = t!.attributedStringValue.mutableCopy() as! NSMutableAttributedString;
+                str.mutableString.replaceOccurencesOfString(ofString: "\n", withString: " ")
+                t?.attributedStringValue = str
             }
         }
         else {

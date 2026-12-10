@@ -150,7 +150,9 @@ import ReactiveSwift
                 deviceName = deviceName.substring(from: deviceManufacturer.length) as NSString
             }
             
-            result.name = (String(format: "%@ %@", deviceManufacturer, deviceName) as NSString).stringByTrimmingWhiteSpace()
+            let newName = NSMutableString(string: String(format: "%@ %@", deviceManufacturer, deviceName))
+            newName.trimWhitespace()
+            result.name = newName;
             
             result.nOfButtons = (info["nOfButtons"] as! NSNumber).intValue
             

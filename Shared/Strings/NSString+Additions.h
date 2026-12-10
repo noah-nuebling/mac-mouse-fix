@@ -12,14 +12,22 @@
 
 @interface NSString (Additions)
 
-/// Note: [May 2025] Shouldn't the nullability annotations be outside the `MF_SWIFT_UNBRIDGED` macro?
-- (MF_SWIFT_UNBRIDGED(NSString              *_Nullable)) substringWithRegex: (MF_SWIFT_UNBRIDGED(NSString *_Nonnull))regex                                                                                                      NS_REFINED_FOR_SWIFT;
-- (MF_SWIFT_UNBRIDGED(NSAttributedString    *_Nonnull))  attributed                                                                                                                                                             NS_REFINED_FOR_SWIFT;
-- (MF_SWIFT_UNBRIDGED(NSString              *_Nonnull))  firstCapitalized                                                                                                                                                       NS_REFINED_FOR_SWIFT;
-- (MF_SWIFT_UNBRIDGED(NSString              *_Nonnull))  stringByRemovingAllWhiteSpace                                                                                                                                          NS_REFINED_FOR_SWIFT;
-- (MF_SWIFT_UNBRIDGED(NSString              *_Nonnull))  stringByTrimmingWhiteSpace                                                                                                                                             NS_REFINED_FOR_SWIFT;
-- (MF_SWIFT_UNBRIDGED(NSString              *_Nonnull))  stringByAddingIndent: (NSInteger)indent                                                                                                                                NS_REFINED_FOR_SWIFT;
-- (MF_SWIFT_UNBRIDGED(NSString              *_Nonnull))  stringByAddingIndent: (NSInteger)indent                                                    withCharacter: (MF_SWIFT_UNBRIDGED(NSString *_Nonnull))indentCharacter      NS_REFINED_FOR_SWIFT;
-- (MF_SWIFT_UNBRIDGED(NSString              *_Nonnull))  stringByPrependingCharacter: (MF_SWIFT_UNBRIDGED(NSString *_Nonnull))prependedCharacter    count: (NSInteger)count                                                     NS_REFINED_FOR_SWIFT;
+    + (NSString *_Nonnull) stringRepeatingString: (NSString *_Nonnull)base count: (int)count; /// Too lazy to add `NS_REFINED_FOR_SWIFT` since it's not used from Swift currently [Dec 2026]
 
+    - (MF_SWIFT_UNBRIDGED(NSString                  *)_Nullable) substringMatchingRegex: (MF_SWIFT_UNBRIDGED(NSString *)_Nonnull)regex  NS_REFINED_FOR_SWIFT;
+    - (MF_SWIFT_UNBRIDGED(NSMutableAttributedString *)_Nonnull)  attributed                                                             NS_REFINED_FOR_SWIFT;
+
+@end
+
+@interface NSMutableString (Additions)
+    
+    - (void) capitalizeFirst;
+    - (void) trimWhitespace;
+    
+    - (void) replaceCharactersFromSet:  (MF_SWIFT_UNBRIDGED(NSCharacterSet *)_Nonnull)characterSet withString: (MF_SWIFT_UNBRIDGED(NSString *)_Nonnull)replacement   NS_REFINED_FOR_SWIFT;
+    - (void) replaceOccurencesOfString: (MF_SWIFT_UNBRIDGED(NSString *)_Nonnull)searched           withString: (MF_SWIFT_UNBRIDGED(NSString *)_Nonnull)replacement   NS_REFINED_FOR_SWIFT;
+    
+    - (void) prependString: (MF_SWIFT_UNBRIDGED(NSString *)_Nonnull)indentCharacter    toEachLineWithCount: (int)count NS_REFINED_FOR_SWIFT;
+    - (void) prependString: (MF_SWIFT_UNBRIDGED(NSString *)_Nonnull)prependedCharacter count: (int)count               NS_REFINED_FOR_SWIFT;
+    
 @end

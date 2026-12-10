@@ -142,7 +142,8 @@ class TrialNotificationController: NSWindowController {
             /// Set the bodyString
             let bodyBase = MFLocalizedString("trial-notif.body", comment: "")
             let bodyFormatted = String(format: bodyBase, trialState.daysOfUseUI, licenseConfig.quickPayLink)
-            let bodyMarkdown = MarkdownParser.attributedString(withCoolMarkdown: bodyFormatted, fillOutBase: true)!
+            let bodyMarkdown = MarkdownParser.attributedString(withCoolMarkdown: bodyFormatted)!
+            bodyMarkdown.fillOutBaseAttributes(NSAttributedString.defaultAttributes())
             body.textStorage?.setAttributedString(bodyMarkdown)
             
             /// Layout contentView

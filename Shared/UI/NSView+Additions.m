@@ -33,13 +33,9 @@
 #pragma mark - Accessing related views
 
 - (NSArray<NSView *> *)nestedSubviews {
-    
-    NSArray<NSView *> *subviews = self.subviews;
-    NSArray<NSArray<NSView *> *> *recursiveSubviews = [subviews map:^id _Nonnull(NSView *mappedView) {
-        return mappedView.nestedSubviews;
-    }];
-    NSArray<NSView *> *recursiveSubviewsFlat = recursiveSubviews.flattenedArray;
-    return [self.subviews arrayByAddingObjectsFromArray:recursiveSubviewsFlat];
+    NSMutableArray *recursiveSubviews = [[self subviews] mutableCopy];
+    for (id v in [self subviews]) [recursiveSubviews addObjectsFromArray: [v nestedSubviews]];
+    return recursiveSubviews;
 }
 
 - (NSArray *)nestedSubviewsWithIdentifier:(NSUserInterfaceItemIdentifier)identifier {

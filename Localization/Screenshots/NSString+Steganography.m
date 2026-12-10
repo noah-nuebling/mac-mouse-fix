@@ -73,21 +73,23 @@ static NSRegularExpression *secretMessageRegex(void) {
 
 @implementation NSAttributedString (MFSteganography)
 
-- (NSAttributedString *)attributedStringByAppendingStringAsSecretMessage:(NSString *)message {
-    NSString *encodedMessage = [message encodedAsSecretMessage];
-    NSAttributedString *result = [self attributedStringByAppending:encodedMessage.attributed];
-    return result;
-}
+    - (NSAttributedString *)attributedStringByAppendingStringAsSecretMessage:(NSString *)message {
+        NSMutableAttributedString *result = [self mutableCopy];
+        [result appendAttributedString: [[message encodedAsSecretMessage] attributed]];
+        return result;
+    }
 
-- (NSArray<FoundSecretMessage *> *)_secretMessages {
-    NSArray *result = [self.string _secretMessages];
-    return result;
-}
+    - (NSArray<FoundSecretMessage *> *)_secretMessages {
+        NSArray *result = [self.string _secretMessages];
+        return result;
+    }
 
-- (NSAttributedString *)withoutSecretMessages { /// Also see `-[NSString withoutSecretMessages]` below [Dec 2025]
-    assert(false); /// Unused [Dec 2025]
-    return [self attributedStringByReplacing: secretMessageRegexString() with: @"".attributed options: NSRegularExpressionSearch];
-}
+    - (NSAttributedString *)withoutSecretMessages { /// Also see `-[NSString withoutSecretMessages]` below [Dec 2025]
+        assert(false); /// Unused [Dec 2025]
+        NSMutableAttributedString *result = [self mutableCopy];
+        [[result mutableString] replaceOccurrencesOfString: secretMessageRegexString() withString: @"" options: NSRegularExpressionSearch range: NSMakeRange(0, [result length])];
+        return result;
+    }
 
 @end
 

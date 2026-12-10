@@ -220,7 +220,9 @@ import Cocoa
         
         /// Trim whitespace
         /// [Jul 2025] This fixes common issues, which you can reproduce like this: Open one of Gumroad's license-key emails, and simply drag slightly too far when selecting the license key for copy-pasting, then you'd select an extra linebreak.
-        licenseField.stringValue = (licenseField.stringValue as NSString).stringByRemovingAllWhiteSpace() as String
+        let str = NSMutableString(string: licenseField.stringValue)
+        str.replaceCharacters(fromSet: (NSCharacterSet.whitespacesAndNewlines as NSCharacterSet), withString: "")
+        licenseField.stringValue = str as String
         
         /// Update UI
         updateUIToLicenseField()

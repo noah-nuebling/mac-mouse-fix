@@ -639,27 +639,27 @@ static NSMutableAttributedString *symbolStringWithModifierPrefix(NSString *modif
 //    return string;
 //}
 
-+ (NSString *)naturalLanguageListFromStringArray:(NSArray<NSString *> *)stringArray {
++ (NSMutableString *) naturalLanguageListFromStringArray: (NSArray<NSString *> *)stringArray {
     
     /// See:
     /// - https://developer.apple.com/forums/thread/91225
     /// - Locale.current.groupingSeparator (Actually we should use `MFLocale()` if anything, not `Locale.current` – see `MFLocale()` [Feb 2026])
     
-    NSMutableArray<NSString *> *sa = stringArray.mutableCopy;
+    NSMutableArray<NSString *> *sa = [stringArray mutableCopy];
     
-    NSString *outString;
+    NSMutableString *outString;
     
     if (sa.count == 0) {
         
-        outString = @"";
+        outString = [NSMutableString new];
         
     } else if (sa.count == 1) {
         
-        outString = sa[0];
+        outString = [[sa firstObject] mutableCopy];
         
     } else if (sa.count > 1) {
         
-        NSString *lastString = sa.lastObject;
+        NSString *lastString = [sa lastObject];
         [sa removeLastObject];
         
         NSArray *firstStrings = sa;
@@ -679,7 +679,9 @@ static NSMutableAttributedString *symbolStringWithModifierPrefix(NSString *modif
     }
     
     /// On trimming whitespace: Not sure if trimming whitespace here is a good idea. If we always trim whitespace right before a string is displayed to the user this should be unnecessary.
-    return outString.stringByTrimmingWhiteSpace;
+    [outString trimWhitespace];
+    
+    return outString;
 }
 
 /// Helper

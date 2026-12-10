@@ -13,69 +13,66 @@
 
 NS_ASSUME_NONNULL_BEGIN
 
+@interface NSFont (MFIntentionalFontAttributes) /// Helper/hack thing (causing bugs and I don't fully understand anymore) [Dec 2026]
+    - (NSMutableDictionary<NSFontDescriptorAttributeName, id> *)mf_intentionalFontAttributesWithFallbackToCurrent: (bool)fallbackToCurrent;
+@end
+
 @interface NSAttributedString (Additions)
 
-/// For usage guide, see Apple Typography Human Interface Guidelines: https://developer.apple.com/design/human-interface-guidelines/typography
+    /// Measure size
+    - (NSSize) sizeAtMaxWidth: (CGFloat)maxWidth;
+    
+    /// Attachments fallback
+    - (NSString *) stringWithAttachmentDescriptions;
+    
+    /// Character manipulations
+    - (NSMutableArray<NSAttributedString *> *) split: (NSString *)separator maxSplit: (int)maxSplit;
+    
+    /// Format
+    + (instancetype _Nonnull) attributedStringWithAttributedFormat: (NSAttributedString *_Nonnull)format args: (NSAttributedString *_Nullable __strong [_Nonnull])args argcount: (int)argcount;
+    
+    /// Debug
+    + (NSDictionary *) mf_unwrappedAttributes: (NSDictionary *)attributes;
 
-void assignAttributedStringKeepingBase(NSAttributedString *_Nonnull *_Nonnull assignee, NSAttributedString *newValue);
+@end
 
-- (NSAttributedString *)attributedStringByCapitalizingFirst;
-- (NSAttributedString *)attributedStringByRemovingAllWhitespace;
-- (NSAttributedString *)attributedStringByTrimmingWhitespace;
+/// `MFAttributedStringPath` constants.
+///     These are keys for all the attributedString attributes we're manipulating currently [Dec 2026]. (Some of these are only used in one place, but I guess it's nice to have them all centralized)
+///     These are functions instead of macros/constants so they are compatible with Swift [Dec 2026]
+typedef NSArray MFAttributedStringPath;
 
-- (NSAttributedString *) attributedStringByReplacing: (NSString *)old with: (NSAttributedString *)new;
-- (NSAttributedString *) attributedStringByReplacing: (NSString *)old with: (NSAttributedString *)new options: (NSStringCompareOptions)options;
-- (NSAttributedString *) attributedStringByReplacing: (NSString *)old with: (NSAttributedString *)new options: (NSStringCompareOptions)options count: (int)count;
+    static inline MFAttributedStringPath *kMFAttributedStringPath_Color(void)              { return @[NSForegroundColorAttributeName]; }                                  ///< Pass an `NSColor`
+    
+    static inline MFAttributedStringPath *kMFAttributedStringPath_FontWeight(void)         { return @[NSFontAttributeName, NSFontTraitsAttribute, NSFontWeightTrait]; }    ///< Pass values like `NSFontWeightBold`
+    static inline MFAttributedStringPath *kMFAttributedStringPath_FontSize(void)           { return @[NSFontAttributeName, NSFontSizeAttribute]; }                         ///< Pass values like `[NSFont systemFontSize]`
+    
+    static inline MFAttributedStringPath *kMFAttributedStringPath_ParagraphSpacing(void)   { return @[NSParagraphStyleAttributeName, @"paragraphSpacing"]; }               ///< See `NSParagraphStyle.paragraphSpacing`
+    static inline MFAttributedStringPath *kMFAttributedStringPath_LineBreakStrategy(void)  { return @[NSParagraphStyleAttributeName, @"lineBreakStrategy"]; }              ///< See `NSParagraphStyle.lineBreakStrategy`. `NSLineBreakStrategyPushOut` disables orphaned words I think [Dec 2026]
+    static inline MFAttributedStringPath *kMFAttributedStringPath_Alignment(void)          { return @[NSParagraphStyleAttributeName, @"alignment"]; }                      ///< See `NSParagraphStyle.alignment`. Pass`NSTextAlignment` value.
+    
+    static inline MFAttributedStringPath *kMFAttributedStringPath_LinkURL(void)            { return @[NSLinkAttributeName]; }
+    static inline MFAttributedStringPath *kMFAttributedStringPath_Underline(void)          { return @[NSUnderlineStyleAttributeName]; }
+    static inline MFAttributedStringPath *kMFAttributedStringPath_BaselineOffset(void)     { return @[NSBaselineOffsetAttributeName]; }
 
-- (NSAttributedString *) attributedStringByAppending: (NSAttributedString *)string;
-+ (NSAttributedString *) attributedStringWithAttributedFormat: (NSAttributedString *)format args: (NSAttributedString *__strong _Nullable [_Nonnull])args argcount: (int)argcount;
-- (NSArray<NSAttributedString *> *) split: (NSString *)separator maxSplit: (int)maxSplit;
+@interface NSMutableAttributedString (Additions)
+    
+    
+    /// Attribute manipulation
+    /// For usage guide, see Apple Typography Human Interface Guidelines: https://developer.apple.com/design/human-interface-guidelines/typography
+    - (void) setValue: (id)attributeValue forAttributePath: (MFAttributedStringPath *)keypath;
+    - (void) setValue: (id)attributeValue forAttributePath: (MFAttributedStringPath *)keypath substring: (NSString *)substring;
+    - (void) setValue: (id)attributeValue forAttributePath: (MFAttributedStringPath *)keypath range: (NSRange)range;
+    
+@end
 
-- (NSAttributedString *)attributedStringByAddingBaseLineOffset:(CGFloat)offset forRange:(const NSRangePointer _Nullable)range;
-
-- (NSString *)stringWithAttachmentDescriptions;
-
-- (NSAttributedString *)attributedStringByAddingFontTraits:(NSDictionary<NSFontDescriptorTraitKey, id> *)traits forRange:(const NSRangePointer _Nullable)inRange;
-- (NSAttributedString *)attributedStringByAddingWeight:(NSFontWeight)weight forRange:(const NSRangePointer _Nullable)range;
-
-- (NSAttributedString *)attributedStringByAddingSymbolicFontTraits:(NSFontDescriptorSymbolicTraits)traits forSubstring:(NSString *)subStr;
-- (NSAttributedString *)attributedStringByAddingSymbolicFontTraits:(NSFontDescriptorSymbolicTraits)traits forRange:(const NSRangePointer _Nullable)inRange;
-
-- (NSAttributedString *)attributedStringByFillingOutBase;
-- (NSAttributedString *)attributedStringByFillingOutBaseAsHint;
-
-- (NSAttributedString *)attributedStringByAddingAttributesAsBase:(NSDictionary<NSAttributedStringKey, id> *)baseAttributes;
-+ (NSAttributedString *)hyperlinkFromString:(NSString *)inString withURL:(NSURL *)url;
-- (NSAttributedString *)attributedStringByAddingHyperlink:(NSURL *_Nullable)url forSubstring:(NSString *)substring;
-    - (NSAttributedString *)attributedStringByAddingHyperlink:(NSURL *_Nullable)aURL forRange:(const NSRangePointer _Nullable)range;
-- (NSAttributedString *)attributedStringByAddingFont:(NSFont *)font forRange:(const NSRangePointer _Nullable)range;
-
-- (NSAttributedString *)attributedStringByAddingBoldForSubstring:(NSString *)subStr;
-- (NSAttributedString *)attributedStringByAddingBoldForRange:(const NSRangePointer _Nullable)range;
-- (NSAttributedString *)attributedStringByAddingItalicForRange:(const NSRangePointer _Nullable)range;
-- (NSAttributedString *)attributedStringByAddingItalicForSubstring:(NSString *)subStr;
-- (NSAttributedString *)attributedStringByAddingAlignment:(NSTextAlignment)alignment forRange:(const NSRangePointer _Nullable)rangeIn;
-- (NSAttributedString *)attributedStringByDisablingOrphanedWordsForRange:(const NSRangePointer _Nullable)rangeIn;
-- (NSAttributedString *)attributedStringByAddingParagraphSpacingBefore:(CGFloat)spacing forRange:(const NSRangePointer _Nullable)range;
-- (NSAttributedString *)attributedStringByAddingParagraphSpacing:(CGFloat)spacing forRange:(const NSRangePointer _Nullable)range;
-- (NSAttributedString *)attributedStringByAddingLineSpacing:(CGFloat)spacing forRange:(const NSRangePointer _Nullable)range;
-
-#if 0
-    - (NSAttributedString *)attributedStringBySettingWeight:(NSInteger)weight;
-    - (NSAttributedString *)attributedStringBySettingThinForSubstring:(NSString *)subStr;
-#endif
-
-- (NSAttributedString *)attributedStringBySettingFontSize:(CGFloat)size;
-- (NSAttributedString *)attributedStringByAddingColor:(NSColor *)color forSubstring:(NSString *)subStr;
-- (NSAttributedString *)attributedStringByAddingColor:(NSColor *)color forRange:(const NSRangePointer _Nullable)range;
-
-- (NSAttributedString *) attributedStringByAddingBlankLineHeight: (CGFloat)height forRange:(const NSRangePointer _Nullable)range;
-- (NSAttributedString *)attributedStringByAddingHintStyle;
-
-- (NSSize)sizeAtMaxWidth:(CGFloat)maxWidth;
-- (CGFloat)___heightAtWidth:(CGFloat)width;
-//- (CGFloat)preferredWidth;
-
+/// `asBase` mechanism
+@interface NSAttributedString (asBase)
+    + (NSDictionary<NSAttributedStringKey, id> *) defaultAttributes;
+    + (NSDictionary<NSAttributedStringKey, id> *) hintAttributes;   
+@end
+@interface NSMutableAttributedString (asBase)
+    - (void) fillOutBaseAttributes: (NSDictionary<NSAttributedStringKey, id> *)baseAttributes; /// Referred to as `asBase` [Dec 2026]
+    void assignAttributedStringKeepingBase(NSAttributedString *_Nonnull *_Nonnull assignee, NSAttributedString *newValue);
 @end
 
 NS_ASSUME_NONNULL_END

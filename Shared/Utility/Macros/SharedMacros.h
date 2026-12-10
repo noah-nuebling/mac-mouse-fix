@@ -373,7 +373,7 @@ id __nullable _mfbox(const void *__nonnull thing, const char *__nonnull objc_typ
 ///  Notes:
 ///     - Don't use `stringf(@"%s", some_c_string)`, it breaks for emojis and you can just use `@(some_c_string ?: "")` instead – (Update [2025] – `?: ""` since `@()` crashes if you pass it NULL.)
 ///  Idea: Maybe have this create `NSMutableString`. I don't see any downsides. [Oct 2026]
-#define stringf(format, ...) [NSString stringWithFormat: (format), ## __VA_ARGS__]
+#define stringf(format, ...) [NSMutableString stringWithFormat: (format), ## __VA_ARGS__]
 
 /// astringf – like (stringf) but for NS(A)ttributedStrings.
 ///     Only supports inserting other NSAttributedStrings with `%@` [Sep 2025]
@@ -383,7 +383,7 @@ id __nullable _mfbox(const void *__nonnull thing, const char *__nonnull objc_typ
     NSAttributedString *__strong _args[] = { args_ };   \
     id _format = (format);                              \
     _format = isclass((_format), NSString) ? [_format attributed] : (_format); /** Automatically map NSString to NSAttributedString for convenience */  \
-    [NSAttributedString attributedStringWithAttributedFormat: _format args: _args argcount: arrcount(_args)];                        \
+    [NSMutableAttributedString attributedStringWithAttributedFormat: _format args: _args argcount: arrcount(_args)];                        \
 })
 
 /// Debugging helper - get binary representation

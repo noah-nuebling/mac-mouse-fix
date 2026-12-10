@@ -96,9 +96,9 @@
     NSMutableArray *childStringArray = [NSMutableArray array];
     
     for (TreeNode *child in self.childNodes) {
-        NSString *childDescription = [child description];
-        childDescription = [childDescription stringByAddingIndent:indentDepth withCharacter:indentChar];
-        childDescription = [[@"- " stringByAppendingString: [childDescription substringFromIndex: indentDepth]] stringByPrependingCharacter: indentChar count: indentDepth-2]; /// Add a bullet at the start of each child.
+        NSMutableString *childDescription = [[child description] mutableCopy];
+        [childDescription prependString: indentChar toEachLineWithCount: (int)indentDepth];
+        [childDescription deleteCharactersInRange: NSMakeRange(0, 2)]; [childDescription insertString: @"- " atIndex: 0]; /// Add a bullet at the start of each child.
         [childStringArray addObject:childDescription];
     }
     NSString *childString = [childStringArray componentsJoinedByString:@"\n"];

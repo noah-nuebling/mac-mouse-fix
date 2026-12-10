@@ -31,33 +31,27 @@ import Foundation
 
 #endif
 
+extension NSMutableString {
+    
+    /// NSString+Additions.h
+    
+    func replaceCharacters(fromSet characterSet: NSCharacterSet, withString replacement: NSString) {
+        __replaceCharacters(fromSet: characterSet, withString: replacement)
+    }
+    func replaceOccurencesOfString(ofString searched: NSString, withString replacement: NSString) {
+        __replaceOccurences(ofString: searched, withString: replacement)
+    }
+}
+
 extension NSString {
     
     /// NSString+Additions.h
     
-    func substring(withRegex regex: NSString) -> NSString? {
-        return __substring(withRegex: regex) as! NSString?
+    func substring(matchingRegex regex: NSString) -> NSString? {
+        return __substring(matchingRegex: regex) as! NSString?
     }
-    func attributed() -> NSAttributedString {
-        return __attributed() as! NSAttributedString
-    }
-    func firstCaptialized() -> NSString {
-        return __firstCapitalized() as! NSString
-    }
-    func stringByRemovingAllWhiteSpace() -> NSString {
-        return __stringByRemovingAllWhiteSpace() as! NSString
-    }
-    func stringByTrimmingWhiteSpace() -> NSString {
-        return __stringByTrimmingWhiteSpace() as! NSString
-    }
-    func string(byAddingIndent indent: NSInteger) -> NSString {
-        return __string(byAddingIndent: indent) as! NSString
-    }
-    func string(byAddingIndent indent: Int, withCharacter character: NSString) -> NSString {
-        return __string(byAddingIndent: indent, withCharacter: character) as! NSString
-    }
-    func string(byPrependingCharacter character: NSString, count: Int) -> NSString {
-        return __string(byPrependingCharacter: character, count: count) as! NSString
+    func attributed() -> NSMutableAttributedString {
+        return __attributed() as! NSMutableAttributedString
     }
 }
 

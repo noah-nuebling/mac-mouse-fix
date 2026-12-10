@@ -801,7 +801,7 @@ static NSString *effectNameForRowDict(NSDictionary * _Nonnull rowDict) {
     /// Build main trigger string
     ///     (Naming is confusing since we call three different things the "trigger string")
     
-    NSAttributedString *tr = nil;
+    NSMutableAttributedString *tr = nil;
     
     if ([triggerType isEqual: @"_button"]) {
             
@@ -896,8 +896,8 @@ static NSString *effectNameForRowDict(NSDictionary * _Nonnull rowDict) {
         ///             - 26.08.2024: I saw the French and Brazillian loclizers not capitalize and spell the drag-particles exactly as they are in the trigger.substring.[...] strings.
         ///                 So we added more extensive comments and added `.z.` in the key so that translators see the drag-particles *after* the trigger.substring.[...] strings - hopefully making it more understandable how the particles affect the substrings.
         
-        tr = [MarkdownParser attributedStringWithCoolMarkdown: tr_ fillOutBase: NO styleOverrides: @{ /// Should we `fillOutBase:`? [Oct 2025]
-            @(CMARK_NODE_EMPH): ^NSAttributedString *(NSAttributedString *dst, NSRangePointer nodeRange) {
+        tr = [MarkdownParser attributedStringWithCoolMarkdown: tr_ styleOverrides: @{ /// Should we `fillOutBase:`? [Oct 2025]
+            @(CMARK_NODE_EMPH): ^void (NSMutableAttributedString *dst, NSRange nodeRange) {
                 
                 /// Set 'semibold' weight
                 /// Notes:
@@ -905,7 +905,7 @@ static NSString *effectNameForRowDict(NSDictionary * _Nonnull rowDict) {
                 ///         This seems to match `NSFontWeightMedium`, not `NSFontWeightSemibold`, so we're using `NSFontWeightMedium` [Sep 2025]
                 ///     - We're implementing bold and italic with `NSFontDescriptorSymbolicTraits`, but that doesn't seem to support semibold [Sep 2025]
                 ///         (Maybe we should just not use symbolicTraits at all, and instead use fontTraits and fontAttributes directly? symbolicTraits don't seem super useful.)
-                dst = [dst attributedStringByAddingWeight: NSFontWeightMedium forRange: nodeRange];
+                [dst setValue: @(NSFontWeightMedium) forAttributePath: kMFAttributedStringPath_FontWeight() range: nodeRange];
                 
                 /// Set 'semibold' color
                 /// I can't really get a semibold. It's too thick or too thin. So I'm trying to make it appear thicker by darkening the color.
@@ -916,10 +916,8 @@ static NSString *effectNameForRowDict(NSDictionary * _Nonnull rowDict) {
                     if ((0)) color = [NSColor.textColor colorWithAlphaComponent: 1.0];   /// Custom colors disable the automatic color inversion when selecting a tableViewCell. See https://stackoverflow.com/a/29860102/10601702
                     else     color = NSColor.controlTextColor;                           /// This is almost black and automatically inverts. See: http://sethwillits.com/temp/nscolor/
                     
-                    dst = [dst attributedStringByAddingColor: color forRange: nodeRange];
+                    [dst setValue: color forAttributePath: kMFAttributedStringPath_Color() range: nodeRange];
                 }
-                
-                return dst;
             }
         }];
     }
@@ -941,9 +939,9 @@ static NSString *effectNameForRowDict(NSDictionary * _Nonnull rowDict) {
         NSNumber *btn = buttonPress[kMFButtonModificationPreconditionKeyButtonNumber];
         NSNumber *lvl = buttonPress[kMFButtonModificationPreconditionKeyClickLevel];
         NSString *buttonStr;
-        buttonStr = [UIStrings getButtonString:btn.intValue context:kMFButtonStringUsageContextActionTableTriggerSubstring];
+        buttonStr = [UIStrings getButtonString: [btn intValue] context: kMFButtonStringUsageContextActionTableTriggerSubstring];
         
-        NSString *buttonModString;
+        NSMutableString *buttonModString;
         if (lvl.intValue == 1) {
             buttonModString = stringf(MFLocalizedString(@"trigger.substring.button-modifier.1", @""
                 "Note: %@ will be a button name\n"
@@ -964,7 +962,7 @@ static NSString *effectNameForRowDict(NSDictionary * _Nonnull rowDict) {
         } else {
             @throw [NSException exceptionWithName:@"Invalid click level" reason:@"Modification precondition contains undisplayable click level" userInfo:@{@"Trigger dict containing invalid value": triggerGeneric}];
         }
-        buttonModString = buttonModString.firstCapitalized; /// Capitalize each button mod string.
+        [buttonModString capitalizeFirst]; /// Capitalize each button mod string.
         [buttonModifierStrings addObject:buttonModString];
     }
     if (buttonModifierStrings.count > 0) {
@@ -989,8 +987,8 @@ static NSString *effectNameForRowDict(NSDictionary * _Nonnull rowDict) {
         
         /// Display main button – only if there *are* button modifiers
         
-        NSAttributedString *mainButton = [UIStrings getButtonString:btn.intValue context:kMFButtonStringUsageContextActionTableTriggerSubstring].attributed;
-        mainButton = [mainButton attributedStringByAddingColor:NSColor.secondaryLabelColor forRange:NULL];
+        NSMutableAttributedString *mainButton = [[UIStrings getButtonString: [btn intValue] context: kMFButtonStringUsageContextActionTableTriggerSubstring] attributed];
+        [mainButton setValue: [NSColor secondaryLabelColor] forAttributePath: kMFAttributedStringPath_Color()];
         tr = astringf(tr, mainButton);
         
     } else {
@@ -1006,17 +1004,17 @@ static NSString *effectNameForRowDict(NSDictionary * _Nonnull rowDict) {
     ///     Need to trim whitespace because if the main button isn't displayed, there's a space at the start in German.
     ///     Hopefully this capitalization stuff is universal and doesn't break in some languages. It makes things look much better in German and English.
     
-    tr = [tr attributedStringByTrimmingWhitespace];
-    tr = [tr attributedStringByCapitalizingFirst];
+    [[tr mutableString] trimWhitespace];
+    [[tr mutableString] capitalizeFirst];
     
     ///
     /// Join all substrings to get result
     ///
     
-    NSAttributedString *fullTriggerCellString = astringf(@"%@ %@ %@", [kbMod attributed], [btnMod attributed], tr);
+    NSMutableAttributedString *fullTriggerCellString = astringf(@"%@ %@ %@", [kbMod attributed], [btnMod attributed], tr);
     
     /// Clean up string
-    fullTriggerCellString = [fullTriggerCellString attributedStringByTrimmingWhitespace];
+    [[fullTriggerCellString mutableString] trimWhitespace];
     
     #pragma mark --- Create view ---
     

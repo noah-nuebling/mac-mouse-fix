@@ -123,7 +123,8 @@ func MFCatch<R, E>(_ workload: () async throws(E) -> R) async -> (R?, E?) {
         }
         
         /// Apply markdown
-        let result = MarkdownParser.attributedString(withCoolMarkdown: base, fillOutBase: true)!
+        let result = MarkdownParser.attributedString(withCoolMarkdown: base)!
+        result.fillOutBaseAttributes(NSAttributedString.defaultAttributes())
         
         /// Return
         return result

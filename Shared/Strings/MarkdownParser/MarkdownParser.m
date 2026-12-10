@@ -48,9 +48,9 @@
 
 @implementation MarkdownParser
 
-+ (NSAttributedString *_Nullable) attributedStringWithCoolMarkdown: (NSString *)md fillOutBase: (BOOL)fillOutBase styleOverrides: (MDStyleOverrides *_Nullable)styleOverrides {
++ (NSMutableAttributedString *_Nullable) attributedStringWithCoolMarkdown: (NSString *)md styleOverrides: (MDStyleOverrides *_Nullable)styleOverrides {
 
-    NSAttributedString *result = nil;
+    NSMutableAttributedString *result = nil;
     
     if ((NO)) {
         
@@ -76,19 +76,15 @@
         result = attributedStringWithMarkdown(md, styleOverrides);
     }
     
-    if (fillOutBase) {
-        result = [result attributedStringByFillingOutBase];
-    }
-    
     return result;
 }
 
-+ (NSAttributedString *_Nullable) attributedStringWithCoolMarkdown: (NSString *)md fillOutBase: (BOOL)fillOutBase {
-    return [self attributedStringWithCoolMarkdown: md fillOutBase: fillOutBase styleOverrides: nil];
++ (NSMutableAttributedString *_Nullable) attributedStringWithCoolMarkdown: (NSString *)md {
+    return [self attributedStringWithCoolMarkdown: md styleOverrides: nil];
 }
 
 
-static NSAttributedString *attributedStringWithMarkdown(NSString *src, MDStyleOverrides *_Nullable styleOverrides) {
+static NSMutableAttributedString *attributedStringWithMarkdown(NSString *src, MDStyleOverrides *_Nullable styleOverrides) {
     
     /// Irrelevant sidenote:
     /// - I started writing this using c-style variable names with lots of 'mnemonic' abbreviations and underscores - since that's what the cmark libary uses and I thought it was interesting to try.
@@ -111,6 +107,7 @@ static NSAttributedString *attributedStringWithMarkdown(NSString *src, MDStyleOv
                      CMARK_OPT_UNSAFE;       /// Turn on support for inline html.
     
     /// Get markdown node iterator
+    
     const char *md = [src cStringUsingEncoding: NSUTF8StringEncoding];
     cmark_node *root = cmark_parse_document(md, strlen(md), md_options);
     cmark_iter *iter = cmark_iter_new(root);
@@ -124,7 +121,7 @@ static NSAttributedString *attributedStringWithMarkdown(NSString *src, MDStyleOv
     
     /// Declare result
     ///     Note: We're modifying this as we walk the markdown tree so should be mutable but all our custom`NSAttributedString` apis don't work on mutable strings, so we're making it immutable and copying it on every modification.
-    NSAttributedString *dst = [[NSMutableAttributedString alloc] init];
+    NSMutableAttributedString *dst = [NSMutableAttributedString new];
     
     /// Walk the md tree
     while (1) {
@@ -231,7 +228,7 @@ static NSAttributedString *attributedStringWithMarkdown(NSString *src, MDStyleOv
             MDStyleOverride styleOverride = styleOverrides[@(node_type)];
             if (styleOverride) {
                 assert(!is_leaf_type); /// Not sure how to handle `!is_leaf_type` – rangeOfExitedNodeInDst won't be valid.
-                dst = styleOverride(dst, &rangeOfExitedNodeInDst);
+                styleOverride(dst, rangeOfExitedNodeInDst);
                 goto endof_dstmods;
             }
             
@@ -244,7 +241,7 @@ static NSAttributedString *attributedStringWithMarkdown(NSString *src, MDStyleOv
                 if (
                     next_node_type != CMARK_NODE_ITEM /// Note: Even though list items are blockElements, they don't have blankline between them in the source text, so we don't add blankline before them.
                 ) {
-                    dst = [dst attributedStringByAppending: [@"\n\n" attributed]];
+                    [dst appendAttributedString: [@"\n\n" attributed]];
                     assert(next_node_type == CMARK_NODE_PARAGRAPH || next_node_type == CMARK_NODE_LIST); /// We haven't encountered other block type nodes, yet, and aren't sure if adding double-linebreak is appropriate there [Oct 2025]
                 }
             
@@ -282,7 +279,7 @@ static NSAttributedString *attributedStringWithMarkdown(NSString *src, MDStyleOv
                     /// Do nothing
                 }
                 bcase(CMARK_NODE_TEXT): {       /// == `CMARK_NODE_FIRST_INLINE` || 🍁
-                    dst = [dst attributedStringByAppending: (id)[@(cmark_node_get_literal(node) ?: "") attributed]]; /// Sooo much unnecessary copying of dst
+                    [dst appendAttributedString: (id)[@(cmark_node_get_literal(node) ?: "") attributed]];
                 }
                 bcase(
                     CMARK_NODE_HTML_BLOCK,      /// 🍁
@@ -293,7 +290,7 @@ static NSAttributedString *attributedStringWithMarkdown(NSString *src, MDStyleOv
                     ///     We wrap unused placeholder strings in IB with `<angle brackets>`. This is parsed as a `CMARK_NODE_HTML_BLOCK`. (Or `CMARK_NODE_HTML_INLINE`)
                     ///     We attach these to dst to give users at least some context in case these placeholders make it through to the UI.
                     ///
-                    dst = [dst attributedStringByAppending: (id)[@(cmark_node_get_literal(node) ?: "") attributed]];
+                    [dst appendAttributedString: (id)[@(cmark_node_get_literal(node) ?: "") attributed]];
                 }
                 bcase(
                     CMARK_NODE_SOFTBREAK,       /// 🍁
@@ -304,26 +301,32 @@ static NSAttributedString *attributedStringWithMarkdown(NSString *src, MDStyleOv
                     /// - That's because even a siingle newline char starts a new paragraph (at least for NSParagraphStyle). We should be using the "Unicode Line Separator" for simple linebreaks in UI text.
                     ///   - See: https://stackoverflow.com/questions/4404286/how-is-a-paragraph-defined-in-an-nsattributedstring
                     
-                    dst = [dst attributedStringByAppending: [@"\n" attributed]];
+                    [dst appendAttributedString: [@"\n" attributed]];
                 }
                 bcase(CMARK_NODE_EMPH): {
                     /// Notes:
                     /// - We're misusing emphasis (which is usually italic) as a semibold. We're using the semibold, because for the small hint texts in the UI, bold looks way to strong. This is a very unsemantic and hacky solution. It works for now, but just keep this in mind.
                     /// - I tried using Italics in different places in the UI, and it always looked really bad. Also Chinese, Korean, and Japanese don't have italics. Edit: Actually on GitHub they do seem to have italics: https://github.com/dokuwiki/dokuwiki/issues/4080
-                    dst = [dst attributedStringByAddingWeight: NSFontWeightSemibold forRange: &rangeOfExitedNodeInDst];
+                    [dst setValue: @(NSFontWeightSemibold) forAttributePath: kMFAttributedStringPath_FontWeight() range: rangeOfExitedNodeInDst];
                 }
                 bcase(CMARK_NODE_STRONG): {
-                    dst = [dst attributedStringByAddingWeight: NSFontWeightBold forRange: &rangeOfExitedNodeInDst];
+                    [dst setValue: @(NSFontWeightBold) forAttributePath: kMFAttributedStringPath_FontWeight() range: rangeOfExitedNodeInDst];
                 }
                 bcase(CMARK_NODE_LINK): {
                     NSString *urlStr = @(cmark_node_get_url(node) ?: "");
-                    if (urlStr.length) dst = [dst attributedStringByAddingHyperlink: [NSURL URLWithString: urlStr] forRange: &rangeOfExitedNodeInDst];
+                    /// Notes:
+                    /// - Making the text blue explicitly doesn't seem to be necessary. The links will still be blue if we don't do this.
+                    /// - Adding an underline explicitlyis unnecessary in NSTextView but necessary in NSTextField
+                    if (urlStr.length) {
+                        [dst setValue: ([NSURL URLWithString: urlStr] ?: @"") forAttributePath: kMFAttributedStringPath_LinkURL()   range: rangeOfExitedNodeInDst];
+                        [dst setValue: @(NSUnderlineStyleSingle)              forAttributePath: kMFAttributedStringPath_Underline() range: rangeOfExitedNodeInDst];
+                    }
                 }
                 bcase(CMARK_NODE_LIST): {
                     /// Reset list item counter, after exiting the list.
                     md_list_index = -1;
                 }
-                bcase(CMARK_NODE_ITEM): {
+                bcase(CMARK_NODE_ITEM): { /// This seems way too complicated. Can't we just add the list item prefixes when *entering*, then this should be simpler. [Dec 2026]
                     
                     /// Get parent node of item (the list node)
                     cmark_node *list_node = cmark_node_parent(node);
@@ -362,13 +365,13 @@ static NSAttributedString *attributedStringWithMarkdown(NSString *src, MDStyleOv
                     ///     that was already added to dst by our child nodes.
 
                     NSAttributedString *itemContent = [dst attributedSubstringFromRange: rangeOfExitedNodeInDst];
-                    NSMutableDictionary<NSAttributedStringKey, id> *itemFontAttributes  = [dst fontAttributesInRange:  rangeOfExitedNodeInDst].mutableCopy;
-                    NSMutableDictionary<NSAttributedStringKey, id> *itemRulerAttributes = [dst rulerAttributesInRange: rangeOfExitedNodeInDst].mutableCopy;
+                    NSMutableDictionary<NSAttributedStringKey, id> *itemFontAttributes  = [[dst fontAttributesInRange:  rangeOfExitedNodeInDst] mutableCopy];
+                    NSMutableDictionary<NSAttributedStringKey, id> *itemRulerAttributes = [[dst rulerAttributesInRange: rangeOfExitedNodeInDst] mutableCopy];
                     
                     /// HACK [Dec 2025]
                     ///     Prevent prefix from being underlined.
                     ///     Where does this matter? Any string where a link is at the start of the list item. E.g. the Turkish `is-disabled-toast` [Dec 2025]
-                    itemFontAttributes[NSUnderlineStyleAttributeName] = nil;
+                    [itemFontAttributes removeObjectForKey: NSUnderlineStyleAttributeName];
                     
                     /// Copy over font- and paragraph-style from listItemContent to the prefix
                     ///     I don't think there are any other attributes which make sense to copy over?
@@ -381,9 +384,7 @@ static NSAttributedString *attributedStringWithMarkdown(NSString *src, MDStyleOv
                     [prefixedItemString appendAttributedString: itemContent];
                     
                     /// Replace itemString in dst
-                    NSMutableAttributedString *newDst = [dst mutableCopy]; /// Man we do so much unnecessary copying and stuff
-                    [newDst replaceCharactersInRange: rangeOfExitedNodeInDst withAttributedString: prefixedItemString];
-                    dst = newDst;
+                    [dst replaceCharactersInRange: rangeOfExitedNodeInDst withAttributedString: prefixedItemString];
                     
                     /// Advance list counter
                     md_list_index += 1;
