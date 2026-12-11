@@ -940,22 +940,25 @@ static NSString *effectNameForRowDict(NSDictionary * _Nonnull rowDict) {
                     /// Default values (applied to Latin and Cyrillic scripts)
                     weight = NSFontWeightMedium;
                     color = NSColor.controlTextColor;   /// `NSColor.controlTextColor` no longer seems to be darker than the default under macOS Tahoe – See comments above [Feb 2026]
-
-                    NSColor *evenDarkerColor = color;   /// Disabled.   We liked the look of using NSColor.textColor for "ko" and "th" on macOS 26 – but NSColor.textColor doesn't flip. (See comments above)
-                    NSColor *lighterColor     = color;   /// Disabled. `.secondaryLabelColor` is too light. Not sure if there's a flipping color in-between [Feb 2026, macOS 26]
-
-                    /// Override default values
-                    if ([currentLocale hasPrefix: @"zh-"])      weight = NSFontWeightSemibold;  /// Looks nice to me.
-                    else if ([currentLocale isEqual: @"ko"]) {  weight = NSFontWeightSemibold;  /// Semibold is a bit hard to pick out, but Bold looks ugly.
-                                                                color = evenDarkerColor; }
-                    else if ([currentLocale isEqual: @"ja"]) {  weight = NSFontWeightBold;      /// Semibold is invisible. Bold is a bit ugly.
-                                                                color = lighterColor; }
-                    else if ([currentLocale isEqual: @"th"]) {  weight = NSFontWeightBlack;     /// Even Black is a bit hard to pick out. But that's the most boldness available.
-                                                                color = evenDarkerColor; }
-
-                    /// Other weird scripts that just use the default values (just listing them here for documentation)
-                    ///     `@[@"ar", @"el", @"he", @"hi"]`
-
+                    
+                    /// Locale-specific overrides
+                    ///     Disabling: [Dec 2026] Because only japanese strings even have the *emphasis* and it looks too strong to me now [Dec 2026]. Also see [Dec 2026] comments above mentioning `claude-translation:2d1edad90`.
+                    if ((0)) {
+                        NSColor *kEvenDarkerColor  = color;   /// Disabled.   We liked the look of using NSColor.textColor for "ko" and "th" on macOS 26 – but NSColor.textColor doesn't flip. (See comments above)
+                        NSColor *kLighterColor     = color;   /// Disabled. `.secondaryLabelColor` is too light. Not sure if there's a flipping color in-between [Feb 2026, macOS 26]
+                        
+                        /// Override default values
+                        if ([currentLocale hasPrefix: @"zh-"])      weight = NSFontWeightSemibold;  /// Looks nice to me.
+                        else if ([currentLocale isEqual: @"ko"]) {  weight = NSFontWeightSemibold;  /// Semibold is a bit hard to pick out, but Bold looks ugly.
+                                                                    color  = kEvenDarkerColor; }
+                        else if ([currentLocale isEqual: @"ja"]) {  weight = NSFontWeightBold;      /// Semibold is invisible. Bold is a bit ugly.
+                                                                    color  = kLighterColor; }
+                        else if ([currentLocale isEqual: @"th"]) {  weight = NSFontWeightBlack;     /// Even Black is a bit hard to pick out. But that's the most boldness available.
+                                                                    color  = kEvenDarkerColor; }
+                        /// Other weird scripts that just use the default values (just listing them here for documentation)
+                        ///     `@[@"ar", @"el", @"he", @"hi"]`
+                    }
+                    
                     /// Set weight and color
                     [dst setValue: color     forAttributePath: kMFAttributedStringPath_Color()      range: nodeRange];
                     [dst setValue: @(weight) forAttributePath: kMFAttributedStringPath_FontWeight() range: nodeRange];
