@@ -42,7 +42,9 @@ Thanks for bringing Mac Mouse Fix to people around the globe!
     - [@mstersnd](https://github.com/mstersnd)
     - [@mls0x1](https://github.com/mls0x1)
 - 🇨🇿 Czech translations by [Petr Pavlík](http://www.petrpavlik.com)
-- 🇷🇺 Russian translations by [ETMH](https://t.me/sos_soon_ok)
+- 🇷🇺 Russian translations by 
+    - [ETMH](https://t.me/sos_soon_ok)
+    - [@rfeskov](https://github.com/rfeskov)
 - 🇪🇸 Spanish translations by [@manghidev](https://github.com/manghidev)
 - 🇵🇱 Polish translations by **Jakub** (Website translation)
 - 🇯🇵 Japanese translations by 
@@ -51,6 +53,8 @@ Thanks for bringing Mac Mouse Fix to people around the globe!
 - 🇺🇦 Ukrainian translations by [@denysocheck](https://github.com/denysocheck)
 - 🇳🇴 Norwegian Bokmål translations by [@Bertil78](https://github.com/Bertil78)
 - 🇮🇹 Italian translations by [@Lombae](https://github.com/Lombae)
+- 🇭🇺 Hungarian translations by **Tamás** (Website translation)
+- 🇸🇦 Arabic translations by [@HamadAlenezi](https://github.com/HamadAlenezi)
 
 ```
 comment:
