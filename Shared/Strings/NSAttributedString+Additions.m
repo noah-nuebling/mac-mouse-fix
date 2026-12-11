@@ -37,18 +37,18 @@
     ///         Swift note: The C array makes this a bit annoying to call from Swift. Should probably create a convenience wrapper if we use it more from Swift.
     
     /// Early return
-    if (argcount == 0) return format;
-    if ([format.string isEqual: @""]) return format;
+    if (argcount == 0)                return [format mutableCopy];
+    if ([format.string isEqual: @""]) return [format mutableCopy];
     
     /// Find all format specifiers
-    auto searchRange = NSMakeRange(0, format.length);
+    auto searchRange = NSMakeRange(0, [format length]);
     auto *formatSpecifierRanges = [NSMutableData new]; /// Using NSMutableData to store NSRanges instead of NSMutableArray cause it's faster maybe? [Sep 2025]
     int i;
     for (i = 0; ; i++) {
-        NSRange formatSpecifierRange = [format.string rangeOfString: @"%@" options: 0 range: searchRange]; /// Find the next format specifier to replace
+        NSRange formatSpecifierRange = [[format string] rangeOfString: @"%@" options: 0 range: searchRange]; /// Find the next format specifier to replace
         if (formatSpecifierRange.location == NSNotFound) break;
         [formatSpecifierRanges appendBytes: &formatSpecifierRange length: sizeof(NSRange)]; /// Store found range
-        searchRange = NSMakeRange(NSMaxRange(formatSpecifierRange), format.length - NSMaxRange(formatSpecifierRange)); /// Update searchRange
+        searchRange = NSMakeRange(NSMaxRange(formatSpecifierRange), [format length] - NSMaxRange(formatSpecifierRange)); /// Update searchRange
     }
     
     if (i != argcount) {
@@ -67,7 +67,7 @@
         auto replaceRange = ((NSRange *)[formatSpecifierRanges bytes])[j];
         replaceRange.location += offset; /// This converts signed to unsigned, which I'd expect to underflow, but somehow works correctly in my godbolt testing. (Also see `Clang Diagnostic Flags - Sign.md`)
         [mutableFormat replaceCharactersInRange: replaceRange withAttributedString: args[j] ?: [@"" attributed]];
-        offset += args[j].length - replaceRange.length;
+        offset += [args[j] length] - replaceRange.length;
     }
     
     /// Return
@@ -85,7 +85,7 @@
     
     auto result = [NSMutableArray new];
     
-    auto restRange = NSMakeRange(0, self.length);
+    auto restRange = NSMakeRange(0, [self length]);
     
     for (int split = 1; ; split++) {
         
@@ -93,12 +93,10 @@
             if (split > maxSplit)
                 break;
         
-        auto separatorRange = [self.string
-            rangeOfString: separator
-            options: 0          /// Could use `NSRegularExpressionSearch`? But we don't need that right now.
-            range: restRange
-            locale: nil
-        ];
+        auto separatorRange = [[self string] rangeOfString: separator
+                                             options:       0          /// Could use `NSRegularExpressionSearch`? But we don't need that right now.
+                                             range:         restRange
+                                             locale:        nil];
         
         if (separatorRange.location == NSNotFound) break;
         
@@ -113,156 +111,21 @@
 
 #pragma mark Determine size
 
-#define NSNotFoundRect NSMakeRect(NSNotFound, NSNotFound, 0, 0)
-static NSRect MFUnionRect(NSRect r, NSRect s) {
-    
-    /// Like `NSUnionRect` with one difference:
-    ///     Does not have the feature of,`NSUnionRect`, where it completely ignores a rect if it has a x, or y-axis-size of 0.
-    ///
-    ///     Why? [Nov 2025]
-    ///         This change to NSUnionRect behavior is necessary for this to work for `NSTextLayoutFragment`s representing blank-lines in `sizeAtMaxWidth:` – they have a height we need to consider, but width zero. (Which we could also consider but don't need to) [Oct 2025]
-    ///         ... Actually, this is only needed in mf-xcloc-editor, when you enter trailing blank-lines in the editor. I don't think this is needed for mac-mouse-fix [Nov 2025]
-    ///     Caution:
-    ///         Do not use `NSZeroRect` as the initial value when looping over a series of rects and unioning them. This will cause the final rect to always be expanded to go through (0,0).
-    ///         Instead, you can use `NSNotFoundRect` as a sentinel value to have the initial rect be ignored when unioning
-    
-    if (r.origin.x == NSNotFound || r.origin.y == NSNotFound) return s;
-    if (s.origin.x == NSNotFound || s.origin.y == NSNotFound) return r;
-    
-    CGFloat minX, maxX;
-    CGFloat minY, maxY;
-    
-    minX = MIN(r.origin.x, s.origin.x);
-    maxX = MAX(NSMaxX(r), NSMaxX(s));
-    minY = MIN(r.origin.y, s.origin.y);
-    maxY = MAX(NSMaxY(r), NSMaxY(s));
-    
-    return (NSRect){ { .x = minX, .y = minY }, { .width = maxX-minX, .height = maxY-minY } };
-
-}
-
 - (NSSize) sizeAtMaxWidth: (CGFloat)maxWidth {
     
-    /// Notes:
-    /// - Why didn't we use the native `boundingRectWithSize:`? Was there really no way to make it work? Well this works so no need to change it.
-    
-    { /// HACK (?) [Nov 2025] The `FB21078671` workaround in `ToastController.m` only works by using `boundingRectWithSize:` instead of the `TextKit 2 implementation`
-        auto size = [self
-            boundingRectWithSize: NSMakeSize(maxWidth, CGFLOAT_MAX)
-            options: NSStringDrawingUsesLineFragmentOrigin
-            context: nil
-        ].size;
+    /// Just call `boundingRectWithSize:`
+    ///     We used to use much more complicated TextKit 1 and TextKit 2 implementations, but then we noticed:
+    ///         """The `FB21078671` workaround in `ToastController.m` only works by using `boundingRectWithSize:` instead of the `TextKit 2 implementation`""" [Dec 2026]
+    ///         And replaced it with `boundingRectWithSize:`
+    ///     `boundingRectWithSize:` has been working fine ever since. (since `[Nov 2025]`) (Now is `[Dec 2026]`)
+    ///     I'm not sure why we ever made it so complicated. I think I got it from StackOverflow. Maybe weird issues like color and font attributes needing to be set for measurements to work confused me (See`fillOutBaseAttributes:` [Dec 2026])
+    {
+        auto size = [self boundingRectWithSize: NSMakeSize(maxWidth, CGFLOAT_MAX)
+                          options:              NSStringDrawingUsesLineFragmentOrigin
+                          context:              nil].size;
         
         return (NSSize) { ceil(size.width), ceil(size.height) }; /// Docs say to apply ceil before applying this to a view.
     }
-    
-    if (@available(macOS 12.0, *)) {
-        
-        /// TextKit 2 Implementation
-        ///     v2 APIs were introduced in macOS 12
-        ///     See WWDC intro: https://developer.apple.com/videos/play/wwdc2021/10061/
-        
-        /// Create objects
-        NSTextLayoutManager *textLayoutManager;
-        NSTextContentStorage *textContentStorage;
-        NSTextContainer *textContainer;
-        {
-        
-            /// Create v2 layoutMgr
-            textLayoutManager = [[NSTextLayoutManager alloc] init];
-            
-            /// Create v2 contentMgr
-            textContentStorage = [[NSTextContentStorage alloc] init];
-            
-            /// Create container
-            textContainer = [[NSTextContainer alloc] initWithSize: CGSizeMake(maxWidth, CGFLOAT_MAX)]; /// `initWithContainerSize:` was deprecated in macOS 12
-            textContainer.lineFragmentPadding = 0; /// 5.0 by default which makes the result always be smaller than the maxWidth (I think) [Sep 2025]
-        }
-        
-        /// Link objects
-        {
-            /// Link contentMgr -> self
-            [textContentStorage setAttributedString:self];
-            
-            /// Link layoutMgr -> container
-            [textLayoutManager setTextContainer:textContainer];
-            
-            /// Link layoutMgr -> contentMgr
-            [textLayoutManager replaceTextContentManager:textContentStorage];
-            [textContentStorage setPrimaryTextLayoutManager:textLayoutManager]; /// Not sure if necessary
-        }
-        
-        /// Get size from layoutMgr
-        __block NSRect resultRect;
-        {
-            /// On options:
-            ///     - `NSTextLayoutFragmentEnumerationOptionsEnsuresExtraLineFragment` is for ensuring layout consistency with editable text, which we don't need here.
-            ///     - `NSTextLayoutFragmentEnumerationOptionsEstimatesSize` is a faster, but less accurate alternative to `NSTextLayoutFragmentEnumerationOptionsEnsuresLayout`
-            resultRect = NSNotFoundRect;
-            NSTextLayoutFragmentEnumerationOptions enumerationOptions = (0
-                | NSTextLayoutFragmentEnumerationOptionsEnsuresLayout
-                //| NSTextLayoutFragmentEnumerationOptionsEnsuresExtraLineFragment /// Doesn't seem to make a difference [Oct 2025]
-            );
-            [textLayoutManager enumerateTextLayoutFragmentsFromLocation: nil options: enumerationOptions usingBlock: ^BOOL(NSTextLayoutFragment * _Nonnull layoutFragment) {
-                resultRect = MFUnionRect(resultRect, layoutFragment.layoutFragmentFrame);
-                return YES;
-            }];
-        }
-        
-        /// Return
-        return resultRect.size;
-        
-    } else {
-
-        /// TextKit v1 implementation
-        ///     Originally Copied from here https://stackoverflow.com/a/33903242/10601702
-        
-        /// [Jul 2025] Note from master branch (Copying this over while merging master into feature-strings-catalog) (master used a slightly older implementation of the TextKit v1 implementation, so this might not apply here)
-        ///     I think the text on the TrialNotification was too short in Chinese due to this. (See 83c6812740c176f8b2ec084c7d5798a5d2968b57)
-        ///     I did some minimal testing on the TrialNotification and this seemed consistently smaller than the real size of the NSTextView when there were Chinese characters, while matching exactly, when there were only English characters. Update: Yep the Toasts are also too small in Chinese due to this. (macOS Sequoia 15.5)
-        ///     TODO: Maybe review other uses of this in Chinese.
-        ///     If this doesn't work reliably, perhaps you always have to layout your NSTextView / NSTextField and then measure that. Or perhaps you can solve all this stuff by just using autolayout constraints directly?
-        
-        /// Create objects
-        NSLayoutManager *layoutManager;
-        NSTextStorage *textStorage;
-        NSTextContainer *textContainer;
-        {
-            /// Create layoutMgr
-            layoutManager = [[NSLayoutManager alloc] init];
-
-            /// Create content
-            textStorage = [[NSTextStorage alloc] init];
-            
-            /// Create container
-            textContainer = [[NSTextContainer alloc] initWithSize:CGSizeMake(maxWidth, CGFLOAT_MAX)];
-            textContainer.lineFragmentPadding = 0.0; /// Copied from the TextKit v2 implementation. Untested [Sep 2025]
-        }
-        
-        /// Link objects
-        {
-            /// Link content -> self
-            [textStorage setAttributedString:self]; /// This needs to happen before other linking steps, otherwise it won't work. Not sure why.
-            
-            /// Link layoutMgr -> container
-            [layoutManager addTextContainer:textContainer];
-            
-            /// Link layoutMgr -> content
-            [layoutManager replaceTextStorage:textStorage];
-            [textStorage addLayoutManager:layoutManager]; /// Not sure if necessary
-        }
-
-        /// Force glyph generation & layout
-        NSInteger numberOfGlyphs = [layoutManager numberOfGlyphs];                  /// Forces glyph generation
-        [layoutManager ensureLayoutForGlyphRange:NSMakeRange(0, numberOfGlyphs)];   /// Forces layout
-        
-        /// Get size from layoutMgr
-        NSSize size = [layoutManager usedRectForTextContainer:textContainer].size;
-        
-        /// Return
-        return size;
-    }
-
 }
 
 #pragma mark Attachment fallback
@@ -297,7 +160,8 @@ static NSRect MFUnionRect(NSRect r, NSRect s) {
 
 #pragma mark - Attributes
 
-+ (NSDictionary *) mf_unwrappedAttributes: (NSDictionary *)attributes { /// Debugging helper - Converts string attributes into a big nested array/dict where you can see the keypaths that go into the Font/ParagraphStyle (You can then use these same keypaths to manipulate nested stuff with our other `mf_setAttribute:` functions [Dec 2026])
+#if 0 /// [Dec 2026] Ended up unused. Possibly useful to figure new `MFAttributedStringPath`s, but that's rare, I guess.
++ (NSDictionary *) mf_unwrappedAttributes: (NSDictionary *)attributes { /// Debugging helper - Converts string attributes into a big nested array/dict where you can see the keypaths that go into the Font/ParagraphStyle (You can then use these same keypaths to manipulate nested stuff with our other `setValue:forAttributePath:` functions [Dec 2026])
     
     NSMutableDictionary *result = [NSMutableDictionary new];
     for (NSString *key in attributes) {
@@ -340,6 +204,7 @@ static NSRect MFUnionRect(NSRect r, NSRect s) {
     }
     return result;
 }
+#endif
 
 @end
 
@@ -372,14 +237,11 @@ static NSRect MFUnionRect(NSRect r, NSRect s) {
         NSArray *subkeys = [keys count] <= 1 ? nil : [keys subarrayFromIndex: 1];
         NSString *subkeypath = [subkeys componentsJoinedByString: @"."];
         
-        /// Mark any attributes set through this API as 'intentional' -> they won't get overriden when using the `asBase` methods [Dec 2026]
+        /// Mark any attributes set through this API as 'intentional' -> they won't get overridden when using the `asBase` methods [Dec 2026]
         [self enumerateAttribute: @"MFIntentionalAttributes" inRange: range options: 0 usingBlock: ^(NSMutableDictionary *intentionalAttributes, NSRange range, BOOL *stop) {
-            if (!intentionalAttributes) {
-                intentionalAttributes = [NSMutableDictionary new];
-                [self addAttribute: @"MFIntentionalAttributes" value: intentionalAttributes range: range];
-            }
-            
-            [intentionalAttributes setObject: newAttributeValue forKey: keys];
+            NSMutableDictionary *d = [intentionalAttributes mutableCopy] ?: [NSMutableDictionary new];
+            [d setObject: newAttributeValue forKey: keys]; /// Using the key-array as a key here is a bit weird and doesn't display nicely in debug prints. Should probably use `[keys componentsJoinedByString: @"."]` [Dec 2026]
+            [self addAttribute: @"MFIntentionalAttributes" value: d range: range]; /// We need to copy and re-add a new `intentionalAttributes` dict instance for every range, since otherwise we might affect characters outside the range, says Claude [Dec 2026]. At this point, just using `MFIntentionalAttributes_` as a key-prefix instead of a sub-dictionary might make more sense (and would probably be faster) [Dec 2026]
         }];
         
         [self enumerateAttribute: firstKey inRange: range options: 0 usingBlock: ^(id attributeValue, NSRange range, BOOL *stop) {
@@ -392,8 +254,9 @@ static NSRect MFUnionRect(NSRect r, NSRect s) {
                 if (isclass(attributeValue, NSFont) || [firstKey isEqual: @"NSFont"] || [firstKey isEqual: @"NSOriginalFont"]) { /// Check for the known keys as well in case the `attributeValue` is nil
                     NSFont *font = attributeValue ?: _fallbackFontWithSize(0.0); /// Default to system font if these characters don't have a font at all, yet (Otherwise it will produce Helvetica) (Also see comments above `_fallbackFontWithSize` ([Dec 2026])
                     
-                    if ([subkeypath isEqual: @"NSCTFontTraitsAttribute.NSCTFontSymbolicTrait"]) {
-                        /// Using `fontDescriptorWithSymbolicTraits:` seems to be necessary for `NSCTFontSymbolicTrait` this to work? Not sure there's ever a reason to use it over `NSCTFontWeightTrait` though. [Dec 2026]
+                    if ([subkeys isEqual: @[NSFontTraitsAttribute, NSFontSymbolicTrait]]) {
+                        /// Using `fontDescriptorWithSymbolicTraits:` seems to be necessary for `NSFontSymbolicTrait` to work? Not sure there's ever a reason to use it over `NSFontWeightTrait` etc. though. [Dec 2026]
+                        mfassert(false, @"Currently unused, would need equivalent edge-case inside `fillOutBaseAttributes:` I think [Dec 2026]");
                         updatedAttributeValue = [NSFont fontWithDescriptor: [[font fontDescriptor] fontDescriptorWithSymbolicTraits: [newAttributeValue unsignedIntValue]] size: 0];
                     }
                     else {
@@ -402,7 +265,7 @@ static NSRect MFUnionRect(NSRect r, NSRect s) {
                         updatedAttributeValue = [NSFont fontWithDescriptor: [NSFontDescriptor fontDescriptorWithFontAttributes: fontAttributes] size: 0.0];
                     }
                 }
-                else if (isclass(attributeValue, NSParagraphStyle) || [firstKey isEqual: @"NSParagraphStyle"]) { /// Check for the known keys. See the if-statements for NSFont etc [Dec 2026]
+                else if (isclass(attributeValue, NSParagraphStyle) || [firstKey isEqual: @"NSParagraphStyle"]) { /// Check for the known keys as well in case the `attributedValue` is nil. Also see the if-statements for `isclass(attributeValue, NSFont)` [Dec 2026]
                     NSMutableParagraphStyle *paragraphStyle = [attributeValue mutableCopy] ?: [_fallbackParagraphStyle() mutableCopy];
                     [paragraphStyle setValue: newAttributeValue forKeyPath: subkeypath];
                     updatedAttributeValue = paragraphStyle;
@@ -455,7 +318,7 @@ static NSRect MFUnionRect(NSRect r, NSRect s) {
     - (void) fillOutBaseAttributes: (NSDictionary<NSAttributedStringKey,id> *)baseAttributes {
         
         /// Create string by adding values from `baseAttributes`, without overriding any of the attributes we already (intentionally) set for `self` [Dec 2026]
-        ///     On simplifying: [Dec 2026] This is kind of re-implementing some of `mf_setAttribute:` functionality. Maybe unifying on top of common primitives would simplify, but it's two methods, so it's ok. [Dec 2026]
+        ///     On simplifying: [Dec 2026] This is kind of re-implementing some of `setValue:forAttributePath:` functionality. Maybe unifying on top of common primitives would simplify, but it's two methods, so it's ok. [Dec 2026]
     
         [self enumerateAttributesInRange: NSMakeRange(0, self.length) options: 0 usingBlock: ^(NSDictionary<NSAttributedStringKey,id> *attrs, NSRange range, BOOL *stop) {
             
@@ -502,16 +365,17 @@ static NSRect MFUnionRect(NSRect r, NSRect s) {
                     
                     for (NSArray *keypath in intentionalAttributeKeypaths) {
                         mfassert([keypath count] > 1, @"Our code can't deal with setting the NSParagraphStyle directly (We only set the 'leaf' attributes inside it) [Dec 2026]");
-                        [baseValue setValue:    [[attrs objectForKey: @"MFIntentionalAttributes"] objectForKey: keypath]
-                                   forKeyPath:  [[keypath subarrayFromIndex: 1] componentsJoinedByString: @"."]];
+                        [newParagraphStyle setValue:    [[attrs objectForKey: @"MFIntentionalAttributes"] objectForKey: keypath]
+                                           forKeyPath:  [[keypath subarrayFromIndex: 1] componentsJoinedByString: @"."]];
                     }
-                    
                     [self addAttribute: baseKey value: newParagraphStyle range: range];
                 }
                 else {
                 
                     /// Validate, the keypaths for this attribute are flat, not nested
-                    mfassert(![intentionalAttributeKeypaths count] || ([intentionalAttributeKeypaths count] == 1 && [[intentionalAttributeKeypaths firstObject] count] == 1), @"Found multiple/nested intentional keypath for class '%@' which was expected to be flat or whatever [Dec 2026]", [baseValue className]);
+                    mfassert(![intentionalAttributeKeypaths count] ||
+                             ([intentionalAttributeKeypaths count] == 1 && [[intentionalAttributeKeypaths firstObject] count] == 1),
+                             @"Found multiple/nested intentional keypath for class '%@' which was expected to be flat or whatever [Dec 2026]", [baseValue className]);
                         
                     /// If there is no 'intentional' value set for this `baseKey` yet, use the `baseValue`
                     ///     (Just checking for the real attribute would work the same, checking `intentionalAttributeKeypaths` is a bit of a weird indirection [Dec 2026])

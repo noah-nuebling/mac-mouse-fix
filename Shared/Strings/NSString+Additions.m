@@ -38,7 +38,9 @@
             NSRange range = [self rangeOfCharacterFromSet: characterSet options: 0 range: searchRange];
             if (range.location == NSNotFound) break;
             [self replaceCharactersInRange: range withString: replacement];
-            searchRange = NSMakeRange(range.location, [self length] - range.location);
+            NSUInteger newSearchRangeStart = range.location + [replacement length];
+            searchRange = NSMakeRange(newSearchRangeStart, [self length] - newSearchRangeStart);
+            
         }
     }
     - (void) replaceOccurencesOfString: (NSString *)searched withString: (NSString *)replacement {
@@ -98,9 +100,6 @@
         }
         
         {
-        
-            NSRange searchRange; NSRange firstNonWhitespaceChar;
-            
             /// Remove leading whitespace
             bool foundLeadingNonWhitespace = 0;
             for (int i = realStartIndex; i < [s length]; i++) {

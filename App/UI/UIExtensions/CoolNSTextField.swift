@@ -49,6 +49,7 @@ class MarkdownTextField: CoolNSTextField {
         if (false) { /// Disable cause I'm not sure this has unintended consequences. See `getIntentionalFontAttributes` mechanism [Oct 2025] || Also note that this won't apply for all textfields in the app. E.g. NSAlerts.
             let str = self.attributedStringValue.mutableCopy() as! NSMutableAttributedString
             str.setValue(NSParagraphStyle.LineBreakStrategy.pushOut.rawValue, forAttributePath: kMFAttributedStringPath_LineBreakStrategy())
+            self.attributedStringValue = str
         }
         
         /// Parse md

@@ -375,6 +375,7 @@ static NSMutableAttributedString *attributedStringWithMarkdown(NSString *src, MD
                     
                     /// Copy over font- and paragraph-style from listItemContent to the prefix
                     ///     I don't think there are any other attributes which make sense to copy over?
+                    ///     Update: [Dec 2026] Why did this ever make sense? The markdown parser only applies markup stuff like bold or underline, (which I don't think should ever be applied to the list-item-prefix?)
                     NSMutableAttributedString *prefixAttributed = [[NSMutableAttributedString alloc] initWithString: prefix];
                     [prefixAttributed addAttributes: itemFontAttributes  range: NSMakeRange(0, prefixAttributed.length)];
                     [prefixAttributed addAttributes: itemRulerAttributes range: NSMakeRange(0, prefixAttributed.length)];
