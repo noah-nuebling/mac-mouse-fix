@@ -52,15 +52,16 @@
     - (void) capitalizeFirst {
         
         /// Notes:
-        ///     - The code for finding the first letter is I think only necessary for skipping over the zero-width characters we insert when taking screenshots (See `NSString+Steganography.m` and `-MF_ANNOTATE_LOCALIZED_STRINGS`) [Sep 2025]
-        ///     - Could we just use `-[NSAttributedString localizedCapitalizedString]`? [Sep 2025]
+        ///     We could probably just use `-[NSAttributedString localizedCapitalizedString]` or something but we need to skipp over the zero-width characters we insert when taking screenshots (See `NSString+Steganography.m` and `-MF_ANNOTATE_LOCALIZED_STRINGS`) [Sep 2025]
         
         if (![self length]) return;
         
-        NSRange firstLetterRange = [self rangeOfCharacterFromSet: [NSCharacterSet letterCharacterSet]];
-        if (firstLetterRange.location == NSNotFound) return;
+        /// Find the first non-invisible letter
+        ///     Note: We used to use `NSCharacterSet.letterCharacterSet` but that skips over numbers (which we don't want for Turkish '5. Button' strings) (This is ported from the claude-translation branch, the current master branch doesn't actually have any such strings says Opus 5.5) [Dec 2026]
+        NSRange firstNonSecretCharRange = [self rangeOfCharacterFromSet: [[NSString secretMessageChars] invertedSet]];
+        if (firstNonSecretCharRange.location == NSNotFound) return;
         
-        [self replaceCharactersInRange: firstLetterRange withString: [[self substringWithRange: firstLetterRange] localizedUppercaseString]];
+        [self replaceCharactersInRange: firstNonSecretCharRange withString: [[self substringWithRange: firstNonSecretCharRange] localizedUppercaseString]];
     }
     
     
