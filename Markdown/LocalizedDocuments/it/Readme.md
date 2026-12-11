@@ -19,6 +19,7 @@ Questo documento è stato tradotto in `🇮🇹 Italiano` al `98%`
   [🇨🇿 Čeština](../../../Markdown/LocalizedDocuments/cs/Readme.md)\
   [🇷🇺 Русский](../../../Markdown/LocalizedDocuments/ru/Readme.md)\
   [🇺🇦 Українська](../../../Markdown/LocalizedDocuments/uk/Readme.md)\
+  [🇸🇦 العربية](../../../Markdown/LocalizedDocuments/ar/Readme.md)\
   [🇨🇳 中文 (简体)](../../../Markdown/LocalizedDocuments/zh-Hans/Readme.md)\
   [🇯🇵 日本語](../../../Markdown/LocalizedDocuments/ja/Readme.md)\
   [🌎 Ti piacerebbe aiutarci a tradurre?](https://redirect.macmousefix.com/?locale=it&target=mmf-localization-contribution)

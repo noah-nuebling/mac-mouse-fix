@@ -20,6 +20,7 @@ Tài liệu này đã được dịch `73%` sang `🇻🇳 Tiếng Việt`
   [🇨🇿 Čeština](../../../../../Markdown/LocalizedDocuments/cs/Support/Guides/CapturedScrollWheels.md)\
   [🇷🇺 Русский](../../../../../Markdown/LocalizedDocuments/ru/Support/Guides/CapturedScrollWheels.md)\
   [🇺🇦 Українська](../../../../../Markdown/LocalizedDocuments/uk/Support/Guides/CapturedScrollWheels.md)\
+  [🇸🇦 العربية](../../../../../Markdown/LocalizedDocuments/ar/Support/Guides/CapturedScrollWheels.md)\
   [🇨🇳 中文 (简体)](../../../../../Markdown/LocalizedDocuments/zh-Hans/Support/Guides/CapturedScrollWheels.md)\
   [🇯🇵 日本語](../../../../../Markdown/LocalizedDocuments/ja/Support/Guides/CapturedScrollWheels.md)\
   [🌎 Bạn dịch giúp tôi nhé!](https://redirect.macmousefix.com/?locale=vi&target=mmf-localization-contribution)

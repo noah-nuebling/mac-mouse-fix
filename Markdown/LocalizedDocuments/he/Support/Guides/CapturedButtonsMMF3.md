@@ -21,6 +21,7 @@ This document is `0%` translated into `🇮🇱 עברית`
   [🇷🇺 Русский](../../../../../Markdown/LocalizedDocuments/ru/Support/Guides/CapturedButtonsMMF3.md)\
   [🇺🇦 Українська](../../../../../Markdown/LocalizedDocuments/uk/Support/Guides/CapturedButtonsMMF3.md)\
   **🇮🇱 עברית**\
+  [🇸🇦 العربية](../../../../../Markdown/LocalizedDocuments/ar/Support/Guides/CapturedButtonsMMF3.md)\
   [🇨🇳 中文 (简体)](../../../../../Markdown/LocalizedDocuments/zh-Hans/Support/Guides/CapturedButtonsMMF3.md)\
   [🇯🇵 日本語](../../../../../Markdown/LocalizedDocuments/ja/Support/Guides/CapturedButtonsMMF3.md)\
   [🌎 Help translate!](https://redirect.macmousefix.com/?locale=he&target=mmf-localization-contribution)

@@ -19,6 +19,7 @@ This document is `0%` translated into `🇭🇰 中文（香港)`
   [🇨🇿 Čeština](../../../Markdown/LocalizedDocuments/cs/Readme.md)\
   [🇷🇺 Русский](../../../Markdown/LocalizedDocuments/ru/Readme.md)\
   [🇺🇦 Українська](../../../Markdown/LocalizedDocuments/uk/Readme.md)\
+  [🇸🇦 العربية](../../../Markdown/LocalizedDocuments/ar/Readme.md)\
   [🇨🇳 中文 (简体)](../../../Markdown/LocalizedDocuments/zh-Hans/Readme.md)\
   **🇭🇰 中文（香港)**\
   [🇯🇵 日本語](../../../Markdown/LocalizedDocuments/ja/Readme.md)\

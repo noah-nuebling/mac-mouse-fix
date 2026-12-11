@@ -20,6 +20,7 @@ Tài liệu này đã được dịch `75%` sang `🇻🇳 Tiếng Việt`
   [🇨🇿 Čeština](../../../../Markdown/LocalizedDocuments/cs/Support/Support.md)\
   [🇷🇺 Русский](../../../../Markdown/LocalizedDocuments/ru/Support/Support.md)\
   [🇺🇦 Українська](../../../../Markdown/LocalizedDocuments/uk/Support/Support.md)\
+  [🇸🇦 العربية](../../../../Markdown/LocalizedDocuments/ar/Support/Support.md)\
   [🇨🇳 中文 (简体)](../../../../Markdown/LocalizedDocuments/zh-Hans/Support/Support.md)\
   [🇯🇵 日本語](../../../../Markdown/LocalizedDocuments/ja/Support/Support.md)\
   [🌎 Bạn dịch giúp tôi nhé!](https://redirect.macmousefix.com/?locale=vi&target=mmf-localization-contribution)

@@ -21,6 +21,7 @@ This document is `0%` translated into `🇮🇱 עברית`
   [🇷🇺 Русский](../../../../Markdown/LocalizedDocuments/ru/Support/Support.md)\
   [🇺🇦 Українська](../../../../Markdown/LocalizedDocuments/uk/Support/Support.md)\
   **🇮🇱 עברית**\
+  [🇸🇦 العربية](../../../../Markdown/LocalizedDocuments/ar/Support/Support.md)\
   [🇨🇳 中文 (简体)](../../../../Markdown/LocalizedDocuments/zh-Hans/Support/Support.md)\
   [🇯🇵 日本語](../../../../Markdown/LocalizedDocuments/ja/Support/Support.md)\
   [🌎 Help translate!](https://redirect.macmousefix.com/?locale=he&target=mmf-localization-contribution)
