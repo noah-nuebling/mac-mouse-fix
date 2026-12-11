@@ -58,7 +58,11 @@
         
         /// Find the first non-invisible letter
         ///     Note: We used to use `NSCharacterSet.letterCharacterSet` but that skips over numbers (which we don't want for Turkish '5. Button' strings) (This is ported from the claude-translation branch, the current master branch doesn't actually have any such strings says Opus 5.5) [Dec 2026]
-        NSRange firstNonSecretCharRange = [self rangeOfCharacterFromSet: [[NSString secretMessageChars] invertedSet]];
+        NSMutableCharacterSet *skippedCharacters = [NSMutableCharacterSet new];
+        [skippedCharacters formUnionWithCharacterSet: [NSString secretMessageChars]];                       /// Skip secretMessage [Dec 2026]
+        [skippedCharacters formUnionWithCharacterSet: [NSCharacterSet whitespaceAndNewlineCharacterSet]];   /// We skip whitespace as well because one of our callsites adds spaces before (instead of after) calling this and I guess it's 'safer' [Dec 2026] | Do we still even need `[NSString secretMessageChars]` or is it a subset? [Dec 2026]
+        
+        NSRange firstNonSecretCharRange = [self rangeOfCharacterFromSet: [skippedCharacters invertedSet]];
         if (firstNonSecretCharRange.location == NSNotFound) return;
         
         [self replaceCharactersInRange: firstNonSecretCharRange withString: [[self substringWithRange: firstNonSecretCharRange] localizedUppercaseString]];
