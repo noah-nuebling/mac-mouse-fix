@@ -95,6 +95,7 @@ Những người đã đóng góp nhiều hơn cả giá thông thường và �
 
 **Tháng 12 2026**
 
+- 🇳🇴&nbsp;Montgomery&nbsp;Ellison
 - 🇬🇧&nbsp;Stuart - "thank you for putting. this together. a game changer fo rusing extra buttons on a mouse."
 - 🇳🇴&nbsp;Nikolai&nbsp;Emerson
 - 🇳🇴&nbsp;Yara&nbsp;Samer

@@ -94,6 +94,7 @@ Mac Mouse Fixを世界中の人々に届けていただき、ありがとうご�
 
 **12月 2026**
 
+- 🇳🇴&nbsp;Montgomery&nbsp;Ellison
 - 🇬🇧&nbsp;Stuart - "thank you for putting. this together. a game changer fo rusing extra buttons on a mouse."
 - 🇳🇴&nbsp;Nikolai&nbsp;Emerson
 - 🇳🇴&nbsp;Yara&nbsp;Samer
