@@ -23,6 +23,8 @@
 #import "Localization.h"
 #import "RemapTableCellView.h"
 
+#define range(i, n) (int i = 0; i < (n); i++)
+
 @interface RemapTableTranslator ()
 
 @end
@@ -798,223 +800,229 @@ static NSString *effectNameForRowDict(NSDictionary * _Nonnull rowDict) {
     
     #pragma mark --- Build strings ---
     
-    /// Build main trigger string
+    /// Build main trigger string `tr`
     ///     (Naming is confusing since we call three different things the "trigger string")
     
     NSMutableAttributedString *tr = nil;
-    
-    if ([triggerType isEqual: @"_button"]) {
-            
-        ///
-        /// Button trigger
-        ///
-        
-        /// Declare map
-        
-        NSDictionary *map = @{
-            @[@(1), @"click"]:  MFLocalizedString(@"trigger.substring.click.1",   @""
-                "Note: \"%@\" will be a button name (or nothing, if the button name can be inferred from context)\n"
-                "Example where %@ is \"Button 5\": ⌥⌘ Double Click Button 4 + Click Button 5"
-                ), /// || NOTE: This 'substring' will be combined with other substrings to form the 'Action Table Trigger Strings' which show up on the left side of the Action Table || NOTE 2: '%@' will be replaced by a mouse button name (or by nothing, if the button name can be inferred from context.) || EXAMPLE of an Action Table Trigger String, which is composed of this and other substrings, where '%@' in this substring was replaced by 'Button 5': ⌥⌘ Double Click Button 4 + Click Button 5 || NOTE 3: Most of the substrings that are used to build the Action Table Trigger Strings (this is one of those substrings) are capitalized in English because it's common to use 'Title Case' there. In your language, 'Title Case' might not be a thing, and so you might not want to capitalize these substrings. The first letter of the Action Table Trigger String will be programmatically capitalized in any language."),
-            
-            @[@(2), @"click"]:  MFLocalizedString(@"trigger.substring.click.2",   @""), ///|| NOTE: You might not want to capitalize this and other strings whose key starts with 'trigger.substring.' We only capitalize these strings in English because we use 'Title Case' there, which is not common in most languages aside from English. For more info, see the comments on 'trigger.substring.click.1'"),
-            @[@(3), @"click"]:  MFLocalizedString(@"trigger.substring.click.3",   @""),
-            @[@(1), @"hold"]:   MFLocalizedString(@"trigger.substring.hold.1",    @"Remember: The strings starting with \"trigger.substring.[...]\" should be lowercase in most languages. See trigger.substring.button-modifier.2 for the explanation."),
-            @[@(2), @"hold"]:   MFLocalizedString(@"trigger.substring.hold.2",    @""),
-            @[@(3), @"hold"]:   MFLocalizedString(@"trigger.substring.hold.3",    @""),
-        };
-        
-        /// Get string
-        
-        tr = [map[@[lvl, dur]] attributed]; /// Append buttonStr later depending on whether there are button preconds
-        
-        /// Validate
-        
-        if (!tr) {
-            @throw [NSException exceptionWithName:@"Couldn't generate trigger string" reason:@"" userInfo:@{@"Trigger dict containing invalid value": triggerGeneric}];
-        }
-        
-    } else if ([triggerType isEqual: @"_drag"] || [triggerType isEqual: @"_scroll"]) {
-        
-        ///
-        /// Drag or scroll trigger
-        ///
-        
-        /// Note:
-        /// - 26.08.2024: The 'Action Table Trigger String' and 'substring' and 'Title Case' concepts and the consequences for how the substrings should be captialized are a bit hard to explain to localizers.
-        ///             And I saw the Brazilian, French and Vietnamese localizers all captialize the substrings, even though none of those languages have something akin to 'Title Case'.
-        ///             Today, we added `.substring.` in the keys and and added very extensive comments to hopefully help with that.
-        
-        /// TODO: Comment below is obsolete. Remove.
-        /// We need part of the modification precondition to form the main trigger string here.
-        ///  E.g. if our precondition for a modified drag is single click button 3, followed by double click button 4, we want the string to be "Click Middle Button + Double Click and Drag Button 4", where the "Click Middle Button + " substring follows the format of a regular modification precondition string (we compute those further down) but the "Double Click and Drag Button 4" substring, which is also called the "trigger string" follows a different format which we compute here.
-        /// Get button strings from last button precond, or, if no button preconds exist, get keyboard modifier string
-        
-        
-        /// Define maps
-        
-        NSDictionary *map = @{
-            @[@(1), @"_drag"]:      MFLocalizedString(@"trigger.substring.drag.1",    @""), /// (Removed the note because it's redundant with other notes. ) /// Note: %@ will be replaced by a mouse button name (or by nothing if it can be inferred from context) || Example where %@ is 'Button 5': ⌥⌘ Triple Click Button 4 + Click and Drag Button 5"),
-            @[@(2), @"_drag"]:      MFLocalizedString(@"trigger.substring.drag.2",    @""),
-            @[@(3), @"_drag"]:      MFLocalizedString(@"trigger.substring.drag.3",    @""),
-            @[@(1), @"_scroll"]:    MFLocalizedString(@"trigger.substring.scroll.1",  @""),
-            @[@(2), @"_scroll"]:    MFLocalizedString(@"trigger.substring.scroll.2",  @""),
-            @[@(3), @"_scroll"]:    MFLocalizedString(@"trigger.substring.scroll.3",  @""),
-        };
-        
-        NSDictionary *onlyFlagsMap = @{
-            @"_drag":   MFLocalizedString(@"trigger.substring.drag.flags", @""
-                "Example: ⌥⌘ and Drag\n"
-                "Note: This will be used for Drag Actions that only need keyboard modifiers to be activated (And no mouse buttons)\n"
-                "Note: The modifier flags such as '⌥⌘' will always appear at the _start_ of this string, not at the end.\n"
-                "Note: Also see trigger.substring.scroll.flags"
-            ),
-            @"_scroll": MFLocalizedString(@"trigger.substring.scroll.flags", @""
-                "Example: ⌥⌘ and Scroll\n"
-                "Note: Also see trigger.substring.drag.flags"
-            ),
-        };
-        
-        /// Use maps
-        
-        NSString *tr_;
-        
-        if (btn != nil) {
-            tr_ = map[@[lvl, triggerType]];
-        } else {
-            assert(flagsOnlyPrecond); /// If there are no buttons we need at least keyboard modifiers in the precondition
-            tr_ = onlyFlagsMap[triggerType];
-        }
-        
-        /// Parse markdown
-        ///     Purpose: Emphasize "Drag" and "Scroll" in `trigger.substring.drag.[x]` and `trigger.substring.scroll.[x]` for better scannability [Oct 2025]
-        ///     Inconsistency: Using styleOverrides: here instead of default *emphasis* styling of the MarkdownParser (which produces a similar semi-bold look) to keep style we were using historically. I haven't tried to unify the styles. [Oct 2025]
-        ///     History:
-        ///         - The code here used to be in `attributedStringByAddingSemiBoldForSubstring:` and  `attributedStringBySettingSemiBoldColorForSubstring:` [Oct 2025]
-        ///         - The emphasis was done by matching localizable substrings `trigger.z.scroll-particle` and `trigger.z.drag-particle`
-        ///     Old notes:  (from when we used to specify the substring to emphasize through localizable strings – which was error prone and annoying for localizers.)
-        ///             - 26.08.2024: I saw the French and Brazillian loclizers not capitalize and spell the drag-particles exactly as they are in the trigger.substring.[...] strings.
-        ///                 So we added more extensive comments and added `.z.` in the key so that translators see the drag-particles *after* the trigger.substring.[...] strings - hopefully making it more understandable how the particles affect the substrings.
-        
-        tr = [MarkdownParser attributedStringWithCoolMarkdown: tr_ styleOverrides: @{ /// Should we `fillOutBase:`? [Oct 2025]
-            @(CMARK_NODE_EMPH): ^void (NSMutableAttributedString *dst, NSRange nodeRange) {
+    {
+        if ([triggerType isEqual: @"_button"]) {
                 
-                /// Set 'semibold' weight
-                /// Notes:
-                ///     - Old impl used `NSFontManager` with weight 7 (weight 8 was commented out)
-                ///         This seems to match `NSFontWeightMedium`, not `NSFontWeightSemibold`, so we're using `NSFontWeightMedium` [Sep 2025]
-                ///     - We're implementing bold and italic with `NSFontDescriptorSymbolicTraits`, but that doesn't seem to support semibold [Sep 2025]
-                ///         (Maybe we should just not use symbolicTraits at all, and instead use fontTraits and fontAttributes directly? symbolicTraits don't seem super useful.)
-                [dst setValue: @(NSFontWeightMedium) forAttributePath: kMFAttributedStringPath_FontWeight() range: nodeRange];
+            ///
+            /// Button trigger
+            ///
+            
+            /// Declare map
+            
+            NSDictionary *map = @{
+                @[@(1), @"click"]:  MFLocalizedString(@"trigger.substring.click.1",   @""
+                    "Note: \"%@\" will be a button name (or nothing, if the button name can be inferred from context)\n"
+                    "Example where %@ is \"Button 5\": ⌥⌘ Double Click Button 4 + Click Button 5"
+                    ), /// || NOTE: This 'substring' will be combined with other substrings to form the 'Action Table Trigger Strings' which show up on the left side of the Action Table || NOTE 2: '%@' will be replaced by a mouse button name (or by nothing, if the button name can be inferred from context.) || EXAMPLE of an Action Table Trigger String, which is composed of this and other substrings, where '%@' in this substring was replaced by 'Button 5': ⌥⌘ Double Click Button 4 + Click Button 5 || NOTE 3: Most of the substrings that are used to build the Action Table Trigger Strings (this is one of those substrings) are capitalized in English because it's common to use 'Title Case' there. In your language, 'Title Case' might not be a thing, and so you might not want to capitalize these substrings. The first letter of the Action Table Trigger String will be programmatically capitalized in any language."),
                 
-                /// Set 'semibold' color
-                /// I can't really get a semibold. It's too thick or too thin. So I'm trying to make it appear thicker by darkening the color.
-                ///     Update: We're no longer using `NSFontManager` so we may have more control over thickness now and no longer need the color adjustment. [Oct 2025]
-                {
-                    
-                    NSColor *color;
-                    if ((0)) color = [NSColor.textColor colorWithAlphaComponent: 1.0];   /// Custom colors disable the automatic color inversion when selecting a tableViewCell. See https://stackoverflow.com/a/29860102/10601702
-                    else     color = NSColor.controlTextColor;                           /// This is almost black and automatically inverts. See: http://sethwillits.com/temp/nscolor/
-                    
-                    [dst setValue: color forAttributePath: kMFAttributedStringPath_Color() range: nodeRange];
-                }
+                @[@(2), @"click"]:  MFLocalizedString(@"trigger.substring.click.2",   @""), ///|| NOTE: You might not want to capitalize this and other strings whose key starts with 'trigger.substring.' We only capitalize these strings in English because we use 'Title Case' there, which is not common in most languages aside from English. For more info, see the comments on 'trigger.substring.click.1'"),
+                @[@(3), @"click"]:  MFLocalizedString(@"trigger.substring.click.3",   @""),
+                @[@(1), @"hold"]:   MFLocalizedString(@"trigger.substring.hold.1",    @"Remember: The strings starting with \"trigger.substring.[...]\" should be lowercase in most languages. See trigger.substring.button-modifier.2 for the explanation."),
+                @[@(2), @"hold"]:   MFLocalizedString(@"trigger.substring.hold.2",    @""),
+                @[@(3), @"hold"]:   MFLocalizedString(@"trigger.substring.hold.3",    @""),
+            };
+            
+            /// Get string
+            
+            tr = [map[@[lvl, dur]] attributed]; /// Append buttonStr later depending on whether there are button preconds
+            
+            /// Validate
+            
+            if (!tr) {
+                @throw [NSException exceptionWithName:@"Couldn't generate trigger string" reason:@"" userInfo:@{@"Trigger dict containing invalid value": triggerGeneric}];
             }
-        }];
+            
+        } else if ([triggerType isEqual: @"_drag"] || [triggerType isEqual: @"_scroll"]) {
+            
+            ///
+            /// Drag or scroll trigger
+            ///
+            
+            /// Note:
+            /// - 26.08.2024: The 'Action Table Trigger String' and 'substring' and 'Title Case' concepts and the consequences for how the substrings should be captialized are a bit hard to explain to localizers.
+            ///             And I saw the Brazilian, French and Vietnamese localizers all captialize the substrings, even though none of those languages have something akin to 'Title Case'.
+            ///             Today, we added `.substring.` in the keys and and added very extensive comments to hopefully help with that.
+            
+            /// TODO: Comment below is obsolete. Remove.
+            /// We need part of the modification precondition to form the main trigger string here.
+            ///  E.g. if our precondition for a modified drag is single click button 3, followed by double click button 4, we want the string to be "Click Middle Button + Double Click and Drag Button 4", where the "Click Middle Button + " substring follows the format of a regular modification precondition string (we compute those further down) but the "Double Click and Drag Button 4" substring, which is also called the "trigger string" follows a different format which we compute here.
+            /// Get button strings from last button precond, or, if no button preconds exist, get keyboard modifier string
+            
+            
+            /// Define maps
+            
+            NSDictionary *map = @{
+                @[@(1), @"_drag"]:      MFLocalizedString(@"trigger.substring.drag.1",    @""), /// (Removed the note because it's redundant with other notes. ) /// Note: %@ will be replaced by a mouse button name (or by nothing if it can be inferred from context) || Example where %@ is 'Button 5': ⌥⌘ Triple Click Button 4 + Click and Drag Button 5"),
+                @[@(2), @"_drag"]:      MFLocalizedString(@"trigger.substring.drag.2",    @""),
+                @[@(3), @"_drag"]:      MFLocalizedString(@"trigger.substring.drag.3",    @""),
+                @[@(1), @"_scroll"]:    MFLocalizedString(@"trigger.substring.scroll.1",  @""),
+                @[@(2), @"_scroll"]:    MFLocalizedString(@"trigger.substring.scroll.2",  @""),
+                @[@(3), @"_scroll"]:    MFLocalizedString(@"trigger.substring.scroll.3",  @""),
+            };
+            
+            NSDictionary *onlyFlagsMap = @{
+                @"_drag":   MFLocalizedString(@"trigger.substring.drag.flags", @""
+                    "Example: ⌥⌘ and Drag\n"
+                    "Note: This will be used for Drag Actions that only need keyboard modifiers to be activated (And no mouse buttons)\n"
+                    "Note: The modifier flags such as '⌥⌘' will always appear at the _start_ of this string, not at the end.\n"
+                    "Note: Also see trigger.substring.scroll.flags"
+                ),
+                @"_scroll": MFLocalizedString(@"trigger.substring.scroll.flags", @""
+                    "Example: ⌥⌘ and Scroll\n"
+                    "Note: Also see trigger.substring.drag.flags"
+                ),
+            };
+            
+            /// Use maps
+            
+            NSString *tr_;
+            
+            if (btn != nil) {
+                tr_ = map[@[lvl, triggerType]];
+            } else {
+                assert(flagsOnlyPrecond); /// If there are no buttons we need at least keyboard modifiers in the precondition
+                tr_ = onlyFlagsMap[triggerType];
+            }
+            
+            /// Parse markdown
+            ///     Purpose: Emphasize "Drag" and "Scroll" in `trigger.substring.drag.[x]` and `trigger.substring.scroll.[x]` for better scannability [Oct 2025]
+            ///     Inconsistency: Using styleOverrides: here instead of default *emphasis* styling of the MarkdownParser (which produces a similar semi-bold look) to keep style we were using historically. I haven't tried to unify the styles. [Oct 2025]
+            ///     History:
+            ///         - The code here used to be in `attributedStringByAddingSemiBoldForSubstring:` and  `attributedStringBySettingSemiBoldColorForSubstring:` [Oct 2025]
+            ///         - The emphasis was done by matching localizable substrings `trigger.z.scroll-particle` and `trigger.z.drag-particle`
+            ///     Old notes:  (from when we used to specify the substring to emphasize through localizable strings – which was error prone and annoying for localizers.)
+            ///             - 26.08.2024: I saw the French and Brazillian loclizers not capitalize and spell the drag-particles exactly as they are in the trigger.substring.[...] strings.
+            ///                 So we added more extensive comments and added `.z.` in the key so that translators see the drag-particles *after* the trigger.substring.[...] strings - hopefully making it more understandable how the particles affect the substrings.
+            
+            tr = [MarkdownParser attributedStringWithCoolMarkdown: tr_ styleOverrides: @{ /// Should we `fillOutBase:`? [Oct 2025]
+                @(CMARK_NODE_EMPH): ^void (NSMutableAttributedString *dst, NSRange nodeRange) {
+                    
+                    /// Set 'semibold' weight
+                    /// Notes:
+                    ///     - Old impl used `NSFontManager` with weight 7 (weight 8 was commented out)
+                    ///         This seems to match `NSFontWeightMedium`, not `NSFontWeightSemibold`, so we're using `NSFontWeightMedium` [Sep 2025]
+                    ///     - We're implementing bold and italic with `NSFontDescriptorSymbolicTraits`, but that doesn't seem to support semibold [Sep 2025]
+                    ///         (Maybe we should just not use symbolicTraits at all, and instead use fontTraits and fontAttributes directly? symbolicTraits don't seem super useful.)
+                    [dst setValue: @(NSFontWeightMedium) forAttributePath: kMFAttributedStringPath_FontWeight() range: nodeRange];
+                    
+                    /// Set 'semibold' color
+                    /// I can't really get a semibold. It's too thick or too thin. So I'm trying to make it appear thicker by darkening the color.
+                    ///     Update: We're no longer using `NSFontManager` so we may have more control over thickness now and no longer need the color adjustment. [Oct 2025]
+                    {
+                        
+                        NSColor *color;
+                        if ((0)) color = [NSColor.textColor colorWithAlphaComponent: 1.0];   /// Custom colors disable the automatic color inversion when selecting a tableViewCell. See https://stackoverflow.com/a/29860102/10601702
+                        else     color = NSColor.controlTextColor;                           /// This is almost black and automatically inverts. See: http://sethwillits.com/temp/nscolor/
+                        
+                        [dst setValue: color forAttributePath: kMFAttributedStringPath_Color() range: nodeRange];
+                    }
+                }
+            }];
+        }
     }
-    
-    /// Validate
-    
+    /// Validate `tr`
     NSAssert(tr != nil && ![tr.string isEqual:@""], @"Trigger string is empty. This is probably because there are missing translations. Translate strings starting with `trigger.` to fix this.");
     
-    ///
-    /// Build button modifier string
-    ///
-
-    NSString *btnMod;
-    
-    NSMutableArray *buttonPressSequence = rowDict[kMFRemapsKeyModificationPrecondition][kMFModificationPreconditionKeyButtons];
-    NSMutableArray *buttonModifierStrings = [NSMutableArray array];
-    
-    for (NSDictionary *buttonPress in buttonPressSequence) {
-        NSNumber *btn = buttonPress[kMFButtonModificationPreconditionKeyButtonNumber];
-        NSNumber *lvl = buttonPress[kMFButtonModificationPreconditionKeyClickLevel];
-        NSString *buttonStr;
-        buttonStr = [UIStrings getButtonString: [btn intValue] context: kMFButtonStringUsageContextActionTableTriggerSubstring];
+    /// Build button modifier strings
+    NSMutableArray<NSMutableString *> *btnMods = [NSMutableArray array];
+    {
+        NSMutableArray *buttonPressSequence = rowDict[kMFRemapsKeyModificationPrecondition][kMFModificationPreconditionKeyButtons];
         
-        NSMutableString *buttonModString;
-        if (lvl.intValue == 1) {
-            buttonModString = stringf(MFLocalizedString(@"trigger.substring.button-modifier.1", @""
-                "Note: %@ will be a button name\n"
-                "Example where %@ is 'Button 4': Click Button 4 + Double Click and Drag Button 5"
-            ), buttonStr);
-        } else if (lvl.intValue == 2) {
-            /// Notes:
-            ///     - We put the detailed localizer hints for the "trigger.substring.[...]" strings here because:
-            ///         - It shows up close to the top of the "trigger.substrings.[...]" in the .xcstrings file, when sorting alphabetically.
-            ///         - If we put the explanation on the very first of the "trigger.substrings" ("trigger.substring.button-modifier.1"), then we'd have multiple "|| Note:" sections in the same string comment - I think this increases chances of localizers missing the notes.
-            ///     - Our examples of the German strings are slightly wrong - we altered them to better be able to drive home the point that not even the first word of the string should be capitalized.
-            buttonModString = stringf(MFLocalizedString(
-                @"trigger.substring.button-modifier.2",
-                @"Note: All the \"trigger.substring.[...]\" strings should be lowercase unless there's a specific reason to capitalize them. In English, that reason is that we're using \"Title Case\", but this isn't common in other languages. For example, in German, the substring \"Click and Drag %@\" is localized as \"klicke %@ und ziehe\". Notice that not even the first word is capitalized. That's because these substrings are joined programmatically to create a combined string. So only capitalize words if there's a specific reason (such as \"Title Case\" in English, or capitalization of nouns in German). If you wanna deviate from this that's also fine, just try to stay consistent."
-            ), buttonStr);
-        } else if (lvl.intValue == 3) {
-            buttonModString = stringf(MFLocalizedString(@"trigger.substring.button-modifier.3", @""), buttonStr);
-        } else {
-            @throw [NSException exceptionWithName:@"Invalid click level" reason:@"Modification precondition contains undisplayable click level" userInfo:@{@"Trigger dict containing invalid value": triggerGeneric}];
+        for (NSDictionary *buttonPress in buttonPressSequence) {
+            NSNumber *btn = buttonPress[kMFButtonModificationPreconditionKeyButtonNumber];
+            NSNumber *lvl = buttonPress[kMFButtonModificationPreconditionKeyClickLevel];
+            NSString *buttonStr;
+            buttonStr = [UIStrings getButtonString: [btn intValue] context: kMFButtonStringUsageContextActionTableTriggerSubstring];
+            
+            NSMutableString *buttonModString;
+            if (lvl.intValue == 1) {
+                buttonModString = stringf(MFLocalizedString(@"trigger.substring.button-modifier.1", @""
+                    "Note: %@ will be a button name\n"
+                    "Example where %@ is 'Button 4': Click Button 4 + Double Click and Drag Button 5"
+                ), buttonStr);
+            } else if (lvl.intValue == 2) {
+                /// Notes:
+                ///     - We put the detailed localizer hints for the "trigger.substring.[...]" strings here because:
+                ///         - It shows up close to the top of the "trigger.substrings.[...]" in the .xcstrings file, when sorting alphabetically.
+                ///         - If we put the explanation on the very first of the "trigger.substrings" ("trigger.substring.button-modifier.1"), then we'd have multiple "|| Note:" sections in the same string comment - I think this increases chances of localizers missing the notes.
+                ///     - Our examples of the German strings are slightly wrong - we altered them to better be able to drive home the point that not even the first word of the string should be capitalized.
+                buttonModString = stringf(MFLocalizedString(
+                    @"trigger.substring.button-modifier.2",
+                    @"Note: All the \"trigger.substring.[...]\" strings should be lowercase unless there's a specific reason to capitalize them. In English, that reason is that we're using \"Title Case\", but this isn't common in other languages. For example, in German, the substring \"Click and Drag %@\" is localized as \"klicke %@ und ziehe\". Notice that not even the first word is capitalized. That's because these substrings are joined programmatically to create a combined string. So only capitalize words if there's a specific reason (such as \"Title Case\" in English, or capitalization of nouns in German). If you wanna deviate from this that's also fine, just try to stay consistent."
+                ), buttonStr);
+            } else if (lvl.intValue == 3) {
+                buttonModString = stringf(MFLocalizedString(@"trigger.substring.button-modifier.3", @""), buttonStr);
+            } else {
+                @throw [NSException exceptionWithName:@"Invalid click level" reason:@"Modification precondition contains undisplayable click level" userInfo:@{@"Trigger dict containing invalid value": triggerGeneric}];
+            }
+            [btnMods addObject: buttonModString];
         }
-        [buttonModString capitalizeFirst]; /// Capitalize each button mod string.
-        [buttonModifierStrings addObject:buttonModString];
-    }
-    if (buttonModifierStrings.count > 0) {
-        btnMod = [buttonModifierStrings componentsJoinedByString:@""];
-    } else {
-        btnMod = @"";
     }
     
     
-    ///
     /// Build keyboad modifier string
-    ///
-    
-    NSNumber *flags = rowDict[kMFRemapsKeyModificationPrecondition][kMFModificationPreconditionKeyKeyboard];
-    NSString *kbMod = [UIStrings getKeyboardModifierString:flags.unsignedIntegerValue];
-    
-    ///
-    /// Post processing on the substrings
-    ///
-    
-    if (![btnMod isEqual:@""]) {
-        
-        /// Display main button – only if there *are* button modifiers
-        
-        NSMutableAttributedString *mainButton = [[UIStrings getButtonString: [btn intValue] context: kMFButtonStringUsageContextActionTableTriggerSubstring] attributed];
-        [mainButton setValue: [NSColor secondaryLabelColor] forAttributePath: kMFAttributedStringPath_Color()];
-        tr = astringf(tr, mainButton);
-        
-    } else {
-        
-        /// If there are no button modifiers, just remove the `%@` format string
-        
-        tr = astringf(tr, [@"" attributed]);
+    NSMutableString *kbMod;
+    {
+        NSNumber *flags = [[rowDict objectForKey: kMFRemapsKeyModificationPrecondition] objectForKey: kMFModificationPreconditionKeyKeyboard];
+        kbMod = [UIStrings getKeyboardModifierString: [flags unsignedIntegerValue]];
     }
     
-    
-    /// Capitalize trigger string
-    ///     (The button mod string is already capitalized further up)
-    ///     Need to trim whitespace because if the main button isn't displayed, there's a space at the start in German.
-    ///     Hopefully this capitalization stuff is universal and doesn't break in some languages. It makes things look much better in German and English.
-    
-    [[tr mutableString] trimWhitespace];
-    [[tr mutableString] capitalizeFirst];
-    
-    ///
-    /// Join all substrings to get result
-    ///
-    
-    NSMutableAttributedString *fullTriggerCellString = astringf(@"%@ %@ %@", [kbMod attributed], [btnMod attributed], tr);
-    
-    /// Clean up string
-    [[fullTriggerCellString mutableString] trimWhitespace];
+    /// Post-process & join all substrings to get result
+    NSMutableAttributedString *fullTriggerCellString = nil;
+    {
+        /// Post-process `kbMod`
+        if ([kbMod length]) [kbMod appendString: @" "];             /// Space after the kbMod glyphs always looks good. No other processing needed since this is the same in every language [Dec 2026]
+        
+        /// Post-process `btnMods`
+        NSMutableString *btnMod = [NSMutableString new];
+        for range(i, [btnMods count]) {
+            NSMutableString *str = [btnMods objectAtIndex: i];
+            
+            /// Trim and capitalize the `btnMods` string
+            [str trimWhitespace];
+            [str capitalizeFirst];
+            
+            /// Append
+            [btnMod appendString: str];
+            
+            /// Linebreaks between `btnMods` and after the last (before the main triggerString `tr`) for readability and stuff.
+            ///     History: This is sorta backported from `claude-translation` code (See a797aa134 and parent commits) [Dec 2026].
+            ///         However that code used to put a newline after every `btnMods` string, (like this code) but then later only kept the last one with no explanation. Weird. [Dec 2026]
+            ///     Problems this solves:
+            ///         - Readability / weird line-wrapping - especially for languages with very long strings like Russian.
+            ///         - The `btnMods` strings end with their separator (` + `). The separator needs a trailing space or not depending on the language (E.g. CJK doesn't want spaces). The trailing space is error-prone for translators and currently it's not consistent in our translated strings [Dec 2026]
+            ///     Downsides/verdict:
+            ///         - All the linebreaks maybe feels like it wastes a bit of space especially in narrow languages like Chinese, but using `btnMods` is kind of a niche/hidden feature anyways, and it's very readable like this and the implementation is simple and robust, so I think it's fine [Dec 2026]
+            ///     Alternative ideas:
+            ///         - Insert `nbsp`s to get readable wrapping. (But in Russian things get very long, so even just `tr` sometimes won't fit on one line [Dec 2026])
+            ///         - Control the spaces around the ` + ` separators by either making them a separate localizable string or deciding on spaces programatically based on hardcoded language list, or by checking if there's a space *before* the `+`. [Dec 2026]
+            [btnMod appendString: @"\n"];
+        }
+        
+        /// Post-process `tr`
+        {
+            /// Add the main button name to `tr` if there are `btnMods`
+            if (![btnMods count]) { /// If there *are no* `btnMods` -> just remove the `%@` format string and don't insert a button name - it's already clear from context what button this row is for (This row is grouped under a groupRow named after the button [Dec 2026])
+                tr = astringf(tr, [@"" attributed]);
+            }
+            else { /// There *are* `btnMods` -> Display the main button name inside `tr` (Because the other button names mentioned inside `btnMods`  could be confusing)
+                NSMutableAttributedString *mainButton = [[UIStrings getButtonString: [btn intValue] context: kMFButtonStringUsageContextActionTableTriggerSubstring] attributed];
+                [mainButton setValue: [NSColor secondaryLabelColor] forAttributePath: kMFAttributedStringPath_Color()];
+                tr = astringf(tr, mainButton);
+            }
+            
+            /// Trim & capitalize trigger string
+            [[tr mutableString] trimWhitespace];  /// Need to trim whitespace because if the main button isn't displayed, there's a space at the start in German (where the button name goes at the start of `tr`)
+            [[tr mutableString] capitalizeFirst]; /// Capitalize - I guess in case the buttonName is at the start of `tr`? Older comment said it looks much better in 'English and German'. idk [Dec 2026]
+        }
+        
+        /// Glue everything together
+        fullTriggerCellString = astringf(@"%@%@%@", [kbMod attributed], [btnMod attributed], tr);
+    }
     
     #pragma mark --- Create view ---
     

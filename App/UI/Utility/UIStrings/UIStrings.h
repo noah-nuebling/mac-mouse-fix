@@ -28,7 +28,7 @@ typedef enum {
 //+ (NSString *)stringForKeyCode:(NSInteger)keyCode;
 + (NSString *)getButtonString:(MFMouseButtonNumber)buttonNumber context:(MFButtonStringUsageContext)context;
 //+ (NSString *)getButtonStringToolTip:(MFMouseButtonNumber)buttonNumber;
-+ (NSString *)getKeyboardModifierString:(CGEventFlags)flags;
++ (NSMutableString *)getKeyboardModifierString:(CGEventFlags)flags;
 + (NSString *)getKeyboardModifierStringToolTip:(CGEventFlags)flags;
 + (NSAttributedString *)getStringForKeyCode:(CGKeyCode)keyCode flags:(CGEventFlags)flags font:(NSFont *)font;
 + (NSAttributedString *)getStringForSystemDefinedEvent:(MFSystemDefinedEventType)systemDefinedEventType flags:(CGEventFlags)flags font:(NSFont *)font;
