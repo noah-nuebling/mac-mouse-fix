@@ -94,6 +94,7 @@ Diese Leute haben viel mehr als den Standardpreis ausgegeben und mir einen **ung
 
 **Dezember 2026**
 
+- 🇳🇴&nbsp;Alistair&nbsp;Fenwick
 - 🇳🇴&nbsp;Montgomery&nbsp;Ellison
 - 🇬🇧&nbsp;Stuart - "thank you for putting. this together. a game changer fo rusing extra buttons on a mouse."
 - 🇳🇴&nbsp;Nikolai&nbsp;Emerson
