@@ -94,6 +94,7 @@ These people spent a lot more than the standard price and treated me to an **Inc
 
 **December 2026**
 
+- 🇳🇴&nbsp;Nikolai&nbsp;Emerson
 - 🇳🇴&nbsp;Yara&nbsp;Samer
 - 🇺🇸&nbsp;Chris&nbsp;Allen
 - 🇧🇬&nbsp;Mattias&nbsp;Mckanic

@@ -94,6 +94,7 @@ Estas personas gastaron mucho más que el precio estándar y me invitaron un **B
 
 **diciembre 2026**
 
+- 🇳🇴&nbsp;Nikolai&nbsp;Emerson
 - 🇳🇴&nbsp;Yara&nbsp;Samer
 - 🇺🇸&nbsp;Chris&nbsp;Allen
 - 🇧🇬&nbsp;Mattias&nbsp;Mckanic

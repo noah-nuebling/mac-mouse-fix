@@ -96,6 +96,7 @@ Essas pessoas contribuíram com um valor bem acima do preço padrão e me presen
 
 **dezembro 2026**
 
+- 🇳🇴&nbsp;Nikolai&nbsp;Emerson
 - 🇳🇴&nbsp;Yara&nbsp;Samer
 - 🇺🇸&nbsp;Chris&nbsp;Allen
 - 🇧🇬&nbsp;Mattias&nbsp;Mckanic
