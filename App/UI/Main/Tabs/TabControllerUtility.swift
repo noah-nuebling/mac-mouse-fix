@@ -73,7 +73,7 @@ func applyHardcodedTabWidth(_ tabName: String, _ tabController: NSViewController
                     "vi": 340,  /// 340 looks great. [Sep 2025]
                     "cs": 340,  /// 340 looks great [Nov 2025]
                     "tr": 380,  /// 370 -> "Yakınlaştırma veya Uzaklaştırma" (H4T-Rp-t33.title) is no longer cut off [Dec 2025] || 380 -> "Kaydırma tekerleğini ..." (precise-scrolling-hint) is on 2 instead of 3 lines [Dec 2025]
-                    "ru": 350,  /// 350 -> Bit more breathing room than 340. String `Прокручивайте точно...` has orphaned word, but inserting &nbsp; or making the tab wider (min 400) looks worse. [Dec 2025]
+                    "ru": 390,  /// 390 -> Narrowest where `Прокручивайте точно...` is 2 lines instead of 3. [Dec 2026]. Earlier [Dec 2025] decided 350 and said it looked bad if it's wider, but now [Dec 2026] I think in the context of all the tabs being pretty wide, it's ok.
                     "es": 390,  /// 370 -> Stops "Modificadores de teclado:" labels from being cut off.  390 -> "Desplázate con precisión..." is on 2 lines instead of 3. [Dec 2025]
                     "ja": 340,  /// 340 looks great [Sep 2026]
                     "uk": 330,  /// 340 -> 330 Fits the words exactly/reduce unnecessary whitespace (long words, have to make it much wider to get different wrapping) [Sep 2026]
