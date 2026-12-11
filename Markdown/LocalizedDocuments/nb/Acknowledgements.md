@@ -94,6 +94,7 @@ Disse menneskene brukte mye mer enn standardprisen og spanderte en **fantastisk 
 
 **desember 2026**
 
+- 🇬🇧&nbsp;Stuart - "thank you for putting. this together. a game changer fo rusing extra buttons on a mouse."
 - 🇳🇴&nbsp;Nikolai&nbsp;Emerson
 - 🇳🇴&nbsp;Yara&nbsp;Samer
 - 🇺🇸&nbsp;Chris&nbsp;Allen

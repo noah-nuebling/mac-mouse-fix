@@ -94,6 +94,7 @@ Tito lidé utratili mnohem víc, než je standardní cena, a pohostili mě **Neu
 
 **prosinec 2026**
 
+- 🇬🇧&nbsp;Stuart - "thank you for putting. this together. a game changer fo rusing extra buttons on a mouse."
 - 🇳🇴&nbsp;Nikolai&nbsp;Emerson
 - 🇳🇴&nbsp;Yara&nbsp;Samer
 - 🇺🇸&nbsp;Chris&nbsp;Allen
