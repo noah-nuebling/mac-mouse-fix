@@ -481,6 +481,10 @@ final class LocalizationScreenshotClass: XCTestCase {
         return toastScreenshots
     }
 
+    func sharedf_is_rtl_locale(_ locale: String) -> Bool {
+        return Locale.init(identifier: locale).language.characterDirection == .rightToLeft
+        //return ["ar", "he", "fa", "ur", ...].contains(locale);
+    }
     
     func testTakeScreenshots_Documentation() throws { // TODO: Rename to testTakeScreenshots_ForGuides
         
@@ -567,7 +571,8 @@ final class LocalizationScreenshotClass: XCTestCase {
                 url: sharedf_mainapp_url(),
                 args: [
                     localized_string_annotation_activation_argument_for_screenshotted_app,
-                    "-AppleLanguages", "(\(locale))"
+                    "-AppleLanguages", "(\(locale))",
+                    "-AppleTextDirection", sharedf_is_rtl_locale(locale) ? "YES" : "NO"
                 ],
                 env: [:],
                 kill_app: true
@@ -580,7 +585,8 @@ final class LocalizationScreenshotClass: XCTestCase {
                 url: sharedf_helper_url(),
                 args: [
                     localized_string_annotation_activation_argument_for_screenshotted_app,
-                    "-AppleLanguages", "(\(locale))"
+                    "-AppleLanguages", "(\(locale))",
+                    "-AppleTextDirection", sharedf_is_rtl_locale(locale) ? "YES" : "NO"
                 ],
                 env: [:],
                 kill_app: true
@@ -865,7 +871,8 @@ final class LocalizationScreenshotClass: XCTestCase {
             url: sharedf_helper_url(),
             args: [
                 localized_string_annotation_activation_argument_for_screenshotted_app,
-                "-AppleLanguages", "(\(args.locale))"
+                "-AppleLanguages", "(\(args.locale))",
+                "-AppleTextDirection", sharedf_is_rtl_locale(args.locale) ? "YES" : "NO"
             ],
             env: [:],
             kill_app: true
@@ -876,7 +883,8 @@ final class LocalizationScreenshotClass: XCTestCase {
             url: sharedf_mainapp_url(),
             args: [
                 localized_string_annotation_activation_argument_for_screenshotted_app,
-                "-AppleLanguages", "(\(args.locale))"
+                "-AppleLanguages", "(\(args.locale))",
+                "-AppleTextDirection", sharedf_is_rtl_locale(args.locale) ? "YES" : "NO"
             ],
             env: [:],
             kill_app: true
