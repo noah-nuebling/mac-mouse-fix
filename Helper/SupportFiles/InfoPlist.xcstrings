@@ -59,6 +59,12 @@
             "value" : "Assistente do Mac Mouse Fix"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mac Mouse Fix Helper"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",

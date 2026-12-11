@@ -59,6 +59,12 @@
             "value" : "Mac Mouse Fix"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mac Mouse Fix"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",

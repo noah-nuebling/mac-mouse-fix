@@ -144,7 +144,7 @@
         },
         "ru" : {
           "stringUnit" : {
-            "state" : "translated",
+            "state" : "needs_review",
             "value" : "## 🌏 Переводы\n\nСпасибо за то, что вы сделали Mac Mouse Fix доступным для людей по всему миру!\n\n- 🇨🇳 Китайский перевод: \n    - [@groverlynn]({url_1})\n    - [@Dro9an]({url_2}) (Перевод сайта)\n    - [@jihao]({url_3}) (Перевод сайта)\n    - [@xianyu-wang]({url_4})\n    - [@djzhao627]({url_5})\n    - [@JunhangWu]({url_6})\n- 🇰🇷 Корейский перевод: [@jeongtae]({url_7})\n- 🇻🇳 Вьетнамский перевод:\n    - [@nghlt]({url_8})\n    - [@quocthangit247]({url_9})\n- 🇧🇷 Бразильский португальский перевод:\n    - [@iedurodrigues]({url_10})\n    - [@denini08]({url_11})\n- 🇫🇷 Французский перевод:\n    - [@DimitriDR]({url_12})\n    - [@UYTR5]({url_13})\n    - [@Clementabcd]({url_14}) (Перевод сайта)\n- 🇹🇷 Турецкий перевод:\n    - [@hasanbeder]({url_15})\n    - [@erentomurcuk]({url_16})\n    - [@mstersnd]({url_17})\n    - [@mls0x1]({url_18})\n- 🇨🇿 Чешский перевод: [Petr Pavlík]({url_19})\n- 🇷🇺 Русский перевод: [ETMH]({url_20})\n- 🇪🇸 Испанский перевод: [@manghidev]({url_21})\n- 🇵🇱 Польский перевод: **Jakub** (Перевод сайта)\n- 🇯🇵 Японский перевод:\n    - [@y-128]({url_22})\n    - [@mei28]({url_23})\n- 🇺🇦 Украинский перевод: [@denysocheck]({url_24})\n- 🇳🇴 Норвежский (букмол) перевод: [@Bertil78]({url_25})\n- 🇮🇹 Итальянский перевод: [@Lombae]({url_26})"
           }
         },
