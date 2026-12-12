@@ -215,7 +215,7 @@ final class LocalizationScreenshotClass: XCTestCase {
     }
     func sharedf_find_exact_bounding_boxes_using_ocr(_ screenshotAndMetadata: ScreenshotAndMetadata, desiredKeys: [String]) throws -> [StringLocation] {
         
-        var result = [StringLocation]()
+        var result = [StringLocation]() /// Capacity: desiredKeys.count - one result per desiredKey
         
         /// Extract the `roughBoundingBox`es and `uiStrings` for the `desiredKeys` from the `screenshotAndMetadata`
         outerLoop: for annotation in screenshotAndMetadata.metadata.screenshotAnnotations {
@@ -232,69 +232,81 @@ final class LocalizationScreenshotClass: XCTestCase {
                 }
             }
         }
+        assert(result.count == desiredKeys.count)
         
         /// Create `VNImageRequestHandler`
         let requestHandler = VNImageRequestHandler(cgImage: screenshotAndMetadata.screenshot.image.cgImage(forProposedRect: nil, context: nil, hints: nil)!)
         
         /// Use OCR to find the `result[i].exactBoundingBox` for each of the `desiredKeys`
-        for i in 0..<result.count {
-            
+        ///     On **OCR flakiness** [Dec 2026]:
+        ///         On `regionOfInterestInsetsForRetryAttempts`:
+        ///             It looks like retrying with different regionOfInterest solves the flakiness [Dec 2026]
+        ///                 For example: In arabic `'الزر الأوسط'` the first (rightmost) only got picked up by OCR sometimes. (Claude says the regionOfInterest and the image scaling could affect it, seemingly at random)
+        ///         Alternatives that don't work:
+        ///             Also tried setting `request.recognitionLevel` and `request.usesLanguageCorrection` but it made no difference. [Dec 2026]
+        ///         History:
+        ///             We used to scan the whole image via OCR and then filter by region after because we didn't understand the regionOfInterest API. (See FB20053876 notes below [Dec 2026])
+        ///             With that mechanism, we increased the margin around the `roughBoundingBox` more and more to recognize text better that OCR gave boundingBoxes with large margins that ended up a little larger than our roughBoundingBox. That's probably not relevant for our new regionOfInterest mechanism anymore. (Assuming that the roughBoundingBox always fully encapsulates the text, which I think it does.)
+        ///                 With that mechanism we ended up increasing to -6 for German, then -16 for Turkish and later -20. (Detailed notes deleted) [Dec 2026]
+        
+        for i in 0..<desiredKeys.count {
+        
             /// Abbreviate imageSize
             let imageSize = screenshotAndMetadata.screenshot.image.size;
             
-            /// Create `VNRecognizeTextRequest`
-            ///     Ideas: we could pass in more information like `recognitionLanguages`, `usesLanguageCorrection`, `customWords`. But this works fine. [Sep 2025]
-            let request = VNRecognizeTextRequest(completionHandler: nil); do {
-                request.automaticallyDetectsLanguage = true
-                var regionOfInterest = result[i].roughBoundingBox!
-                regionOfInterest = regionOfInterest.insetBy(dx: -25, dy: -20) /// [Sep 2025] On `.insetBy`:
-                                                                              ///       Observing 6 to be necessary on the x axis for `Taste 5 klicken + mittlere Taste klicken` in German.
-                                                                              ///       Update: Now suddenly `dx:-16` is necessary for `5 Düğmesi` (Worked find before)
-                                                                              ///       Update: [Dec 2026] These observations were from when we filtered OCR matches afterwards (instead of using `.regionOfInterest`) and applied this `.insetBy` margin to our `.roughBoundingBox` while doing that post-filter. It doesn't actually make sense anymore to apply these same values to the regionOfInterest, I think? [Dec 2026]
-                                                                              ///       Update: [Dec 2026] Increased `dx:-20` -> `dx:-25` to make the last letter in in arabic `'الزر الأوسط'` be picked up by the OCR.
-                                                                              ///           [Dec 2026] Opus 5.5 says it's just a coincidence that this works, and I should try multiple margin and 'CGImage-rescaling' permutations for robustness. [Dec 2026].
-                                                                              ///               Update2: Also tried setting `request.recognitionLevel` and `request.usesLanguageCorrection` but it made no difference. [Dec 2026]
-                                                                              ///               Verdict: Will leave it like this for now, am ok manually fiddling with the `.insetBy()` to get language I want to take documentation screenshots of to work. [Dec 2026]
-                                                                              ///                   (Keep in mind we're only using this for like *one* screenshot per language - we don't have to overengineer it if it works for that. [Dec 2026])
-                request.regionOfInterest = VNNormalizedRectForImageRect(regionOfInterest, Int(ceil(imageSize.width)), Int(ceil(imageSize.height))) /// [Dec 2026] Should we use ceil here?
-                                               .intersection(CGRect(x: 0, y: 0, width: 1, height: 1)) /// Clip the region to be inside the image, otherwise the API can crash says Opus 5.5 [Dec 2026]
-            }
-            
-            /// Perform the `request` using the `requestHandler`
-            try requestHandler.perform([request])
-            
-            /// Iterate results, find OCR `candidate` that matches our `uiString`
             var matchingCandidate: VNRecognizedText? = nil
             var rangeOfSearchedStringInMatchingCandidate: Range<String.Index>? = nil
-            var debug_failedTopCandidates = [String]()
-            iterateRequestResults: for requestResult in request.results! as [VNRecognizedTextObservation] { /// I think `request.results.count` should only be `> 1` if there are somehow multiple textFields in the regionOfInterest (aka the `roughBoundingBox`) ? Update: Does seem to happen. Maybe we could check the overlap to find the better candidate? Now we just pick the first one. Should be fine. [Dec 2026]
+            var regionOfInterestForMatchingCandidate: CGRect? = nil
+            var debug_failedTopCandidates: Array<String> = Array()
+            
+            let regionOfInterestInsetsForRetryAttempts: [Double] = [0, -1, -2, -3, -4, -5, -6, -7, -8, -9, -10]
+            iterateRegionsOfInterest: for r in 0..<regionOfInterestInsetsForRetryAttempts.count {
                 
-                /// Get the OCR `candidate` that matches our `uiString` (Reminder: OCR is only searching inside the `regionOfInterest`)
-                /// We search without diacritics. Reason: OCR is stripping or misrecognizing the Czech diacritics (háčky and čárky) [Dec 2025]
-                ///     Old notesNotes:
-                ///         Using `String.range(of:options: .diacriticInsensitive)` works for Czech but not Turkish for some reason.
-                ///             Have to manually strip diacritics using `String.folding()`.
-                ///             Update:
-                ///                 - Using `String.folding()` gives wrong ranges for Spanish
-                ///                 - `String.range(of:options: .diacriticInsensitive)` works for Turkish now! (No clue what happened)
-                var candidate: VNRecognizedText? = nil
-                var rangeOfSearchedStringInCandidate: Range<String.Index>? = nil
-                for candidate_ in requestResult.topCandidates(999) as [VNRecognizedText] {
-                    rangeOfSearchedStringInCandidate = candidate_.string.range(of: result[i].uiString, options: .diacriticInsensitive)
-                    if rangeOfSearchedStringInCandidate != nil { candidate = candidate_; break; }
-                    //if ((true)) { print("sharedf_find_exact_bounding_boxes_using_ocr: (\(result[i].uiString)) Searched in candidate using normalized strings: searchedStr: '\(searchedStr)', candidateStr: '\(candidateStr)', searchedStrRange: \(rangeOfSearchedStringInCandidate?.description ?? "(null)")") }
+                
+                /// Create `VNRecognizeTextRequest`
+                ///     Ideas: we could pass in more information like `recognitionLanguages`, `usesLanguageCorrection`, `customWords`. But this works fine. [Sep 2025]
+                let request = VNRecognizeTextRequest(completionHandler: nil); do {
+                    request.automaticallyDetectsLanguage = true
+                    var regionOfInterest = result[i].roughBoundingBox!
+                    regionOfInterest = regionOfInterest.insetBy(dx: regionOfInterestInsetsForRetryAttempts[r], dy: regionOfInterestInsetsForRetryAttempts[r])
+                    request.regionOfInterest = VNNormalizedRectForImageRect(regionOfInterest, Int(ceil(imageSize.width)), Int(ceil(imageSize.height))) /// [Dec 2026] Should we use ceil here?
+                                                    .intersection(CGRect(x: 0, y: 0, width: 1, height: 1)) /// Clip the region to be inside the image, otherwise the API can crash says Opus 5.5 [Dec 2026]
                 }
-                if (candidate == nil) { /// No matching OCR candidate
-                    debug_failedTopCandidates.append(requestResult.topCandidates(1).first!.string)
-                }
-                else { /// Found matching OCR candidate
-                    matchingCandidate = candidate;
-                    rangeOfSearchedStringInMatchingCandidate = rangeOfSearchedStringInCandidate;
-                    break iterateRequestResults;
+                
+                /// Perform the `request` using the `requestHandler`
+                try requestHandler.perform([request])
+                
+                /// Iterate results, find OCR `candidate` that matches our `uiString`
+                iterateRequestResults: for requestResult in request.results! as [VNRecognizedTextObservation] { /// I think `request.results.count` should only be `> 1` if there are somehow multiple textFields in the regionOfInterest (aka the `roughBoundingBox`) ? Update: Does seem to happen. Maybe we could check the overlap to find the better candidate? Now we just pick the first one. Should be fine. [Dec 2026]
+                    
+                    /// Get the OCR `candidate` that matches our `uiString` (Reminder: OCR is only searching inside the `regionOfInterest`)
+                    /// We search without diacritics. Reason: OCR is stripping or misrecognizing the Czech diacritics (háčky and čárky) [Dec 2025]
+                    ///     Old notesNotes:
+                    ///         Using `String.range(of:options: .diacriticInsensitive)` works for Czech but not Turkish for some reason.
+                    ///             Have to manually strip diacritics using `String.folding()`.
+                    ///             Update:
+                    ///                 - Using `String.folding()` gives wrong ranges for Spanish
+                    ///                 - `String.range(of:options: .diacriticInsensitive)` works for Turkish now! (No clue what happened)
+                    var candidate: VNRecognizedText? = nil
+                    var rangeOfSearchedStringInCandidate: Range<String.Index>? = nil
+                    for candidate_ in requestResult.topCandidates(999) as [VNRecognizedText] {
+                        rangeOfSearchedStringInCandidate = candidate_.string.range(of: result[i].uiString, options: .diacriticInsensitive)
+                        if rangeOfSearchedStringInCandidate != nil { candidate = candidate_; break; }
+                        //if ((true)) { print("sharedf_find_exact_bounding_boxes_using_ocr: (\(result[i].uiString)) Searched in candidate using normalized strings: searchedStr: '\(searchedStr)', candidateStr: '\(candidateStr)', searchedStrRange: \(rangeOfSearchedStringInCandidate?.description ?? "(null)")") }
+                    }
+                    if (candidate == nil) { /// No matching OCR candidate
+                        debug_failedTopCandidates.append(requestResult.topCandidates(1).first!.string)
+                    }
+                    else { /// Found matching OCR candidate
+                        matchingCandidate = candidate;
+                        rangeOfSearchedStringInMatchingCandidate = rangeOfSearchedStringInCandidate;
+                        regionOfInterestForMatchingCandidate = request.regionOfInterest;
+                        break iterateRegionsOfInterest;
+                    }
                 }
             }
             
-            if (matchingCandidate == nil) { fatalError("No piece of recognized text found that matches '\(result[i].uiString)' in region \(result[i].roughBoundingBox!) of image \(screenshotAndMetadata.screenshot). OCR topCandidates in this region: \(debug_failedTopCandidates)") }
+            if (matchingCandidate == nil) { fatalError("No piece of recognized text found that matches '\(result[i].uiString)' in region \(result[i].roughBoundingBox!) of image \(screenshotAndMetadata.screenshot). OCR topCandidates in this region: \(debug_failedTopCandidates). regionOfInterest insets tried: \(regionOfInterestInsetsForRetryAttempts)") }
             
             /// Extract the boundingBox from the candidate
             var boundingBox: CGRect
@@ -304,7 +316,7 @@ final class LocalizationScreenshotClass: XCTestCase {
             
                 /// Convert the `boundingBox` to image coords (before, it's relative to the `.regionOfInterest`)
                 ///     Earlier, I didn't know that the result is relative to `.regionOfInterest` causing me to write FB20053876 [Dec 2026]
-                boundingBox = VNImageRectForNormalizedRectUsingRegionOfInterest(boundingBox, Int(ceil(imageSize.width)), Int(ceil(imageSize.height)), request.regionOfInterest)
+                boundingBox = VNImageRectForNormalizedRectUsingRegionOfInterest(boundingBox, Int(ceil(imageSize.width)), Int(ceil(imageSize.height)), regionOfInterestForMatchingCandidate!)
                     
                 /// Tweak the `boundingBox` to match the text in the image better [Dec 2026]
                 if (false) {
@@ -318,11 +330,11 @@ final class LocalizationScreenshotClass: XCTestCase {
                 }
                     
             }
+            
             /// Assign result
             var r = result[i]
             r.exactBoundingBox = boundingBox;
             result[i] = r
-            
             
             /// Log
             print("sharedf_find_exact_bounding_boxes_using_ocr: (\(result[i].uiString)) Recognized text. (Text: '\(matchingCandidate!.string)') (Matching bounding box \(boundingBox)).")
