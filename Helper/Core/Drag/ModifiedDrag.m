@@ -312,13 +312,16 @@ static void eventTapCallback(MFEventType eventType, CGEventRef *eventPtr) {
         ///         Actually, the check for kMFModifiedInputActivationStateNone below (Update: [Sep 2026] Now in `processPendingCoalescableEvents`) has the same effect, but I think but this makes it clearer?
         if (![MFEventTap isEnabledForListener: kListenerID]) return;
 
-        /// Get the display (For processing coalescable events once per frame) [Oct 2026]
-        if (!_drag.displayID) _drag.displayID = [[NSScreen mainScreen] displayID];
-
         /// Process coalescable events
         if (!_drag.coalesceEvents) {
             processCoalescableDeltaEvent(dx, dy, CGEventGetLocation(event));
         } else {
+            /// Use the first movement's display for frame timing throughout this drag.
+            if (!_drag.displayID) {
+                if ([HelperUtility displayUnderMousePointer:&_drag.displayID withEvent:event] != kCVReturnSuccess)
+                    _drag.displayID = [[NSScreen mainScreen] displayID];
+            }
+
             /// Append to pendingCoalescableEvents
             CoalescableEvent_Delta *deltaEvent = [CoalescableEvent_Delta new]; {
                 deltaEvent.deltaX = dx;
