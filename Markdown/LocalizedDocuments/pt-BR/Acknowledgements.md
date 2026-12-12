@@ -96,6 +96,7 @@ Essas pessoas contribuíram com um valor bem acima do preço padrão e me presen
 
 **dezembro 2026**
 
+- 🇳🇴&nbsp;Emmanuel&nbsp;Rutherford
 - 🇩🇪&nbsp;Ffetsred
 - 🇳🇴&nbsp;Donovan&nbsp;Carlisle
 - 🇳🇴&nbsp;Alistair&nbsp;Fenwick
