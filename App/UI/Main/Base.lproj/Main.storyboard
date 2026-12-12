@@ -704,7 +704,7 @@ NOTE: Primarily meant to teach the right mental model to users who have the comm
                                         <subviews>
                                             <textField focusRingType="none" horizontalHuggingPriority="1000" verticalHuggingPriority="1000" horizontalCompressionResistancePriority="1000" verticalCompressionResistancePriority="1000" translatesAutoresizingMaskIntoConstraints="NO" id="7En-Ho-Dyb" customClass="MarkdownTextField" customModule="Mac_Mouse_Fix" customModuleProvider="target">
                                                 <rect key="frame" x="18" y="12" width="505" height="42"/>
-                                                <textFieldCell key="cell" alignment="center" id="N7H-9j-DIr">
+                                                <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" alignment="center" id="N7H-9j-DIr">
                                                     <font key="font" metaFont="smallSystem"/>
                                                     <string key="title">Move the mouse pointer inside the '+' field, then *Click* a mouse button to assign an action to it.
 You can also *Double Click*, *Click and Drag* and more.</string>
