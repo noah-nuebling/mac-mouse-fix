@@ -875,7 +875,7 @@ final class LocalizationScreenshotClass: XCTestCase {
         var args = Args(
             locale:
                 ProcessInfo.processInfo.environment["MFENV_SCREENSHOT_LOCALES"] ??              /// This envvar is set by `./run uploadstrings` [Dec 2025]
-                "ru"                                                                            /// If you run this testRunner directly, without the envvar set, it will fall back to this hardcoded locale.
+                "ar"                                                                            /// If you run this testRunner directly, without the envvar set, it will fall back to this hardcoded locale.
         )
         
         /// Do test intro
@@ -1464,7 +1464,8 @@ final class LocalizationScreenshotClass: XCTestCase {
             
             /// Get all attr names
             var attrNames: CFArray?
-            AXUIElementCopyAttributeNames(axuiElement, &attrNames)
+            let err: AXError = AXUIElementCopyAttributeNames(axuiElement, &attrNames)
+            if err != .success { fatalError("AXUIElementCopyAttributeNames failed with error \(err). (This seems to just randomly happen. Try restarting the script [Dec 2026])") }
             
             /// Iterate attr names and get their values + any secret messages
             var stringsAndSecretMessages: [String: [FoundSecretMessage]] = [:]
