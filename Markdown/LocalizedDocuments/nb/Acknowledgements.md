@@ -94,6 +94,7 @@ Disse menneskene brukte mye mer enn standardprisen og spanderte en **fantastisk 
 
 **desember 2026**
 
+- 🇳🇴&nbsp;Donovan&nbsp;Carlisle
 - 🇳🇴&nbsp;Alistair&nbsp;Fenwick
 - 🇳🇴&nbsp;Montgomery&nbsp;Ellison
 - 🇬🇧&nbsp;Stuart - "thank you for putting. this together. a game changer fo rusing extra buttons on a mouse."
