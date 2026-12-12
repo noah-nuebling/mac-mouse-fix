@@ -94,6 +94,7 @@ Diese Leute haben viel mehr als den Standardpreis ausgegeben und mir einen **ung
 
 **Dezember 2026**
 
+- 🇺🇸&nbsp;Brozef79 - "Joe Morey"
 - 🇳🇴&nbsp;Emmanuel&nbsp;Rutherford
 - 🇩🇪&nbsp;Ffetsred
 - 🇳🇴&nbsp;Donovan&nbsp;Carlisle
