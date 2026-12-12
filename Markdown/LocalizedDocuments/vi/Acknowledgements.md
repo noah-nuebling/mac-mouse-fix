@@ -95,6 +95,7 @@ Những người đã đóng góp nhiều hơn cả giá thông thường và �
 
 **Tháng 12 2026**
 
+- 🇩🇪&nbsp;Ffetsred
 - 🇳🇴&nbsp;Donovan&nbsp;Carlisle
 - 🇳🇴&nbsp;Alistair&nbsp;Fenwick
 - 🇳🇴&nbsp;Montgomery&nbsp;Ellison

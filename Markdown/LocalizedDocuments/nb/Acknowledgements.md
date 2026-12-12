@@ -94,6 +94,7 @@ Disse menneskene brukte mye mer enn standardprisen og spanderte en **fantastisk 
 
 **desember 2026**
 
+- 🇩🇪&nbsp;Ffetsred
 - 🇳🇴&nbsp;Donovan&nbsp;Carlisle
 - 🇳🇴&nbsp;Alistair&nbsp;Fenwick
 - 🇳🇴&nbsp;Montgomery&nbsp;Ellison
