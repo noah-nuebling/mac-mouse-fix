@@ -305,7 +305,9 @@ locales = [
     "es",
     "tr",
     "uk",
-    "nb"
+    "nb",
+    "ar",
+    "hu", # These only have website translations currently so should we really translate the update notes? [Dec 2026]
 ]
 
 # Validate locales
