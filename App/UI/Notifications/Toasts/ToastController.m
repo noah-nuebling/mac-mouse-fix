@@ -13,6 +13,10 @@
 
 /// Also see `TrialNotificationController.swift`
 
+/// §uiRefreshTodo Add min toast width
+///     -> Some of the toasts get too narrow since the title line is very short (Chinese and some other languages)
+///     (First time using this tag §uiRefreshTodo [Dec 2026])
+
 #import "ToastController.h"
 #import "AppDelegate.h"
 #import "Utility_App.h"
