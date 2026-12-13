@@ -50,9 +50,10 @@
         ///                 (I tried `ButtonTabController.viewDidAppear()`, `RemapTableView.viewDidMoveToSuperview` and `RemapTableView.viewDidMoveToWindow`, `RemapTableView.viewDidUnhide`)
         ///             If we could find a hook that is fired *before* AppKit temporarily sets the wrong value, that might also work. But I have no real clue how to find such a hook. (I already stared at stack traces and couldn't really make sense of them.)
         ///             (The HACK section below lists some more alternatives)
+        ///
         if (
             iscol(@"trigger") &&                  /// Only the 'trigger' col has wrapping lines that affect the row height. (... But this is an init for the RemapTableView so does that matter?)
-            table.window &&                       /// When you launch the app on the General tab, `RemapTableColumn.setWidth:` is called like 4 times with different values. Checking `table.window` seems to let us identify the last call, where the width is actually correct. [Mar 2026, macOS 26 Tahoe]
+            !![table window] &&                   /// When you launch the app on the General tab, `RemapTableColumn.setWidth:` is called like 4 times with different values. Checking `table.window` seems to let us identify the last call, where the width is actually correct. [Mar 2026, macOS 26 Tahoe]. Update: [Dec 2026] This condition always false when you launch on different tab. See notes mentioning `!![table window]`
             !self.mf_associatedObjects[@"MFOnce"] /// This is an initialization for the RemapTableView, so we only want to do it once.
         ) {
             if ((0)) DDLogDebug("wrapdbg: RemapTableColumn.setWidth: %f (tablewin: %@)", width, table.window);
@@ -365,9 +366,20 @@ NSMutableArray *columnConstraints = nil;
     /// Init self height constraint
     
     if (_heightConstraint == nil) {
-        _heightConstraint = [self.heightAnchor constraintEqualToConstant:0];
+        _heightConstraint = [[self heightAnchor] constraintEqualToConstant: NSHeight([[self scrollView] frame])]; /// HACK: [Dec 2026] Init to the scrollView height (instead of 0)
+                                                                                                                  ///       This is necessary because the init code that calls this when the app starts (`-[RemapTableColumn setWidth:]`) sometimes fails and
+                                                                                                                  ///       doesn't call us at all (Because the `!![table window]` check fails every time when the app is launched on a different tab than the Buttons tab [macOS 27.3, Dec 2026]) (But we also cannot skip that check because it informs us about when the width has settled to real value or something)
+                                                                                                                  ///       and then when `-[RemapTableColumn setWidth:]` doesn't call us, we're called for the first time when the user actually adds/removes rows from the table,
+                                                                                                                  ///       and then we're called with animate=true, but the animation will start from the size we initialized `_heightConstraint` with, causing jank if we initialize with 0.
+                                                                                                                  ///       Solution: Initializing `_heightConstraint` to the scrollView height somehow fixes this jank.
+                                                                                                                  ///       Caveat: `scrollViewMaxHeightConstraint` still gets the wrong value and produces some jank in the same scenario, but it's rare for that to take effect anyways (people have to have so many remapTable rows that the window is taller than the screen)
+                                                                                                                  ///       Credits: Opus 5.5
+                                                                                                                  ///       Proper solution ideas:
+                                                                                                                  ///           [Dec 2026] Idk, this is insanely terrible and hacky. There's so many long explanations about hacky workarounds here. I feel like I should rethink this from scratch.
+                                                                                                                  ///           - Idea: Have we ever tried `usesAutomaticRowHeights`??
+                                                                                                                  ///           - Why can't we just control everything ourselves? We define the colwidths via `updateColumnWidths`. Why do we have to hook into `-[RemapTableColumn setWidth:]` to get `tableView:heightOfRow:` to read the right widths or whatever? Why can't we just control all this ourselves and why are we so dependent on this AppKit hackery?
         _heightConstraint.priority = 1000;
-        [_heightConstraint setActive:YES];
+        [_heightConstraint setActive: YES];
     }
     
     /// Get newSize
