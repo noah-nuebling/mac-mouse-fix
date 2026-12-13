@@ -10,14 +10,7 @@ If you encountered a problem with opening the Mac Mouse Fix app, this guide will
 > Mac Mouse Fix 2.2.4 and later are 'notarised' by Apple, which should prevent the issues described in this guide. \
 > If you experience problems with opening Mac Mouse Fix 2.2.4 or later, please leave a comment below, so I can help you out and update this guide. Thank you. :)
 
-<!--
-> [!NOTE]
-> **If you're on Mac Mouse Fix 2.2.3 or below**
-> Please refer to this guide for solutions.
->
-> **If you're on a newer version of Mac Mouse Fix**
-> Newer versions of Mac Mouse Fix are notarised by Apple, which should prevent the issues described in this guide from occurring.  If you experience problems despite this, please comment below so I can help you out and improve this guide. Thank you!
--->
+
 
 ### 1. Problem: 'Cannot check for malicious software' message
 

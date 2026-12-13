@@ -30,23 +30,13 @@ Below, you will find two solutions. You might have to use one or both of the sol
 
 The 1. Solution is simpler and should work in most circumstances. So I recommend starting with that. However, the 1. Solution will enable all "Allow in the Background" items under [System Settings > General > Login Items](https://noah-nuebling.github.io/redirection-service/?target=macos-settings-loginitems). If you'd like to avoid that, you might want to start with the 2. Solution.
 
-<!-- 
 
-Message when running resetbtm:
-
-sfltool would like to reset Login Items.
-This will enable all "Allow in the Background" items in Login Items
-Settings. Reboot your Mac after running this command.
-Touch ID or enter your password
--->
 
 ### 1. Solution: Reset the Background-App Database
 
 This solution resets a specific part of your computer's system that manages background apps. For most users this will fix the issue with Mac Mouse Fix.
 
-<!--
-The Background-App Database of macOS can easily become corrupted, leading to problems such as not being able to enable Mac Mouse Fix. But luckily, there's an easy way to repair the database:
--->
+
 
 1. Open the Terminal app. 
 3. Enter the following command and press Return:
@@ -73,7 +63,7 @@ macOS might be trying to enable a different copy of Mac Mouse Fix than the one y
     ```
     sudo sfltool dumpbtm | perl -ne 'print if /Mac%20Mouse%20Fix(?!%20Helper)[^\/]*\.app/' | sed 's/URL: //' | xargs open -R
     ```
-    - This command should open a Finder window showing the copy of Mac Mouse Fix that macOS is trying to enable. If this command doesn't reveal anything in the Finder, you might have to restart your computer first for the command to work. <!-- This can happen if you've moved the duplicate copy of Mac Mouse Fix since you last restarted your computer. -->
+    - This command should open a Finder window showing the copy of Mac Mouse Fix that macOS is trying to enable. If this command doesn't reveal anything in the Finder, you might have to restart your computer first for the command to work. 
 3. Move any duplicate copies of Mac Mouse Fix which you found to the Trash.
 4. Empty the Trash.
 5. Restart your computer.
@@ -82,7 +72,7 @@ macOS might be trying to enable a different copy of Mac Mouse Fix than the one y
 **Additional Info**
 
 - In case this approach doesn't work, try the **1. Solution** instead.
-<!-- - Mac Mouse Fix 3 and later try to automatically detect if there is a duplicate copy on your computer which prevents enabling. In that case, Mac Mouse Fix will show you solution steps right in the app. However, in case the automatic detection fails or in case you're using Mac Mouse Fix 2 then the 2. Solution might help you. -->
+
 
 *This guide was written with the help of ChatGPT.*
 

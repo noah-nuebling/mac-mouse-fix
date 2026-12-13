@@ -53,7 +53,7 @@ Note that this workaround will only restore the original functionality of _click
 So this won't allow you to pan around in 3d apps like Blender, unfortunately. 
 To have Blender work properly with Mac Mouse Fix, you'll have to uncapture the Middle Mouse Button as described above or disable Mac Mouse Fix whenever you're using Blender.
 
-<!-- Hint: You can also assign the 'Middle Click' action to other any other trigger like 'Button 4 Hold' etc. Learn more about triggers in this guide -->
+
 
 
 <br>

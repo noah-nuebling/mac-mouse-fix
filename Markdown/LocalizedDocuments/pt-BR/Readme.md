@@ -27,43 +27,15 @@ Este documento está `97%` traduzido para `🇧🇷 Português (Brasil)`
 
 </details>
 
-  <!-- This README is greatly inspired by / stolen from sindresorhus/Gifski and sindresorhus/caprine -->
+  
 
-  <!-- ||| Ideas / Unused / Comments ||| -->
+  
 
-  <!-- 
+  
 
-    Section ideas: 
-    - 
+  
 
-    Steal from these READMEs:
-    - https://github.com/exelban/stats
-    - sindresorhus/Gifski
-    - sindresorhus/caprine
-
-    Centered screenshot:
-    ````
-    <div align="center"><img src="Markdown/Media/MMF-Buttons-Screenshot.png" width="600" height="auto"></div>
-    ````
-
-    Link section with pipe-symbols instead of html table:
-    ```
-    <h3 align="center">
-    <a href=https://macmousefix.com/>Download</a> |
-    <a href=https://github.com/noah-nuebling/mac-mouse-fix/releases>Releases</a> |
-    <a href=>Help &  Feedback</a>
-    </h3>
-    ```
-
-  -->
-
-  <!-- ||| Head Section ||| -->
-
-  <!--
-    <table align="center"><td>
-    You can now test the <a href="https://github.com/noah-nuebling/mac-mouse-fix/releases/">Mac Mouse Fix 3 Beta!</a>
-    </td></table>
-  -->
+  
 
 <br>
 
@@ -82,8 +54,8 @@ Este documento está `97%` traduzido para `🇧🇷 Português (Brasil)`
 <div align="center">
     <table>
         <th><a href=https://macmousefix.com/>Site&nbsp;↗</a></th>
-        <td><a href=https://redirect.macmousefix.com/?locale=pt-BR&target=mmf-help-and-feedback>Ajuda&nbsp;&amp;&nbsp;Feedback</a></td> <!-- Note: Should probably use direct link instead of redirection-service: https://github.com/noah-nuebling/mac-mouse-fix/issues/new/choose -->
-        <td><a href=https://redirect.macmousefix.com/?locale=pt-BR&target=mmf-releases>Lançamentos</a></td> <!-- Note: Should probably use direct link instead of redirection-service: https://github.com/noah-nuebling/mac-mouse-fix/releases -->
+        <td><a href=https://redirect.macmousefix.com/?locale=pt-BR&target=mmf-help-and-feedback>Ajuda&nbsp;&amp;&nbsp;Feedback</a></td> 
+        <td><a href=https://redirect.macmousefix.com/?locale=pt-BR&target=mmf-releases>Lançamentos</a></td> 
         <td><a href="Acknowledgements.md">Agradecimentos</a></td>
     </table>
     <img src="https://img.shields.io/github/downloads/noah-nuebling/mac-mouse-fix/total?color=25c65f&label=Downloads">
@@ -93,10 +65,10 @@ Este documento está `97%` traduzido para `🇧🇷 Português (Brasil)`
 <br>
 <br>
 <br>
-  <!--Use this extra br when theres text above the first header (Edit: I think by "first header" I meant the h1 saying "Mac Mouse Fix", but not sure) -->
-  <!-- <br> -->
+  
+  
 
-  <!-- ||| Intro Text ||| -->
+  
 
 O Mac Mouse Fix é um app que deixa o seu mouse muito melhor.
 
@@ -105,23 +77,9 @@ Quero transformar o Mac Mouse Fix no **melhor driver de mouse de todos os tempos
 Para saber exatamente como o Mac Mouse Fix melhora o seu mouse, visite o [site](https://macmousefix.com/).
 
 
-  <!--
-    easy, efficient, natural and pleasant
-    Better than an Apple Trackpad or a Logitech MX Master. (These are often considered some of the best input devices for Macs)
+  
 
-    It offers amazingly natural and polished gestures and smooth scrolling that let you breeze through macOS just like an Apple Trackpad.
 
-    It lets you do almost anything right from your mouse with its powerful customization options that are so simple and intuitive that anyone can use them.
-  -->
-
-<!-- 
-  Note: We make these anchor links (`<a name="somename"></a>`) non-localizable, so that we can link to a specific section of the document in a language-agnostic way. 
-    Example: 
-      Linking into the German document with `https://github.com/noah-nuebling/mac-mouse-fix/blob/master/Markdown/LocalizedDocuments/de/Readme.md#macos-compatibility`
-      will work, even though the `## macOS compatibility` header is localized to `## macOS Kompatibilität` in German. If we didn't have the anchor links, we'd have to localize the link itself `[...]/LocalizedDocuments/de/Readme.md#macos-kompatibilität` - that's the problem that the anchor links solve.
-    Other:  
-      #macos-compatibility is called a 'url fragment identifier'
--->
 
 <a name="features"></a> 
 ## Funcionalidades
@@ -131,15 +89,7 @@ Veja o [site](https://macmousefix.com/#trackpad) para ter uma visão geral das f
 Para mais detalhes, consulte os [Lançamentos](https://github.com/noah-nuebling/mac-mouse-fix/releases).
 
 
-  <!--
-    Major features were introduced in these versions:
-
-    [0.9](https://github.com/noah-nuebling/mac-mouse-fix/releases/tag/0.9.0)
-    | [1.0.0](https://github.com/noah-nuebling/mac-mouse-fix/releases/tag/1.0.0)
-    | [2.0.0](https://github.com/noah-nuebling/mac-mouse-fix/releases/tag/2.0.0)
-    | [2.1.0](https://github.com/noah-nuebling/mac-mouse-fix/releases/tag/2.1.0)
-    | 3.0.0
-  -->
+  
 
 <a name="installation"></a>
 ## Instalação
@@ -163,10 +113,7 @@ A versão mais recente do Mac Mouse Fix foi desenvolvida para **macOS 11 Big Sur
 
 Se você estiver usando macOS **10.11 El Capitan** ou superior, pode utilizar a [versão mais recente do Mac Mouse Fix 2](https://redirect.macmousefix.com/?locale=pt-BR&target=mmf2-latest). O Mac Mouse Fix 3.0.0 e versões posteriores ainda podem funcionar na sua máquina, mas podem apresentar problemas visuais e algumas funcionalidades podem não funcionar corretamente.
 
-<!--
-    [Sep 2026] Note on `macos-compatibility` section:
-    - MMF 2.2.6 lowered deployment target from 10.13 back down to 10.11 (See 68ce2c8) letting us simplify the text above. I didn't test on macOS 10.11 or 10.12. [Sep 2026]
--->
+
 
 <a name="pricing"></a> 
 ## Preços
@@ -193,15 +140,7 @@ Muito obrigado a todos que compartilham seu entusiasmo pelo Mac Mouse Fix!<br>
 No [site](https://macmousefix.com/), você pode encontrar uma coleção de comentários incríveis que as pessoas fizeram sobre o app.
 
 
-  <!-- 
-    These cool articles were written about MMF
-
-    - That YouTube video (so sick)
-    - Lifehacker
-    - Blib blob (Japanese)
-    - Not CNET review
-    - (?If you know about other coverage of MMF let me know?) 
-  -->
+  
 
 <a name="tips"></a> 
 ## Dicas
@@ -243,26 +182,9 @@ No [site](https://macmousefix.com/), você pode encontrar uma coleção de comen
   Para remover esse atraso em um botão, exclua qualquer ação de **"Duplo Clique"** associada a ele.
   
 
-<!--
-  <<< [Sep 2025] Commenting this out because we moved this info into CapturedButtonsMMF3.md - maybe we should link to it here? >>>
 
-- {{**How can I orbit around objects in 3D apps like Blender?**||questions.blender||}}
-
-  ```
-  key: questions.blender.body
-  ```
-  In 3D apps like Blender, you normally Click and Drag the Middle Mouse Button to orbit around objects.<br>
-  But if you assign actions to the Middle Mouse Button in Mac Mouse Fix, then this won't work anymore.
-  
-  To solve this, I know of 2 options:
-  1. Assign clicking and dragging one of the buttons of your mouse to the "Scroll & Navigate" feature. This feature simulates swiping with 2 fingers on an Apple Trackpad. This will, among other things, let you orbit in 3D apps! 
-  2. *Uncapture* the Middle Mouse Button by deleting all actions assigned to it in Mac Mouse Fix. See [this guide](https://redirect.macmousefix.com/?target=mmf-captured-buttons-guide) for more info.
-  ```
-  comment: 
-  ```
--->
 - **Posso abrir o App Exposé usando um gesto de Clique e Arrastar?**
- <!-- Note: We're using App Exposé here and Application Windows in MMF. Not sure that's great. I felt this was clearer though. -->
+ 
 
   Sim! Basta escolher a ação **"Spaces e Mission Control"** e então clicar e arrastar *para baixo*.
   
@@ -273,7 +195,7 @@ No [site](https://macmousefix.com/), você pode encontrar uma coleção de comen
   defaults write com.apple.Dock showAppExposeGestureEnabled -bool TRUE; killall Dock
   ```
   
-    <!-- ^^^ NOTES: Maybe we should automate this. For context, see Issue https://github.com/noah-nuebling/mac-mouse-fix/issues/387 -->
+    
 
 - **Existem "Configurações Específicas por App" ou "Perfis"?**
 
@@ -290,8 +212,8 @@ No [site](https://macmousefix.com/), você pode encontrar uma coleção de comen
   
   Também gostaria muito de saber qual é o seu *caso de uso*. Fique à vontade para enviar uma [sugestão de recurso](https://redirect.macmousefix.com/?locale=pt-BR&target=mmf-feedback-feature-request). Sua contribuição vai ajudar a tornar essa funcionalidade o melhor possível quando ela for lançada.
   
-  <!-- ^^^ It's not a perfect solution, but I hope it helps a little until app-specific settings arrive. -->
-  <!-- ^^^ Note: Us having to explain points at a bit of a UX failure I think. -->
+  
+  
 
 - **Meu mouse é compatível?**
 
@@ -312,27 +234,16 @@ No [site](https://macmousefix.com/), você pode encontrar uma coleção de comen
 
   Posso adicionar recursos no futuro para melhorar o Apple Magic Mouse, mas no momento o Mac Mouse Fix não tem efeito sobre ele.
   
-    <!-- You can use SteerMouse or proprietary driver like Logitech Options instead. -->
+    
 
 
-    <!--
-      - **How many buttons should my mouse have?**
-
-        To get the best experience I recommend using Mac Mouse Fix with a mouse that has at least 5 buttons. If your mouse has fewer than 5 buttons, Mac Mouse Fix still provides rich functionality and a great experience, but some features will be less easy to access compared to a 5-button mouse. With a 5-button mouse, you can really breeze through macOS in a way that's just as nice as an Apple Trackpad!
-        
-        To learn more, see the [trackpad section](https://macmousefix.com/#trackpad) on the website.
-
-
-      - **Mouse brands**
-
-        I'm not the biggest expert on mouse hardware, but I do have quite a collection now, thanks to my work on Mac Mouse Fix! If I had to make a recommendation for what mouse to buy for the best experience with Mac Mouse fix, I'd say get a smaller, chinese brand on Amazon. In my experience, these mice often have better build quality at a fraction of the price of a big brand mouse like Logitech or Roccat. Also, some models of bigger manufacturers like Logitech are made to be used with their proprietary driver software, and they won't be fully compatible with Mac Mouse Fix. If you buy a smaller brand, you can usually be sure, that they will work flawlessly with non-proprietary drivers like Mac Mouse Fix.
-    -->
+    
 
 - **Rodas de rolagem inclináveis são compatíveis?**
 
   Alguns mouses permitem inclinar a roda para a esquerda ou direita para rolar horizontalmente. O Mac Mouse Fix deixa isso mais natural e fácil de controlar. Porém, no momento não é possível acionar outras ações, como trocar de mesa, inclinando a roda. Quero implementar isso no futuro, mas é muito trabalho e não deve chegar tão cedo.
   
-    <!-- This is so hard, because it would require reprogramming the mouse so that it sends button-signals instead of sending scroll-signals, when you tilt the scroll wheel. And to reprogram the mouse, would require communicating with the it through the custom vendor-specific protocol. And that's not easy. For many mice it's not even possible. -->
+    
 
 - **Desativar a aceleração do ponteiro**
 
@@ -368,8 +279,8 @@ No [site](https://macmousefix.com/), você pode encontrar uma coleção de comen
   Há uma restrição: <br>
   Licenças não devem ser compartilhadas publicamente. Uma licença é para uma pessoa. Licenças compartilhadas em público podem ser invalidadas. (Compartilhar com a mãe pode.)
 
-  <!-- ^^^ Note: ChatGPT tells me I should mention that ppl can still use the license after they *upgrade* to a new device. Don't think that's necessary -->
-  <!-- ^^^ TODO: Consider linking / copying this on the (Gumroad) checkout page. Ppl may not find it here. -->
+  
+  
 
 - **Minha licença vai funcionar em versões futuras?**
    
@@ -391,74 +302,19 @@ No [site](https://macmousefix.com/), você pode encontrar uma coleção de comen
   
   Veja os detalhes na [Licença do MMF](https://github.com/noah-nuebling/mac-mouse-fix/blob/master/License) sob a qual o Mac Mouse Fix 3 e posteriores são licenciados.
 
-    <!--
-      , and I don't plan to change that at any point.
     
-      This also means you can use Mac Mouse Fix for free by building it from source and disabling the licensing checks. That's perfectly fine, I just discourage sharing these cracked versions online.<br>
-      And of course, on the next update, you'll get a non-cracked version which means you'll have to do this again for every update. (Or just pay $1.99 for the greatest mouse driver ever! :)
-    -->
 
 - **Posso obter o Mac Mouse Fix de graça se já fiz uma doação?**
 
   Sim! Se você doou via PayPal, clique [aqui](https://redirect.macmousefix.com/?locale=pt-BR&target=mmf-apply-for-milkshake-license) para receber uma **licença gratuita**.
 
-<!--
-
->>> [Jun 2025] These questions are super rare – I think I just added it here cause I find it interesting.
-      ... If we ever wanna add these commented-out sections, we should probably edit them and make sure the links are correct and localized, too.
 
 
-- **Will there be an iPad or Windows version of the app?** 
 
-  That would be really cool, but it's not coming any time soon. iPad is currently lacking the necessary APIs, and either way I'd have to rewrite most of the app, which would take a lot of time. For now, I'm focused on making the macOS version as great as possible.
 
-  (I wrote more about this [here](https://github.com/noah-nuebling/mac-mouse-fix/issues/1437))
 
--->
 
-<!--
 
->>> [Jun 2025] People will email me anyways, this doesn't really add anything I think.
-
-- **I can't pay for the app. What can I do?** 
-
-  I want Mac Mouse Fix to be accessible to everyone. If you can't pay for the app due to regional restrictions or any other reason, please [send me an email](https://redirect.macmousefix.com/?locale=pt-BR&target=mailto-noah). Unfortunately, it may take me a while to answer, but I will get back eventually, and work on finding a solution.
-
--->
-
-<!--
-
- >>> [Jul 2025] The fact that ppl continue to be confused about this is kind of a UX failure. This explanation shouldn't be necessary. I tweaked the UI text and hope it's better now.
-
-- **Why does the Mac Mouse Fix window open when I start my Mac?** 
-
-  This is likely because you've set Mac Mouse Fix as a macOS Login Item. Please see [Apple's Guide](https://support.apple.com/en-me/guide/mac-help/mh15189/mac) on how to manage Login Items. 
-  
-  Mac Mouse Fix works differently from many other apps. Once the 'Enable Mac Mouse Fix' switch is turned on, the app continues to affect your mouse even after you close the app or restart your computer. This means you don't need to add it as a Login Item to keep it working.
-
-  **Background Info**
-
-  This works because your mouse is not directly affected by the 'Mac Mouse Fix' app, but instead by the 'Mac Mouse Fix Helper' process, which runs in the background as long as the 'Enable Mac Mouse Fix' switch is turned on.
-
--->
-
-<!--
->>> [Jun 2025] Commenting this out cause it's rare, and it's a stopgap measuere, and it' too much work to make good rn. Also, the scroll-uncapture notifications in feature-strings-catalog might clear up this confusion. Might re-enable if ppl continue to be confused. But perhaps, the 'how to stop MMF from intercepting Scroll / Buttons' stuff should be its own section. Sloppily wrote this, needs more editing <<<
-
-- **Why do the 'Scrolling' and 'Buttons' items in the Menu Bar get re-enabled?**
-    
-  The Menu Bar buttons are meant to quickly, and temporarily turn off certain features while you're working in incompatible apps. 
-  This is intended as a stop-gap-measure while there's no 'App-Specific Settings' feature, yet. <br>
-  Curently the UI would break if these are enabled, so when you open the Buttons tab or Scrolling tab, they get toggled and stuff.
-  To edit the settings in a permanent way, you can edit the settings in 'Buttons' and 'Scrolling' Tab. 
-  
-  To completely turn off all effects of Mac Mouse Fix on your buttons, delete all the actions on the 'Buttons' tab. <br>
-  To completely turn off all effects of Mac Mouse Fix on your scroll wheel, configure the 'Scrolling' tab like this:
-  <Insert screenshot>
-  
-  I know the current solution isn't amazing. But it allowed me to ship MMF 3.
-  I plan to eventually replace the buttons in the Menu Bar with powerful App-Specific Settings. 
--->
 
 <a name="how-you-can-contribute"></a> 
 ## Como você pode contribuir
@@ -466,12 +322,7 @@ No [site](https://macmousefix.com/), você pode encontrar uma coleção de comen
 Há várias maneiras de ajudar o projeto.<br>
 Veja os [Agradecimentos](Acknowledgements.md) para saber quem já contribuiu!
 
-  <!--
-    - **Spreading the word**
-
-      If you simply talk about Mac Mouse Fix on the internet or elsewhere, that is very helpful for the project.
-
-  -->
+  
 
 - **Dar feedback**
     
@@ -493,10 +344,7 @@ Veja os [Agradecimentos](Acknowledgements.md) para saber quem já contribuiu!
 
 - **Contribuir com código**
 
-    <!-- 
-      Old note from contributing.code.body:
-      I should mention people who contributed code on the acknowledgements page. They are already in the update notes. 
-    -->
+    
 
   Se quiser contribuir com código, ótimo! Vou ficar feliz com qualquer [pull request](https://github.com/noah-nuebling/mac-mouse-fix/pulls).
   
