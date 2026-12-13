@@ -94,6 +94,7 @@ Tito lidé utratili mnohem víc, než je standardní cena, a pohostili mě **Neu
 
 **prosinec 2026**
 
+- 🇺🇸&nbsp;Jk&nbsp;Grafe,&nbsp;Solanko&nbsp;Net - "Must Have for all new Maccies"
 - 🇺🇸&nbsp;Brozef79 - "Joe Morey"
 - 🇳🇴&nbsp;Emmanuel&nbsp;Rutherford
 - 🇩🇪&nbsp;Ffetsred

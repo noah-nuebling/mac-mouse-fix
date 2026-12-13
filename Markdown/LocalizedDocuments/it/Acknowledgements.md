@@ -94,6 +94,7 @@ Queste persone hanno speso molto più del prezzo standard e mi hanno offerto un 
 
 **dicembre 2026**
 
+- 🇺🇸&nbsp;Jk&nbsp;Grafe,&nbsp;Solanko&nbsp;Net - "Must Have for all new Maccies"
 - 🇺🇸&nbsp;Brozef79 - "Joe Morey"
 - 🇳🇴&nbsp;Emmanuel&nbsp;Rutherford
 - 🇩🇪&nbsp;Ffetsred
