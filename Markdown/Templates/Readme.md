@@ -216,7 +216,7 @@ key: tips
 comment:
 ```
 
-- {{**Manage windows with a simple Click and Drag**||tips.swish||}}
+- {list_start_2}{{**Manage windows with a simple Click and Drag**||tips.swish||}}
 
   ```
   key: tips.swish.body
@@ -254,7 +254,7 @@ key: questions
 comment:
 ```
 
-- {{**Is Mac Mouse Fix native on Apple Silicon?**||questions.apple-silicon||}}
+- {list_start_2}{{**Is Mac Mouse Fix native on Apple Silicon?**||questions.apple-silicon||}}
     
   ```
   key: questions.apple-silicon.body
@@ -594,7 +594,7 @@ comment:
 
   -->
 
-- {{**Giving feedback**||contributing.feedback||}}
+- {list_start_2}{{**Giving feedback**||contributing.feedback||}}
     
   ```
   key: contributing.feedback.body

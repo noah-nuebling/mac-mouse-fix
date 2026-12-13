@@ -256,7 +256,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "### أدلة أقدم\n\nأدلة للإصدارات الأقدم من Mac Mouse Fix أو macOS.\n\n- [{docname_enabling}](<{url_1}>) {only_in_english}\n    - لنظامي **macOS 13 Ventura** و**macOS 14 Sonoma**.\n- [{docname_ax_access}](<{url_2}>) {only_in_english}\n    - لمستخدمي **Mac Mouse Fix 2.2.1** وما قبله، أو **macOS 10.14 Mojave** وما قبله.\n- [{docname_opening}](<{url_3}>) {only_in_english}\n    - للإصدار **Mac Mouse Fix 2.2.3** وما قبله."
+            "value" : "### أدلة أقدم\n\nأدلة للإصدارات الأقدم من Mac Mouse Fix أو macOS.\n\n- &rlm;[{docname_enabling}](<{url_1}>) {only_in_english}\n    - لنظامي **macOS 13 Ventura** و**macOS 14 Sonoma**.\n- [{docname_ax_access}](<{url_2}>) {only_in_english}\n    - لمستخدمي **Mac Mouse Fix 2.2.1** وما قبله، أو **macOS 10.14 Mojave** وما قبله.\n- [{docname_opening}](<{url_3}>) {only_in_english}\n    - للإصدار **Mac Mouse Fix 2.2.3** وما قبله."
           }
         },
         "cs" : {

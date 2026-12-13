@@ -342,79 +342,79 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "## كيف أستعيد الوظيفة الأصلية للزر؟\n\nلجعل الزر يعمل كما كان قبل تثبيت Mac Mouse Fix، يمكنك القيام بما يلي:\n\n1. يمكنك **منع التقاط الزر** – كما هو موضح أعلاه.\n\n2. يمكنك ببساطة **إيقاف تشغيل Mac Mouse Fix** – عندها لن يتم التقاط أي أزرار.\n\n3. يمكنك **تعيين إجراءات محددة للزر في Mac Mouse Fix** – وبهذه الطريقة يمكنك استعادة بعض الوظائف، *حتى أثناء التقاط الزر*:"
+            "value" : "## كيف أستعيد الوظيفة الأصلية للزر؟\n\nلجعل الزر يعمل كما كان قبل تثبيت Mac Mouse Fix، يمكنك القيام بما يلي:\n\n1. {list_start_3}يمكنك **منع التقاط الزر** – كما هو موضح أعلاه.\n\n2. يمكنك ببساطة **إيقاف تشغيل Mac Mouse Fix** – عندها لن يتم التقاط أي أزرار.\n\n3. يمكنك **تعيين إجراءات محددة للزر في Mac Mouse Fix** – وبهذه الطريقة يمكنك استعادة بعض الوظائف، *حتى أثناء التقاط الزر*:"
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "## Jak mohu obnovit původní funkčnost tlačítka?\n\nChcete-li, aby se tlačítko chovalo stejně jako před instalací Mac Mouse Fix, můžete provést následující:\n\n1. Můžete **zabránit zachycení tlačítka** – jak je popsáno výše.\n\n2. Můžete jednoduše **vypnout Mac Mouse Fix** – pak se žádná tlačítka nebudou zachycovat.\n\n3. Můžete **tlačítku v Mac Mouse Fix** přiřadit konkrétní akce – tímto způsobem můžete obnovit určité funkce, *i během zachycování tlačítka*:"
+            "value" : "## Jak mohu obnovit původní funkčnost tlačítka?\n\nChcete-li, aby se tlačítko chovalo stejně jako před instalací Mac Mouse Fix, můžete provést následující:\n\n1. {list_start_3}Můžete **zabránit zachycení tlačítka** – jak je popsáno výše.\n\n2. Můžete jednoduše **vypnout Mac Mouse Fix** – pak se žádná tlačítka nebudou zachycovat.\n\n3. Můžete **tlačítku v Mac Mouse Fix** přiřadit konkrétní akce – tímto způsobem můžete obnovit určité funkce, *i během zachycování tlačítka*:"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "## Wie kann ich die ursprüngliche Funktion einer Taste wiederherstellen?\n\nDamit sich eine Taste wieder so verhält, wie bevor du Mac Mouse Fix installiert hast, kannst du:\n\n1. Du kannst **verhindern, dass die Taste abgefangen wird** – so wie oben beschrieben.\n\n2. Du kannst **Mac Mouse Fix** auch einfach **ausschalten** – dann werden keinerlei Tasten mehr abgefangen.\n\n3. Du kannst **der Taste bestimmte Aktionen in Mac Mouse Fix zuweisen** – so kannst du bestimmte Funktionen wiederherstellen, *auch während die Taste abgefangen wird*:"
+            "value" : "## Wie kann ich die ursprüngliche Funktion einer Taste wiederherstellen?\n\nDamit sich eine Taste wieder so verhält, wie bevor du Mac Mouse Fix installiert hast, kannst du:\n\n1. {list_start_3}Du kannst **verhindern, dass die Taste abgefangen wird** – so wie oben beschrieben.\n\n2. Du kannst **Mac Mouse Fix** auch einfach **ausschalten** – dann werden keinerlei Tasten mehr abgefangen.\n\n3. Du kannst **der Taste bestimmte Aktionen in Mac Mouse Fix zuweisen** – so kannst du bestimmte Funktionen wiederherstellen, *auch während die Taste abgefangen wird*:"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "## How can I restore the original functionality of a button?\n\nTo make a button behave like it did before you installed Mac Mouse Fix, you can do the following:\n\n1. You can **prevent the button from being captured** – as described above.\n\n2. You can simply **turn off Mac Mouse Fix** – then no buttons will be captured.\n\n3. You can **assign specific actions to the button in Mac Mouse Fix** – this way you can restore certain functions, *even while the button is being captured*:"
+            "value" : "## How can I restore the original functionality of a button?\n\nTo make a button behave like it did before you installed Mac Mouse Fix, you can do the following:\n\n1. {list_start_3}You can **prevent the button from being captured** – as described above.\n\n2. You can simply **turn off Mac Mouse Fix** – then no buttons will be captured.\n\n3. You can **assign specific actions to the button in Mac Mouse Fix** – this way you can restore certain functions, *even while the button is being captured*:"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "## ¿Cómo puedo restaurar la funcionalidad original de un botón?\n\nPara hacer que un botón se comporte como lo hacía antes de instalar Mac Mouse Fix, puedes hacer lo siguiente:\n\n1. Puedes **evitar que el botón sea capturado**, como se describe arriba.\n\n2. Simplemente puedes **desactivar Mac Mouse Fix**, así no se capturará ningún botón.\n\n3. Puedes **asignar acciones específicas al botón en Mac Mouse Fix**, de esta manera puedes restaurar ciertas funciones, *incluso mientras el botón está siendo capturado*:"
+            "value" : "## ¿Cómo puedo restaurar la funcionalidad original de un botón?\n\nPara hacer que un botón se comporte como lo hacía antes de instalar Mac Mouse Fix, puedes hacer lo siguiente:\n\n1. {list_start_3}Puedes **evitar que el botón sea capturado**, como se describe arriba.\n\n2. Simplemente puedes **desactivar Mac Mouse Fix**, así no se capturará ningún botón.\n\n3. Puedes **asignar acciones específicas al botón en Mac Mouse Fix**, de esta manera puedes restaurar ciertas funciones, *incluso mientras el botón está siendo capturado*:"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "## Come posso ripristinare la funzione originale di un pulsante?\n\nPer far comportare un pulsante come faceva prima di installare Mac Mouse Fix, puoi procedere così:\n\n1. Puoi **impedire che il pulsante venga catturato**, come descritto sopra.\n\n2. Puoi semplicemente **disattivare Mac Mouse Fix**: in questo modo nessun pulsante verrà catturato.\n\n3. Puoi **assegnare azioni specifiche al pulsante in Mac Mouse Fix**: in questo modo puoi ripristinare determinate funzioni, *anche mentre il pulsante è catturato*:"
+            "value" : "## Come posso ripristinare la funzione originale di un pulsante?\n\nPer far comportare un pulsante come faceva prima di installare Mac Mouse Fix, puoi procedere così:\n\n1. {list_start_3}Puoi **impedire che il pulsante venga catturato**, come descritto sopra.\n\n2. Puoi semplicemente **disattivare Mac Mouse Fix**: in questo modo nessun pulsante verrà catturato.\n\n3. Puoi **assegnare azioni specifiche al pulsante in Mac Mouse Fix**: in questo modo puoi ripristinare determinate funzioni, *anche mentre il pulsante è catturato*:"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "##ボタンの元の機能を戻すにはどうすればよいですか？\n\nボタンの動作をMac Mouse Fixをインストールする前と同じ状態に戻したい場合は、以下のいずれかの方法で行えます。\n\n1.**ボタンがキャプチャされないようにする**\n  -前述した手順で、そのボタンの設定を削除します。\n\n2.**Mac Mouse Fix自体をオフにする**\n  -スイッチをオフにすれば、すべてのボタンのキャプチャが解除されます。\n\n3.**Mac Mouse Fix内でボタンに特定のアクションを割り当てる**\n   -この方法を使えば、*ボタンがキャプチャされている状態のままでも*、特定の機能を再現させることができます。"
+            "value" : "##ボタンの元の機能を戻すにはどうすればよいですか？\n\nボタンの動作をMac Mouse Fixをインストールする前と同じ状態に戻したい場合は、以下のいずれかの方法で行えます。\n\n1.{list_start_3}**ボタンがキャプチャされないようにする**\n  -前述した手順で、そのボタンの設定を削除します。\n\n2.**Mac Mouse Fix自体をオフにする**\n  -スイッチをオフにすれば、すべてのボタンのキャプチャが解除されます。\n\n3.**Mac Mouse Fix内でボタンに特定のアクションを割り当てる**\n   -この方法を使えば、*ボタンがキャプチャされている状態のままでも*、特定の機能を再現させることができます。"
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "## Hvordan kan jeg gjenopprette den opprinnelige funksjonaliteten til en knapp?\n\nFor å få en knapp til å oppføre seg slik den gjorde før du installerte Mac Mouse Fix, kan du gjøre følgende:\n\n1. Du kan **forhindre at knappen blir fanget** – som beskrevet ovenfor.\n\n2. Du kan ganske enkelt **slå av Mac Mouse Fix** – da vil ingen knapper bli fanget.\n\n3. Du kan **tilordne bestemte handlinger til knappen i Mac Mouse Fix** – på denne måten kan du gjenopprette bestemte funksjoner, *selv mens knappen blir fanget*:"
+            "value" : "## Hvordan kan jeg gjenopprette den opprinnelige funksjonaliteten til en knapp?\n\nFor å få en knapp til å oppføre seg slik den gjorde før du installerte Mac Mouse Fix, kan du gjøre følgende:\n\n1. {list_start_3}Du kan **forhindre at knappen blir fanget** – som beskrevet ovenfor.\n\n2. Du kan ganske enkelt **slå av Mac Mouse Fix** – da vil ingen knapper bli fanget.\n\n3. Du kan **tilordne bestemte handlinger til knappen i Mac Mouse Fix** – på denne måten kan du gjenopprette bestemte funksjoner, *selv mens knappen blir fanget*:"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "## Como restaurar a funcionalidade original de um botão?\n\nPara fazer um botão se comportar como antes de instalar o Mac Mouse Fix, você pode:\n\n1. **Impedir que o botão seja capturado** – como descrito acima.\n\n2. Simplesmente **desativar o Mac Mouse Fix** – assim nenhum botão será capturado.\n\n3. **Atribuir ações específicas ao botão no Mac Mouse Fix** – desse modo você recupera certas funções *mesmo enquanto o botão está capturado*:"
+            "value" : "## Como restaurar a funcionalidade original de um botão?\n\nPara fazer um botão se comportar como antes de instalar o Mac Mouse Fix, você pode:\n\n1. {list_start_3}**Impedir que o botão seja capturado** – como descrito acima.\n\n2. Simplesmente **desativar o Mac Mouse Fix** – assim nenhum botão será capturado.\n\n3. **Atribuir ações específicas ao botão no Mac Mouse Fix** – desse modo você recupera certas funções *mesmo enquanto o botão está capturado*:"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "## Как восстановить исходную функциональность кнопки?\n\nЧтобы кнопка работала так же, как до установки Mac Mouse Fix, можно выполнить следующие действия:\n\n1. Можно **запретить захват кнопки**, как описано выше.\n\n2. Вы можете просто **отключить Mac Mouse Fix** – тогда никакие кнопки не будут захватываться.\n\n3. Вы можете **назначить кнопке определенные действия в Mac Mouse Fix** – таким образом вы сможете восстановить определенные функции, *даже когда кнопка захвачена*:"
+            "value" : "## Как восстановить исходную функциональность кнопки?\n\nЧтобы кнопка работала так же, как до установки Mac Mouse Fix, можно выполнить следующие действия:\n\n1. {list_start_3}Можно **запретить захват кнопки**, как описано выше.\n\n2. Вы можете просто **отключить Mac Mouse Fix** – тогда никакие кнопки не будут захватываться.\n\n3. Вы можете **назначить кнопке определенные действия в Mac Mouse Fix** – таким образом вы сможете восстановить определенные функции, *даже когда кнопка захвачена*:"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "## Bir düğmenin orijinal fonksiyonunu nasıl geri getirebilirim?\n\nBir düğmenin Mac Mouse Fix yüklemeden önceki haline getirmek için aşağıdakileri yapabilirsiniz:\n\n1. Yukarıda belirtildiği üzere düğmenin **yakalanmasını kapatabilirsiniz**.\n\n2. Direkt **Mac Mouse Fix'i** kapatabilirsiniz. Böylece hiçbir düğme yakalanmayacaktır.\n\n3. **Mac Mouse Fix'te belirli eylemleri düğmeye atayabilirsiniz** - böylece atama yapmış olsanız dahi belirli özellikleri geri getirmiş olursunuz."
+            "value" : "## Bir düğmenin orijinal fonksiyonunu nasıl geri getirebilirim?\n\nBir düğmenin Mac Mouse Fix yüklemeden önceki haline getirmek için aşağıdakileri yapabilirsiniz:\n\n1. {list_start_3}Yukarıda belirtildiği üzere düğmenin **yakalanmasını kapatabilirsiniz**.\n\n2. Direkt **Mac Mouse Fix'i** kapatabilirsiniz. Böylece hiçbir düğme yakalanmayacaktır.\n\n3. **Mac Mouse Fix'te belirli eylemleri düğmeye atayabilirsiniz** - böylece atama yapmış olsanız dahi belirli özellikleri geri getirmiş olursunuz."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "## Як відновити початкову функціональність кнопки?\n\nЩоб змусити кнопку поводитися так само, як до встановлення Mac Mouse Fix, ви можете зробити наступне:\n\n1. Ви можете **запобігти захопленню кнопки** — як описано вище.\n\n2. Ви можете просто **вимкнути Mac Mouse Fix** — тоді жодна кнопка не буде захоплена.\n\n3. Ви можете **призначити специфічні дії для кнопки в Mac Mouse Fix** — таким чином ви можете відновити певні функції, *навіть коли кнопка захоплена*:"
+            "value" : "## Як відновити початкову функціональність кнопки?\n\nЩоб змусити кнопку поводитися так само, як до встановлення Mac Mouse Fix, ви можете зробити наступне:\n\n1. {list_start_3}Ви можете **запобігти захопленню кнопки** — як описано вище.\n\n2. Ви можете просто **вимкнути Mac Mouse Fix** — тоді жодна кнопка не буде захоплена.\n\n3. Ви можете **призначити специфічні дії для кнопки в Mac Mouse Fix** — таким чином ви можете відновити певні функції, *навіть коли кнопка захоплена*:"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "## 如何恢复按键的原始功能？\n\n若要让按键恢复到安装 Mac Mouse Fix 之前的行为模式，你可以采取以下几种方法：\n\n1. **防止该按键被捕获** —— 具体操作如上文所述。\n\n2. **直接关闭 Mac Mouse Fix** —— 这样所有的按键都不会被捕获。\n\n3. **在 Mac Mouse Fix 中为该按键分配特定动作** —— 通过这种方式，即使在按键被捕获的情况下，你也可以恢复某些特定功能："
+            "value" : "## 如何恢复按键的原始功能？\n\n若要让按键恢复到安装 Mac Mouse Fix 之前的行为模式，你可以采取以下几种方法：\n\n1. {list_start_3}**防止该按键被捕获** —— 具体操作如上文所述。\n\n2. **直接关闭 Mac Mouse Fix** —— 这样所有的按键都不会被捕获。\n\n3. **在 Mac Mouse Fix 中为该按键分配特定动作** —— 通过这种方式，即使在按键被捕获的情况下，你也可以恢复某些特定功能："
           }
         }
       }

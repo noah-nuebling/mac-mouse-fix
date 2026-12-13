@@ -189,7 +189,7 @@ key: restoring
 
 To make a button behave like it did before you installed Mac Mouse Fix, you can do the following:
 
-1. You can **prevent the button from being captured** – as described above.
+1. {list_start_3}You can **prevent the button from being captured** – as described above.
 
 2. You can simply **turn off Mac Mouse Fix** – then no buttons will be captured.
 
