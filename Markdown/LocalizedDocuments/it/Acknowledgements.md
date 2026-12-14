@@ -70,12 +70,7 @@ Grazie per aver portato Mac Mouse Fix alle persone di tutto il mondo!
 - 🇭🇺 Traduzioni in ungherese di **Tamás** (traduzione del sito web)
 - 🇸🇦 Traduzioni in arabo di [@HamadAlenezi](https://github.com/HamadAlenezi)
 
-<!-- 
-  Old stuff from Money section:
 
-  Thanks so much to everyone who bought me a milkshake and to all 52700+ people who bought Mac Mouse Fix! Ya'll are the bomb. Thanks to you I can spend lots of time on sth I love doing.
-  You make me me feel like there are many generous people out there who appreciate the app and want to support it, and thanks to you, I can spend more time on something I love doing. 
--->
 
 <a name="money"></a> 
 ## 💰 Denaro
@@ -1373,7 +1368,7 @@ Queste persone hanno speso molto più del prezzo standard e mi hanno offerto un 
 Molte persone generose mi hanno offerto dei milkshake su PayPal quando Mac Mouse Fix era ancora completamente gratuito.
 
 Se sei una di loro, fai clic [qui](https://redirect.macmousefix.com/?locale=it&target=mmf-apply-for-milkshake-license) per ricevere una **licenza gratuita**!
-<!-- It's truly incredibly helpful to have some predictable monthly income. -->
+
 
 <a name="other-software"></a> 
 ## 👾 Altri software
@@ -1388,56 +1383,4 @@ Se sei una di loro, fai clic [qui](https://redirect.macmousefix.com/?locale=it&t
 - [Vue Issue Helper](https://new-issue.vuejs.org/) - Base per il design e l'implementazione tecnica del [Mac Mouse Fix Feedback Assistant](https://noah-nuebling.github.io/mac-mouse-fix-feedback-assistant/).
 
 
-<!--
 
-  vvv Unused stuff and notes vvv.
-
-  TODO: Once we overhaul the website: add inspirations and libraries of the website here
-  NOTE: Should I name pastebin too? And Gumroad API? - ANSWER: No, APIs don't really fit here I think. No good reason why. Maybe just lazyness.
-
-  NOTE: Should I add my personal developments tools I used to the software section? - Xcode, VSCode, GitHub, iTerm2, fish shell, z clt, maybe more...
-  NOTE: We're not including the "outstandingly helpful feedback" section. It's kinda weird and there is no concrete thing that they did which is now part of MMF. 
-        If ppl make pull requests with significant contributions, then we should mention them somewhere.
-
-
-    [BartyCrouch](https://github.com/FlineDev/BartyCrouch) - Keep translation files in sync with source code and Interface Builder files 
-
-
-      ## ☺️ Outstandingly Helpful Feedback
-      
-      __People__ that inspired Mac Mouse Fix:
-      
-      - @DrJume for teaching me about debouncing and inspiring the UI for entering and displaying keyboard modifiers on the scroll tab
-      - German guy for inspiring the tab-based layout in MMF 3
-      - Guy who made an alternative app icon
-      - Guy who helped tune the fast scrolling in that pull request
-      - [SmoothMouse](https://smoothmouse.com/) - It's creator [Dae](https://dae.me/) answered some important questions for me about Pointer Speed in macOS.
-      
-      - So many others I can't think of right now. Thanks to everybody else who shared their thoughts!
-  
-  
-      
-    Random old note: 
-        ^^^ Note: The double space after <br> is not necessary for the formatting to work here, so we don't have to tell localizers.
-              (If you use actual linebreaks instead of <br> I think it is sometimes necessary.) 
-  
-    Old paragraph with key `software.libraries` and comment ```Note: Don't forget the `<br>`, it inserts a line<br>eak.``` 
-    Removed [Oct 2025] because I wanna remove some of these dependencies and don't wanna promote them, also it's too hard to keep up-to-date and people who really care can scan the source files for the dependencies.
-    
-        Mac Mouse Fix was built with the help of these **great libraries**:
-
-        - [ReactiveSwift](https://github.com/ReactiveCocoa/ReactiveSwift) - Streams of values over time tailored for Swift
-        - [CocoaLumberjack](https://github.com/CocoaLumberjack/CocoaLumberjack) - Fast & simple, yet powerful & flexible logging
-        - [Swift Markdown](https://github.com/apple/swift-markdown) - Parse, build, edit, and analyze Markdown documents
-        - [Sparkle](https://github.com/sparkle-project/Sparkle) - A software update framework for macOS
-        - [MASShortcut](https://github.com/shpakovski/MASShortcut) - API and user interface for recording, storing & using system-wide keyboard shortcuts
-        - [CGSInternal](https://github.com/NUIKit/CGSInternal) - A collection of private CoreGraphics routines
-        - Dependencies of Mac Mouse Fix's scripts:<br>
-          [Update and statistics scripts](https://github.com/noah-nuebling/mac-mouse-fix/blob/update-feed/requirements.txt) | [Markdown generator script](../../../Markdown/Code/python_requirements.txt) | [.strings file sync script](../../../Localization/Code/UpdateStrings/requirements.txt) | ["State of Localization" script](../../../Localization/Code/StateOfLocalization/requirements.txt)
-        - Dependencies of the [Mac Mouse Fix Feedback Assistant](https://noah-nuebling.github.io/mac-mouse-fix-feedback-assistant/) web app [here](https://github.com/noah-nuebling/mac-mouse-fix-feedback-assistant/blob/master/package.json)
-        - Dependencies of the [Mac Mouse Fix Website](https://macmousefix.com/) are available [here](https://github.com/noah-nuebling/mac-mouse-fix-website/blob/main/package.json)
-        ```
-        comment:
-        ```
-  
-  -->
