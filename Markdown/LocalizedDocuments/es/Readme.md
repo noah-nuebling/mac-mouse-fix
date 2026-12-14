@@ -169,7 +169,7 @@ En el [sitio web](https://macmousefix.com/) puedes encontrar una colección de c
   Si esto no funciona, es probable que el gesto de trackpad 'App Exposé' esté deshabilitado en tu Mac.<br>
   Puedes habilitar el gesto en Ajustes del Sistema o ejecutando el siguiente comando en el terminal:
   
-  ```
+  ```bash
   defaults write com.apple.Dock showAppExposeGestureEnabled -bool TRUE; killall Dock
   ```
   

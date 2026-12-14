@@ -171,7 +171,7 @@ På [nettstedet](https://macmousefix.com/) finner du en samling av hyggelige tin
   Hvis dette ikke fungerer, er det sannsynligvis fordi «App Exposé»-styreflatebevegelsen er deaktivert på Mac-en din.<br>
   Du kan aktivere bevegelsen under Systeminnstillinger eller ved å kjøre følgende kommando i terminalen:
   
-  ```
+  ```bash
   defaults write com.apple.Dock showAppExposeGestureEnabled -bool TRUE; killall Dock
   ```
   

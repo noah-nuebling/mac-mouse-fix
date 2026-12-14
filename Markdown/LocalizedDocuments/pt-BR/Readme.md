@@ -191,7 +191,7 @@ No [site](https://macmousefix.com/), você pode encontrar uma coleção de comen
   Se isso não funcionar, provavelmente o gesto de **App Exposé** do trackpad está desativado no seu Mac.<br>
   Você pode ativá-lo em **Ajustes do Sistema** ou executando o seguinte comando no terminal:
   
-  ```
+  ```bash
   defaults write com.apple.Dock showAppExposeGestureEnabled -bool TRUE; killall Dock
   ```
   

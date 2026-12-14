@@ -174,7 +174,7 @@ Trên [website](https://macmousefix.com/) bạn có thể tìm thấy rất nhi�
   If this doesn't work, it's likely because the 'App Exposé' trackpad gesture is disabled on your Mac.<br>
   You can enable the gesture under System Settings or by running the following command in the terminal:
   
-  ```
+  ```bash
   defaults write com.apple.Dock showAppExposeGestureEnabled -bool TRUE; killall Dock
   ```
   

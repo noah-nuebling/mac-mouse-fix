@@ -166,7 +166,7 @@ Auf der [Website](https://macmousefix.com/) kannst du eine Sammlung schöner Din
   Wenn das nicht funktioniert, liegt es wahrscheinlich daran, dass die Trackpad-Geste für 'App Exposé' auf deinem Mac deaktiviert ist.<br>
   Du kannst die Geste in den Systemeinstellungen aktivieren, oder indem du den folgenden Befehl im Terminal ausführst:
   
-  ```
+  ```bash
   defaults write com.apple.Dock showAppExposeGestureEnabled -bool TRUE; killall Dock
   ```
   

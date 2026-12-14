@@ -170,7 +170,7 @@ Mac Mouse Fix 2 та раніші версії залишаться безкош
   Якщо це не працює, ймовірно, жест трекпеда 'App Exposé' вимкнено на вашому Mac.<br>
   Ви можете увімкнути цей жест у Системних параметрах або виконавши таку команду в терміналі:
   
-  ```
+  ```bash
   defaults write com.apple.Dock showAppExposeGestureEnabled -bool TRUE; killall Dock
   ```
   

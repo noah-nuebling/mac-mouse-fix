@@ -166,7 +166,7 @@ Mac Mouse Fix 2 и более ранние версии останутся бе�
   Если это не сработает, вероятно, это связано с тем, что жест трекпада «App Exposé» отключен на вашем Mac.<br>
   Вы можете включить этот жест в настройках системы или выполнив следующую команду в терминале:
   
-  ```
+  ```bash
   defaults write com.apple.Dock showAppExposeGestureEnabled -bool TRUE; killall Dock
   ```
   

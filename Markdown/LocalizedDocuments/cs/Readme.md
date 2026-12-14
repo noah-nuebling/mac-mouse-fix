@@ -170,7 +170,7 @@ Na [webové stránce](https://macmousefix.com/) najdete sbírku hezkých věcí,
   Pokud to nefunguje, je to pravděpodobně proto, že gesto trackpadu 'App Exposé' je na vašem Macu zakázáno.<br>
   Gesto můžete povolit v Nastavení systému nebo spuštěním následujícího příkazu v terminálu:
   
-  ```
+  ```bash
   defaults write com.apple.Dock showAppExposeGestureEnabled -bool TRUE; killall Dock
   ```
   

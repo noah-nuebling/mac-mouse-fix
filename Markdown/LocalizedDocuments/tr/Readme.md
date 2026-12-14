@@ -171,7 +171,7 @@ Mac Mouse Fix'e olan heyecanı paylaşan herkese çok teşekkür ederim. [İnter
   Eğer bu çalışmaz ise Mac'inizde Exposé hareketi kapalı olabilir.<br>
   Bu hareketi Sistem Ayarları üzerinden veya aşağıdaki komutu Terminal'e yapıştırarak açabilirsiniz.
   
-  ```
+  ```bash
   defaults write com.apple.Dock showAppExposeGestureEnabled -bool TRUE; killall Dock
   ```
   

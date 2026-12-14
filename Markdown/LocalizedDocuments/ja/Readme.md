@@ -169,7 +169,7 @@ Mac Mouse Fixを応援してくださる皆さまに、心より感謝申し上�
   もしうまく動作しない場合は、お使いの Mac でトラックパッドの'App Exposé'ジェスチャが無効になっている可能性があります。<br>
   このジェスチャを有効にするには、システム設定で設定するか、ターミナルで以下のコマンドを実行してください：
   
-  ```
+  ```bash
   defaults write com.apple.Dock showAppExposeGestureEnabled -bool TRUE; killall Dock
   ```
   
