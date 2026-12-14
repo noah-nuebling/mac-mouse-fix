@@ -2175,73 +2175,73 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "نعم! ما عليك سوى اختيار إجراء «Spaces وMission Control» ثم النقر والسحب *للأسفل*.\n\nإذا لم ينجح ذلك، فالأرجح أن إيماءة لوحة التعقب «App Exposé» معطّلة على جهاز Mac.<br>\nيمكنك تفعيل الإيماءة من إعدادات النظام أو بتشغيل الأمر التالي في Terminal:\n\n```\ndefaults write com.apple.Dock showAppExposeGestureEnabled -bool TRUE; killall Dock\n```"
+            "value" : "نعم! ما عليك سوى اختيار إجراء «Spaces وMission Control» ثم النقر والسحب *للأسفل*.\n\nإذا لم ينجح ذلك، فالأرجح أن إيماءة لوحة التعقب «App Exposé» معطّلة على جهاز Mac.<br>\nيمكنك تفعيل الإيماءة من إعدادات النظام أو بتشغيل الأمر التالي في Terminal:\n\n```bash\ndefaults write com.apple.Dock showAppExposeGestureEnabled -bool TRUE; killall Dock\n```"
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ano! Stačí vybrat akci 'Plocha a Mission Control' a poté kliknout a přetáhnout *dolů*.\n\nPokud to nefunguje, je to pravděpodobně proto, že gesto trackpadu 'App Exposé' je na vašem Macu zakázáno.<br>\nGesto můžete povolit v Nastavení systému nebo spuštěním následujícího příkazu v terminálu:\n\n```\ndefaults write com.apple.Dock showAppExposeGestureEnabled -bool TRUE; killall Dock\n```"
+            "value" : "Ano! Stačí vybrat akci 'Plocha a Mission Control' a poté kliknout a přetáhnout *dolů*.\n\nPokud to nefunguje, je to pravděpodobně proto, že gesto trackpadu 'App Exposé' je na vašem Macu zakázáno.<br>\nGesto můžete povolit v Nastavení systému nebo spuštěním následujícího příkazu v terminálu:\n\n```bash\ndefaults write com.apple.Dock showAppExposeGestureEnabled -bool TRUE; killall Dock\n```"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ja! Wähle einfach die Aktion 'Spaces & Mission Control', dann klicke und ziehe *nach unten*.\n\nWenn das nicht funktioniert, liegt es wahrscheinlich daran, dass die Trackpad-Geste für 'App Exposé' auf deinem Mac deaktiviert ist.<br>\nDu kannst die Geste in den Systemeinstellungen aktivieren, oder indem du den folgenden Befehl im Terminal ausführst:\n\n```\ndefaults write com.apple.Dock showAppExposeGestureEnabled -bool TRUE; killall Dock\n```"
+            "value" : "Ja! Wähle einfach die Aktion 'Spaces & Mission Control', dann klicke und ziehe *nach unten*.\n\nWenn das nicht funktioniert, liegt es wahrscheinlich daran, dass die Trackpad-Geste für 'App Exposé' auf deinem Mac deaktiviert ist.<br>\nDu kannst die Geste in den Systemeinstellungen aktivieren, oder indem du den folgenden Befehl im Terminal ausführst:\n\n```bash\ndefaults write com.apple.Dock showAppExposeGestureEnabled -bool TRUE; killall Dock\n```"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Yes! Just choose the 'Spaces & Mission Control' Action and then Click and Drag *down*.\n\nIf this doesn't work, it's likely because the 'App Exposé' trackpad gesture is disabled on your Mac.<br>\nYou can enable the gesture under System Settings or by running the following command in the terminal:\n\n```\ndefaults write com.apple.Dock showAppExposeGestureEnabled -bool TRUE; killall Dock\n```"
+            "value" : "Yes! Just choose the 'Spaces & Mission Control' Action and then Click and Drag *down*.\n\nIf this doesn't work, it's likely because the 'App Exposé' trackpad gesture is disabled on your Mac.<br>\nYou can enable the gesture under System Settings or by running the following command in the terminal:\n\n```bash\ndefaults write com.apple.Dock showAppExposeGestureEnabled -bool TRUE; killall Dock\n```"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sí. Simplemente elige la acción 'Espacios y Mission Control' y luego haz Clic y arrastrar *hacia abajo*.\n\nSi esto no funciona, es probable que el gesto de trackpad 'App Exposé' esté deshabilitado en tu Mac.<br>\nPuedes habilitar el gesto en Ajustes del Sistema o ejecutando el siguiente comando en el terminal:\n\n```\ndefaults write com.apple.Dock showAppExposeGestureEnabled -bool TRUE; killall Dock\n```"
+            "value" : "Sí. Simplemente elige la acción 'Espacios y Mission Control' y luego haz Clic y arrastrar *hacia abajo*.\n\nSi esto no funciona, es probable que el gesto de trackpad 'App Exposé' esté deshabilitado en tu Mac.<br>\nPuedes habilitar el gesto en Ajustes del Sistema o ejecutando el siguiente comando en el terminal:\n\n```bash\ndefaults write com.apple.Dock showAppExposeGestureEnabled -bool TRUE; killall Dock\n```"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sì! Basta scegliere l'azione 'Spaces e Mission Control' e poi fare clic e trascinare *verso il basso*.\n\nSe non funziona, probabilmente è perché il gesto del trackpad per 'App Exposé' è disattivato sul tuo Mac.<br>\nPuoi attivare il gesto nelle Impostazioni di Sistema o eseguendo il seguente comando nel Terminale:\n\n```\ndefaults write com.apple.Dock showAppExposeGestureEnabled -bool TRUE; killall Dock\n```"
+            "value" : "Sì! Basta scegliere l'azione 'Spaces e Mission Control' e poi fare clic e trascinare *verso il basso*.\n\nSe non funziona, probabilmente è perché il gesto del trackpad per 'App Exposé' è disattivato sul tuo Mac.<br>\nPuoi attivare il gesto nelle Impostazioni di Sistema o eseguendo il seguente comando nel Terminale:\n\n```bash\ndefaults write com.apple.Dock showAppExposeGestureEnabled -bool TRUE; killall Dock\n```"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "はい！'デスクトップとMission Control'アクションを選択して、クリックしたまま*下*にドラッグするだけです。\n\nもしうまく動作しない場合は、お使いの Mac でトラックパッドの'App Exposé'ジェスチャが無効になっている可能性があります。<br>\nこのジェスチャを有効にするには、システム設定で設定するか、ターミナルで以下のコマンドを実行してください：\n\n```\ndefaults write com.apple.Dock showAppExposeGestureEnabled -bool TRUE; killall Dock\n```"
+            "value" : "はい！'デスクトップとMission Control'アクションを選択して、クリックしたまま*下*にドラッグするだけです。\n\nもしうまく動作しない場合は、お使いの Mac でトラックパッドの'App Exposé'ジェスチャが無効になっている可能性があります。<br>\nこのジェスチャを有効にするには、システム設定で設定するか、ターミナルで以下のコマンドを実行してください：\n\n```bash\ndefaults write com.apple.Dock showAppExposeGestureEnabled -bool TRUE; killall Dock\n```"
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ja! Bare velg handlingen «Mellomrom og oppdragskontroll», og klikk og dra *ned*.\n\nHvis dette ikke fungerer, er det sannsynligvis fordi «App Exposé»-styreflatebevegelsen er deaktivert på Mac-en din.<br>\nDu kan aktivere bevegelsen under Systeminnstillinger eller ved å kjøre følgende kommando i terminalen:\n\n```\ndefaults write com.apple.Dock showAppExposeGestureEnabled -bool TRUE; killall Dock\n```"
+            "value" : "Ja! Bare velg handlingen «Mellomrom og oppdragskontroll», og klikk og dra *ned*.\n\nHvis dette ikke fungerer, er det sannsynligvis fordi «App Exposé»-styreflatebevegelsen er deaktivert på Mac-en din.<br>\nDu kan aktivere bevegelsen under Systeminnstillinger eller ved å kjøre følgende kommando i terminalen:\n\n```bash\ndefaults write com.apple.Dock showAppExposeGestureEnabled -bool TRUE; killall Dock\n```"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sim! Basta escolher a ação **\"Spaces e Mission Control\"** e então clicar e arrastar *para baixo*.\n\nSe isso não funcionar, provavelmente o gesto de **App Exposé** do trackpad está desativado no seu Mac.<br>\nVocê pode ativá-lo em **Ajustes do Sistema** ou executando o seguinte comando no terminal:\n\n```\ndefaults write com.apple.Dock showAppExposeGestureEnabled -bool TRUE; killall Dock\n```"
+            "value" : "Sim! Basta escolher a ação **\"Spaces e Mission Control\"** e então clicar e arrastar *para baixo*.\n\nSe isso não funcionar, provavelmente o gesto de **App Exposé** do trackpad está desativado no seu Mac.<br>\nVocê pode ativá-lo em **Ajustes do Sistema** ou executando o seguinte comando no terminal:\n\n```bash\ndefaults write com.apple.Dock showAppExposeGestureEnabled -bool TRUE; killall Dock\n```"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Да! Просто выберите действие «Spaces и Mission Control», а затем щелкните и перетащите *вниз*.\n\nЕсли это не сработает, вероятно, это связано с тем, что жест трекпада «App Exposé» отключен на вашем Mac.<br>\nВы можете включить этот жест в настройках системы или выполнив следующую команду в терминале:\n\n```\ndefaults write com.apple.Dock showAppExposeGestureEnabled -bool TRUE; killall Dock\n```"
+            "value" : "Да! Просто выберите действие «Spaces и Mission Control», а затем щелкните и перетащите *вниз*.\n\nЕсли это не сработает, вероятно, это связано с тем, что жест трекпада «App Exposé» отключен на вашем Mac.<br>\nВы можете включить этот жест в настройках системы или выполнив следующую команду в терминале:\n\n```bash\ndefaults write com.apple.Dock showAppExposeGestureEnabled -bool TRUE; killall Dock\n```"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Evet! Sadece eylem olarak \"Spaces ve Mission Control\"'ü seçin ve tıkayıp aşağıya kaydırın.\n\nEğer bu çalışmaz ise Mac'inizde Exposé hareketi kapalı olabilir.<br>\nBu hareketi Sistem Ayarları üzerinden veya aşağıdaki komutu Terminal'e yapıştırarak açabilirsiniz.\n\n```\ndefaults write com.apple.Dock showAppExposeGestureEnabled -bool TRUE; killall Dock\n```\n"
+            "value" : "Evet! Sadece eylem olarak \"Spaces ve Mission Control\"'ü seçin ve tıkayıp aşağıya kaydırın.\n\nEğer bu çalışmaz ise Mac'inizde Exposé hareketi kapalı olabilir.<br>\nBu hareketi Sistem Ayarları üzerinden veya aşağıdaki komutu Terminal'e yapıştırarak açabilirsiniz.\n\n```bash\ndefaults write com.apple.Dock showAppExposeGestureEnabled -bool TRUE; killall Dock\n```\n"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Так! Просто виберіть дію 'Spaces & Mission Control', а потім Клацніть і Перетягніть *вниз*.\n\nЯкщо це не працює, ймовірно, жест трекпеда 'App Exposé' вимкнено на вашому Mac.<br>\nВи можете увімкнути цей жест у Системних параметрах або виконавши таку команду в терміналі:\n\n```\ndefaults write com.apple.Dock showAppExposeGestureEnabled -bool TRUE; killall Dock\n```"
+            "value" : "Так! Просто виберіть дію 'Spaces & Mission Control', а потім Клацніть і Перетягніть *вниз*.\n\nЯкщо це не працює, ймовірно, жест трекпеда 'App Exposé' вимкнено на вашому Mac.<br>\nВи можете увімкнути цей жест у Системних параметрах або виконавши таку команду в терміналі:\n\n```bash\ndefaults write com.apple.Dock showAppExposeGestureEnabled -bool TRUE; killall Dock\n```"
           }
         },
         "zh-Hans" : {
