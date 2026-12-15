@@ -77,7 +77,7 @@ Obrigado por levar o Mac Mouse Fix para pessoas ao redor do mundo!
 <a name="money"></a> 
 ## 💰 Apoio financeiro
 
-Muito obrigado a todos que me pagaram um milk-shake e a todas as 52700+ pessoas que compraram o Mac Mouse Fix.
+Muito obrigado a todos que me pagaram um milk-shake e a todas as 52800 pessoas que compraram o Mac Mouse Fix.
 Graças a vocês, posso dedicar bastante tempo fazendo algo que eu realmente amo.
 
 As pessoas que apoiaram o projeto pagando mais do que o valor padrão do Mac Mouse Fix recebem um agradecimento especial aqui:

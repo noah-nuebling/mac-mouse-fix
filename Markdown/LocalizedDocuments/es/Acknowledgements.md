@@ -75,7 +75,7 @@ Quiero agradecer especialmente a las personas y proyectos nombrados en este docu
 <a name="money"></a> 
 ## 💰 Dinero
 
-Muchas gracias a todos los que me invitaron a un batido y a las **52700+** personas que compraron Mac Mouse Fix.
+Muchas gracias a todos los que me invitaron a un batido y a las **52800** personas que compraron Mac Mouse Fix.
 Gracias a ustedes, puedo dedicar mucho tiempo a hacer algo que amo.
 
 Las personas que me apoyaron gastando más del precio estándar en Mac Mouse Fix reciben una mención especial aquí:
