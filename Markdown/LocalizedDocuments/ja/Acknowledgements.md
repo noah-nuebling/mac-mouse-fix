@@ -94,6 +94,7 @@ Mac Mouse Fixを世界中の人々に届けていただき、ありがとうご�
 
 **12月 2026**
 
+- 🇳🇴&nbsp;Habiba&nbsp;Raghy
 - 🇳🇴&nbsp;Nicholas&nbsp;Abernathy
 - 🇺🇸&nbsp;Jk&nbsp;Grafe,&nbsp;Solanko&nbsp;Net - "Must Have for all new Maccies"
 - 🇺🇸&nbsp;Brozef79 - "Joe Morey"
