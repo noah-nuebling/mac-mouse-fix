@@ -95,6 +95,7 @@ Những người đã đóng góp nhiều hơn cả giá thông thường và �
 
 **Tháng 12 2026**
 
+- 🇳🇴&nbsp;Mitchell&nbsp;Harrington
 - 🇳🇴&nbsp;Habiba&nbsp;Raghy
 - 🇳🇴&nbsp;Nicholas&nbsp;Abernathy
 - 🇺🇸&nbsp;Jk&nbsp;Grafe,&nbsp;Solanko&nbsp;Net - "Must Have for all new Maccies"

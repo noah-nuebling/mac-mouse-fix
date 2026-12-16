@@ -94,6 +94,7 @@ Queste persone hanno speso molto più del prezzo standard e mi hanno offerto un 
 
 **dicembre 2026**
 
+- 🇳🇴&nbsp;Mitchell&nbsp;Harrington
 - 🇳🇴&nbsp;Habiba&nbsp;Raghy
 - 🇳🇴&nbsp;Nicholas&nbsp;Abernathy
 - 🇺🇸&nbsp;Jk&nbsp;Grafe,&nbsp;Solanko&nbsp;Net - "Must Have for all new Maccies"
