@@ -94,6 +94,7 @@ Queste persone hanno speso molto più del prezzo standard e mi hanno offerto un 
 
 **dicembre 2026**
 
+- 🇻🇳&nbsp;Pham&nbsp;Minh&nbsp;Giam
 - 🇳🇴&nbsp;Mitchell&nbsp;Harrington
 - 🇳🇴&nbsp;Habiba&nbsp;Raghy
 - 🇳🇴&nbsp;Nicholas&nbsp;Abernathy
