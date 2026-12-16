@@ -94,6 +94,7 @@ Disse menneskene brukte mye mer enn standardprisen og spanderte en **fantastisk 
 
 **desember 2026**
 
+- 🇺🇸&nbsp;Brandon
 - 🇻🇳&nbsp;Pham&nbsp;Minh&nbsp;Giam
 - 🇳🇴&nbsp;Mitchell&nbsp;Harrington
 - 🇳🇴&nbsp;Habiba&nbsp;Raghy

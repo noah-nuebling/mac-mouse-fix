@@ -96,6 +96,7 @@ Essas pessoas contribuíram com um valor bem acima do preço padrão e me presen
 
 **dezembro 2026**
 
+- 🇺🇸&nbsp;Brandon
 - 🇻🇳&nbsp;Pham&nbsp;Minh&nbsp;Giam
 - 🇳🇴&nbsp;Mitchell&nbsp;Harrington
 - 🇳🇴&nbsp;Habiba&nbsp;Raghy
