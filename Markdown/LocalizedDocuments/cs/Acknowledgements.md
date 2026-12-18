@@ -94,6 +94,7 @@ Tito lidé utratili mnohem víc, než je standardní cena, a pohostili mě **Neu
 
 **prosinec 2026**
 
+- 🇺🇸&nbsp;Rand&nbsp;Scullard
 - 🇭🇺&nbsp;Maher&nbsp;Sonia
 - 🇺🇸&nbsp;Brandon
 - 🇻🇳&nbsp;Pham&nbsp;Minh&nbsp;Giam

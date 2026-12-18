@@ -94,6 +94,7 @@ Mac Mouse Fixを世界中の人々に届けていただき、ありがとうご�
 
 **12月 2026**
 
+- 🇺🇸&nbsp;Rand&nbsp;Scullard
 - 🇭🇺&nbsp;Maher&nbsp;Sonia
 - 🇺🇸&nbsp;Brandon
 - 🇻🇳&nbsp;Pham&nbsp;Minh&nbsp;Giam
