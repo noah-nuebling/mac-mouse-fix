@@ -75,7 +75,7 @@ Mac Mouse Fix'i dünyadaki herkesin erişimine açtığınız için çok teşekk
 <a name="money"></a> 
 ## 💰 Para
 
-Bana bir milkshake ısmarlayan herkese ve Mac Mouse Fix satın alan **53000** herkese çok teşekkürler.
+Bana bir milkshake ısmarlayan herkese ve Mac Mouse Fix satın alan **53000+** herkese çok teşekkürler.
 
 Sayenizde yapmayı sevdiğim bir şeye bolca zaman ayırabiliyorum.
 

@@ -75,7 +75,7 @@ Grazie per aver portato Mac Mouse Fix alle persone di tutto il mondo!
 <a name="money"></a> 
 ## 💰 Denaro
 
-Grazie mille a tutti quelli che mi hanno offerto un milkshake e a tutte le **53000** persone che hanno acquistato Mac Mouse Fix.
+Grazie mille a tutti quelli che mi hanno offerto un milkshake e a tutte le **53000+** persone che hanno acquistato Mac Mouse Fix.
 Grazie a voi, posso dedicare tanto tempo a fare qualcosa che amo. 
 
 Le persone che mi hanno sostenuto spendendo più del prezzo standard per Mac Mouse Fix ricevono qui una menzione speciale:
