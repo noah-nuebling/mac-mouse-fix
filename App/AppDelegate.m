@@ -366,7 +366,7 @@ static NSDictionary *sideButtonActions;
     
 }
 - (BOOL)applicationShouldHandleReopen:(NSApplication *)sender hasVisibleWindows:(BOOL)flag {
-    [MainAppState.shared.window moveToPrimaryScreenIfNeeded];
+    [MainAppState.shared.window moveToActiveScreenIfNeeded];
     return YES;
 }
 

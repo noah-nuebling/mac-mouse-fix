@@ -29,7 +29,7 @@ class ResizingTabWindowController: NSWindowController, NSWindowDelegate {
         thewindow.setFrameUsingName("MyWindow")
         self.windowFrameAutosaveName = "MyWindow"
 
-        thewindow.moveToPrimaryScreenIfNeeded()
+        thewindow.moveToActiveScreenIfNeeded()
         
         /// Make globally accessible
         ResizingTabWindowController.window = thewindow

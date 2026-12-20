@@ -40,9 +40,13 @@ import Cocoa
     
     // MARK: Placement
 
-    @objc func moveToPrimaryScreenIfNeeded() {
-        // AppKit lists the primary display first, regardless of which display has focus.
-        guard let visibleFrame = NSScreen.screens.first?.visibleFrame else { return }
+    @objc func moveToActiveScreenIfNeeded() {
+        // With separate Spaces, AppKit reports the system's active display as its main screen.
+        let activeScreen = NSScreen.screensHaveSeparateSpaces ? NSScreen.main : nil
+        let screens = NSScreen.screens
+        let pointer = NSEvent.mouseLocation
+        let targetScreen = activeScreen ?? screens.first { $0.frame.contains(pointer) } ?? screens.first
+        guard let visibleFrame = targetScreen?.visibleFrame else { return }
         let windowFrame = frame
         guard !visibleFrame.contains(windowFrame) else { return }
 
