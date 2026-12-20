@@ -554,8 +554,9 @@ class TabViewController: NSTabViewController {
             ///         Observation details: Observed these ambiguities after setting horizontalCompressionResistance `< 1000`(enabling wrapping) on the hint texts on the general tab to allow the hint texts to wrap naturally when we hardcode a tab-width. (See `applyHardcodedTabWidth()`). Observed this on on macOS 15.
             ///             These ambiguities do not show up as purple warnings in the view hierarchy debugger. They seem to be a bug in the autolayout system for wrapping NSTextFields. (which we know uses a special complicated two-pass layout algo – see our `NSTextViewSizeExperiments` test project.) [Sep 2025]
             ///         Update: [Sep 2025] This should no longer be necessary, since we're now preventing the ambiguity by either turning off wrapping or hardcoding an exact width for the window in `applyHardcodedTabWidth()` (Cause the ambiguities still caused text to wrap unexpectedly, even though we could get the tab width to be consistent with the code below.)
-            if let oldWindowSize = self.window?.contentView?.frame.size {
-                self.window?.setContentSize(NSSize(width: 99999, height: 99999))
+            if let window = self.window, window.contentView != nil {
+                let previousFrame = window.frame
+                window.setContentSize(NSSize(width: 99999, height: 99999))
                 do {
                     if (true) { /// Somehow this is not necessary in all my tests [Sep 2025]
                         tabViewItem.view?.needsLayout = true
@@ -563,7 +564,8 @@ class TabViewController: NSTabViewController {
                     }
                     size = tabViewItem.view?.frame.size
                 }
-                self.window?.setContentSize(oldWindowSize)
+                // AppKit can move the oversized window to another display during measurement.
+                window.setFrame(previousFrame, display: false)
             }
         }
         
