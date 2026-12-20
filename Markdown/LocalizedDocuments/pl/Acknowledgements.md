@@ -100,6 +100,7 @@ These people spent a lot more than the standard price and treated me to an **Inc
 
 **grudzień 2026**
 
+- 🇺🇸&nbsp;Brent&nbsp;G - "Migrating from PC has been a learning curve. Things like this help to keep the migration less frustrating."
 - 🇬🇧&nbsp;Mark&nbsp;Bennison
 - 🇺🇸&nbsp;Rand&nbsp;Scullard
 - 🇭🇺&nbsp;Maher&nbsp;Sonia

@@ -94,6 +94,7 @@ Tito lidé utratili mnohem víc, než je standardní cena, a pohostili mě **Neu
 
 **prosinec 2026**
 
+- 🇺🇸&nbsp;Brent&nbsp;G - "Migrating from PC has been a learning curve. Things like this help to keep the migration less frustrating."
 - 🇬🇧&nbsp;Mark&nbsp;Bennison
 - 🇺🇸&nbsp;Rand&nbsp;Scullard
 - 🇭🇺&nbsp;Maher&nbsp;Sonia
