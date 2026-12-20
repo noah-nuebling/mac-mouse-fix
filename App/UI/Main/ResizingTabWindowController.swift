@@ -24,10 +24,12 @@ class ResizingTabWindowController: NSWindowController, NSWindowDelegate {
             thewindow.contentView?.prefersCompactControlSizeMetrics = true;
         }
         
-        /// Restore position
+        /// Restore the saved frame.
         ///     src: https://developer.apple.com/forums/thread/679764
         thewindow.setFrameUsingName("MyWindow")
         self.windowFrameAutosaveName = "MyWindow"
+
+        thewindow.moveToPrimaryScreenIfNeeded()
         
         /// Make globally accessible
         ResizingTabWindowController.window = thewindow

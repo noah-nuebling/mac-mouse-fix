@@ -38,6 +38,20 @@ import Cocoa
         }
     }
     
+    // MARK: Placement
+
+    @objc func moveToPrimaryScreenIfNeeded() {
+        // AppKit lists the primary display first, regardless of which display has focus.
+        guard let visibleFrame = NSScreen.screens.first?.visibleFrame else { return }
+        let windowFrame = frame
+        guard !visibleFrame.contains(windowFrame) else { return }
+
+        setFrameOrigin(NSPoint(
+            x: max(visibleFrame.minX, visibleFrame.midX - windowFrame.width / 2),
+            y: min(visibleFrame.maxY - windowFrame.height, visibleFrame.midY - windowFrame.height / 2)
+        ))
+    }
+
     // MARK: Resizing interface
     
     func setFrame(_ newFrame: NSRect, withSpringAnimation animation: CASpringAnimation?) {
