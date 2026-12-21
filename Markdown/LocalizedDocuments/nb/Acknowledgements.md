@@ -75,7 +75,7 @@ Takk for at du har gjort Mac Mouse Fix tilgjengelig for folk over hele verden!
 <a name="money"></a> 
 ## 💰 Penger
 
-Tusen takk til alle som spanderte milkshake på meg, og til alle **53000+** som kjøpte Mac Mouse Fix.
+Tusen takk til alle som spanderte milkshake på meg, og til alle **53100+** som kjøpte Mac Mouse Fix.
 Takket være dere kan jeg bruke masse tid på å gjøre noe jeg elsker.
 
 Folk som støttet meg ved å bruke mer enn standardprisen på Mac Mouse Fix får en spesiell omtale her:
