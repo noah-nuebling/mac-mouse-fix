@@ -134,7 +134,7 @@
     [MFMessagePort load_Manual];
 
     /// Do the accessibility check
-    Boolean isTrusted = [self checkAccessibilityAndUpdateSystemSettings];
+    Boolean isTrusted = [self checkAccessibilityAndUpdateSystemSettings] && [self canCreateEventTap];
     if (!isTrusted) {
 
         DDLogInfo("Accessibility Check - Accessibility Access Disabled");
@@ -155,7 +155,7 @@
         ///     Not storing the timer in a variable because we don't have to invalidate / release it since the helper will restart anyways
         NSTimer *timer = [[NSTimer alloc] initWithFireDate: [NSDate dateWithTimeIntervalSinceNow: 0.5] interval: 0.5 repeats: YES block: ^(NSTimer * _Nonnull timer) {
 
-            BOOL hasAccessibility = [self checkAccessibilityAndUpdateSystemSettings];
+            BOOL hasAccessibility = [self checkAccessibilityAndUpdateSystemSettings] && [self canCreateEventTap];
             
             if (hasAccessibility) {
                 /// Restart helper
@@ -175,6 +175,27 @@
 
         /// **Post-accessibility-check init**
         {
+            /// Request Input Monitoring
+            ///     On macOS 27.3, the *Override System Protections* grant lets us create active event taps and post events, but not open HID devices (`IOHIDDeviceOpen()` returns `kIOReturnNotPermitted`) or receive keyboard events through listen-only taps.
+            ///     Without this, `DeviceManager` sees 0 buttons on every mouse, so button remaps silently do nothing while scrolling keeps working.
+            ///     `CGRequestListenEventAccess()` adds the helper to *Privacy & Security > Input Monitoring* and shows the system prompt. A timer restarts the helper once it is granted, since the permission only takes effect for HID devices opened after that.
+            ///     Before 27.3, Accessibility access covered this, so we only ask on 27.3 and later.
+            if (@available(macOS 27.3, *)) {
+                if (!CGPreflightListenEventAccess()) {
+                    DDLogWarn("Accessibility Check - Missing Input Monitoring access. Requesting it. Buttons won't work until it's granted and the helper restarts.");
+                    CGRequestListenEventAccess();
+
+                    /// Restart once granted, so the user doesn't have to.
+                    NSTimer *timer = [[NSTimer alloc] initWithFireDate: [NSDate dateWithTimeIntervalSinceNow: 1.0] interval: 1.0 repeats: YES block: ^(NSTimer * _Nonnull timer) {
+                        if (CGPreflightListenEventAccess()) {
+                            [timer invalidate];
+                            [HelperServices restartHelperWithDelay: 0.0];
+                        }
+                    }];
+                    [[NSRunLoop currentRunLoop] addTimer: timer forMode: NSDefaultRunLoopMode];
+                }
+            }
+
 
             /// Annotate localized strings
             ///     The swizzle should happen before the system loads any of our localized nib files, or localizedStrings are loaded from the NSBundle in another way. Otherwise we miss some strings in the localizationScreenshots.
@@ -260,6 +281,26 @@
     ///     -> This makes the whole `+load_Manual` sequence thread-safe (As long as we only use mainThread and IOThread) [Sep 2026]
     _enableRunLoopAsserts = 1; /** During the Helper's `load_Manual` startup sequence there's only one thread running (mainThread) and we allow it to touch all the state - here, where we start the `IOThread`. [Sep 2026] */
     [IOThread start];
+}
+
+static CGEventRef probeTapCallback(CGEventTapProxy proxy, CGEventType type, CGEventRef event, void *userInfo) { return event; }
+
++ (BOOL)canCreateEventTap {
+
+    /// Check whether we can actually create an active (event-modifying) event tap
+    ///
+    /// Why this exists:
+    ///     `AXIsProcessTrusted()` alone isn't enough anymore. On macOS 27.3, Accessibility was split up: active event taps and `CGEventPost()` now need
+    ///     *System & App Protection Override* with *Override System Protections*, but `AXIsProcessTrusted()` also returns true when the user
+    ///     only allowed the helper to control some apps (*Choose Apps*). In that state, `CGEventTapCreate()` returns NULL, and previously the helper
+    ///     went ahead with the post-check init anyway, which crash-looped it. See https://github.com/noah-nuebling/mac-mouse-fix/issues/2122
+    ///     Trying to create a tap is the only check that reliably matches what we need, so we just do that. (It's cheap. The tap is never enabled or added to a runloop.)
+
+    CFMachPortRef tap = CGEventTapCreate(kCGHIDEventTap, kCGHeadInsertEventTap, kCGEventTapOptionDefault, CGEventMaskBit(kCGEventOtherMouseDown), probeTapCallback, NULL);
+    if (!tap) return NO;
+    CFMachPortInvalidate(tap);
+    CFRelease(tap);
+    return YES;
 }
 
 + (Boolean)checkAccessibilityAndUpdateSystemSettings {
