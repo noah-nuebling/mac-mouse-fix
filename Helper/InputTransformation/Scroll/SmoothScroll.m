@@ -55,8 +55,12 @@ static double   _msLeftForScroll;
 // momentum phase
 static double   _pxPerMsVelocity;
 static int      _onePixelScrollsCounter;
+// scroll phase
+static BOOL     _scrollGestureIsActive; // YES after sending an event with phase `kCGScrollPhaseBegan`, until `endScrollGesture()` is called
 
 #pragma mark - Interface
+
+static void endScrollGesture(void);
 
 static void createDisplayLink() {
     if (_displayLink == nil) {
@@ -121,6 +125,7 @@ static BOOL _hasStarted;
     _hasStarted = NO;
     _isScrolling = NO;
     CVDisplayLinkStop(_displayLink);
+    endScrollGesture();
     CGDisplayRemoveReconfigurationCallback(Handle_displayReconfiguration, NULL);
 }
 
@@ -300,7 +305,17 @@ static CVReturn displayLinkCallback(CVDisplayLinkRef displayLink, const CVTimeSt
 //            CGEventSetIntegerValueField(scrollEvent, kCGScrollWheelEventScrollPhase, _scrollPhase);
 //        }
         
-        CGEventSetIntegerValueField(scrollEvent, kCGScrollWheelEventScrollPhase, 0);
+        // Native menus (NSMenu, used by <select> popups in browsers) scroll by one _item_ per pixel if a pixel-based event has no phase. With phases, they scroll by pixels, like for a trackpad.
+        // Horizontal events don't get a phase, so that they can't trigger swiping between pages.
+        
+        CGScrollPhase scrollPhase = 0;
+        if (ScrollModifiers.horizontalScrolling) {
+            endScrollGesture();
+        } else if (_pxToScrollThisFrame != 0) {
+            scrollPhase = _scrollGestureIsActive ? kCGScrollPhaseChanged : kCGScrollPhaseBegan;
+            _scrollGestureIsActive = YES;
+        }
+        CGEventSetIntegerValueField(scrollEvent, kCGScrollWheelEventScrollPhase, scrollPhase);
         CGEventSetIntegerValueField(scrollEvent, kCGScrollWheelEventMomentumPhase, 0);
         
         // Set scrollDelta
@@ -315,7 +330,9 @@ static CVReturn displayLinkCallback(CVDisplayLinkRef displayLink, const CVTimeSt
         
         // Post event
         
-        CGEventPost(kCGSessionEventTap, scrollEvent);
+        if (_pxToScrollThisFrame != 0) {
+            CGEventPost(kCGSessionEventTap, scrollEvent);
+        }
         CFRelease(scrollEvent);
         
     ////     set phases
@@ -349,6 +366,7 @@ static CVReturn displayLinkCallback(CVDisplayLinkRef displayLink, const CVTimeSt
         _displayLinkPhase = kMFPhaseLinear;
     }
     else if (_displayLinkPhase == kMFPhaseEnd) {
+        endScrollGesture();
         [SmoothScroll resetDynamicGlobals];
         CVDisplayLinkStop(displayLink);
         return 0;
@@ -359,6 +377,19 @@ static CVReturn displayLinkCallback(CVDisplayLinkRef displayLink, const CVTimeSt
 
 #pragma mark - Utility functions
 
+#pragma mark scroll phase
+
+/// Tell apps that the current scroll gesture is over. Does nothing if there is none.
+static void endScrollGesture() {
+    if (!_scrollGestureIsActive) return;
+    _scrollGestureIsActive = NO;
+    
+    CGEventRef event = CGEventCreateScrollWheelEvent(ScrollControl.eventSource, kCGScrollEventUnitPixel, 1, 0);
+    CGEventSetIntegerValueField(event, kCGScrollWheelEventScrollPhase, kCGScrollPhaseEnded);
+    CGEventPost(kCGSessionEventTap, event);
+    CFRelease(event);
+}
+
 #pragma mark display link
 
 // TODO: What does this do? Is this necessary?
@@ -366,6 +397,7 @@ static void Handle_displayReconfiguration(CGDirectDisplayID display, CGDisplayCh
     if ( (flags & kCGDisplayAddFlag) || (flags & kCGDisplayRemoveFlag) ) {
         NSLog(@"display added / removed");
         CVDisplayLinkStop(_displayLink);
+        endScrollGesture();
         CVDisplayLinkRelease(_displayLink);
         CVDisplayLinkCreateWithActiveCGDisplays(&_displayLink);
         CVDisplayLinkSetOutputCallback(_displayLink, displayLinkCallback, nil);
