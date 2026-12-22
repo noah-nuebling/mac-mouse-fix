@@ -48,7 +48,7 @@ static CVDisplayLinkRef _displayLink;
 static MFDisplayLinkPhase _displayLinkPhase;
 static int _pxToScrollThisFrame;
 //static int _previousPhase; // which phase was active the last time that displayLinkCallback was called. Used to compute artificial scroll phases
-static CGDirectDisplayID *_displaysUnderMousePointer;
+static CGDirectDisplayID _displayUnderMousePointer; // The display that `_displayLink` was last linked to. `kCGNullDirectDisplay` if that hasn't happened, yet
 // linear phase
 static int      _pxScrollBuffer;
 static double   _msLeftForScroll;
@@ -66,7 +66,6 @@ static void createDisplayLink() {
     if (_displayLink == nil) {
         CVDisplayLinkCreateWithActiveCGDisplays(&_displayLink);
         CVDisplayLinkSetOutputCallback(_displayLink, displayLinkCallback, nil);
-        _displaysUnderMousePointer = malloc(sizeof(CGDirectDisplayID) * 3); // TODO: Why 3?
     }
 }
 
@@ -401,21 +400,22 @@ static void Handle_displayReconfiguration(CGDirectDisplayID display, CGDisplayCh
         CVDisplayLinkRelease(_displayLink);
         CVDisplayLinkCreateWithActiveCGDisplays(&_displayLink);
         CVDisplayLinkSetOutputCallback(_displayLink, displayLinkCallback, nil);
+        _displayUnderMousePointer = kCGNullDirectDisplay;
     }
 }
 static void setDisplayLinkToDisplayUnderMousePointer(CGEventRef event) {
     
     CGPoint mouseLocation = CGEventGetLocation(event);
-    CGDirectDisplayID *newDisplaysUnderMousePointer = malloc(sizeof(CGDirectDisplayID) * 3);
+    CGDirectDisplayID newDisplaysUnderMousePointer[2];
     uint32_t matchingDisplayCount;
     CGGetDisplaysWithPoint(mouseLocation, 2, newDisplaysUnderMousePointer, &matchingDisplayCount);
     // TODO: Check if this is slow. If so, check if there's a dedicated way for getting the active display. If so, consider using that instead of CGGetDisplaysWithPoint().
     
     if (matchingDisplayCount >= 1) {
-        if (newDisplaysUnderMousePointer[0] != _displaysUnderMousePointer[0]) {
-            _displaysUnderMousePointer = newDisplaysUnderMousePointer;
-            //sets dsp to the master display if _displaysUnderMousePointer[0] is part of the mirror set
-            CGDirectDisplayID dsp = CGDisplayPrimaryDisplay(_displaysUnderMousePointer[0]);
+        if (newDisplaysUnderMousePointer[0] != _displayUnderMousePointer) {
+            _displayUnderMousePointer = newDisplaysUnderMousePointer[0];
+            //sets dsp to the master display if _displayUnderMousePointer is part of the mirror set
+            CGDirectDisplayID dsp = CGDisplayPrimaryDisplay(_displayUnderMousePointer);
             CVDisplayLinkSetCurrentCGDisplay(_displayLink, dsp);
         }
     } else if (matchingDisplayCount > 1) {
@@ -425,7 +425,6 @@ static void setDisplayLinkToDisplayUnderMousePointer(CGEventRef event) {
         NSException *e = [NSException exceptionWithName:NSInternalInconsistencyException reason:@"there are 0 diplays under the mouse pointer" userInfo:NULL];
         @throw e;
     }
-    free(newDisplaysUnderMousePointer);
 }
 
 @end
