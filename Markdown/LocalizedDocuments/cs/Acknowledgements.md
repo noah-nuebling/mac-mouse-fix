@@ -75,7 +75,7 @@ Děkujeme, že přinášíte Mac Mouse Fix lidem po celém světě!
 <a name="money"></a> 
 ## 💰 Peníze
 
-Moc děkuji všem, kteří mi poslali milkšejk, a všem **53200** lidem, kteří si koupili Mac Mouse Fix.
+Moc děkuji všem, kteří mi poslali milkšejk, a všem **53200+** lidem, kteří si koupili Mac Mouse Fix.
 Díky vám můžu trávit spoustu času děláním něčeho, co miluji.
 
 Zvláštní uznání si zaslouží lidé, kteří mě podpořili tím, že za Mac Mouse Fix utratili více, než je standardní cena:

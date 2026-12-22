@@ -75,7 +75,7 @@ Cám ơn bạn đã mang Mac Mouse Fix đến với mọi người trên thế g
 <a name="money"></a> 
 ## 💰 Tiền
 
-Cám ơn mọi người đã ủng hộ tôi ly sữa lắc và tất cả **53200** người đã mua Mac Mouse Fix.
+Cám ơn mọi người đã ủng hộ tôi ly sữa lắc và tất cả **53200+** người đã mua Mac Mouse Fix.
 Nhờ có bạn mà tôi có thể dành nhiều thời gian để làm thứ tôi yêu thích.
 
 Những người đã hỗ trợ tôi bằng cách tiêu nhiều hơn giá thông thường cho Mac Mouse Fix sẽ được đặc biệt nhắc đến tại đây:
