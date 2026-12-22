@@ -47,6 +47,7 @@ static CVDisplayLinkRef _displayLink;
 // any phase
 static MFDisplayLinkPhase _displayLinkPhase;
 static int _pxToScrollThisFrame;
+static double _linesToScroll; // Fraction of a line that is left over from previous frames
 //static int _previousPhase; // which phase was active the last time that displayLinkCallback was called. Used to compute artificial scroll phases
 static CGDirectDisplayID _displayUnderMousePointer; // The display that `_displayLink` was last linked to. `kCGNullDirectDisplay` if that hasn't happened, yet
 // linear phase
@@ -79,6 +80,7 @@ static void createDisplayLink() {
 + (void)resetDynamicGlobals {
     _displayLinkPhase                   =   kMFPhaseStart; // kMFPhaseNone;
     _pxToScrollThisFrame                =   0;
+    _linesToScroll                      =   0;
     _pxScrollBuffer                     =   0;
     _msLeftForScroll                    =   0;
     _pxPerMsVelocity                    =   0;
@@ -319,11 +321,17 @@ static CVReturn displayLinkCallback(CVDisplayLinkRef displayLink, const CVTimeSt
         
         // Set scrollDelta
         
+        // Carry fractions of a line over to the next frame. Otherwise, apps that scroll by lines, such as terminals, don't move at all during slow scrolling, especially at high refresh rates.
+        // macOS uses about 10 pixels per line for trackpads.
+        _linesToScroll += _pxToScrollThisFrame / 10.0;
+        int64_t linesToScrollThisFrame = trunc(_linesToScroll);
+        _linesToScroll -= linesToScrollThisFrame;
+        
         if (ScrollModifiers.horizontalScrolling == FALSE) {
-            CGEventSetIntegerValueField(scrollEvent, kCGScrollWheelEventDeltaAxis1, _pxToScrollThisFrame / 8);
+            CGEventSetIntegerValueField(scrollEvent, kCGScrollWheelEventDeltaAxis1, linesToScrollThisFrame);
             CGEventSetIntegerValueField(scrollEvent, kCGScrollWheelEventPointDeltaAxis1, _pxToScrollThisFrame);
         } else {
-            CGEventSetIntegerValueField(scrollEvent, kCGScrollWheelEventDeltaAxis2, _pxToScrollThisFrame / 8);
+            CGEventSetIntegerValueField(scrollEvent, kCGScrollWheelEventDeltaAxis2, linesToScrollThisFrame);
             CGEventSetIntegerValueField(scrollEvent, kCGScrollWheelEventPointDeltaAxis2, _pxToScrollThisFrame);
         }
         
