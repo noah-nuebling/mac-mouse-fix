@@ -94,6 +94,7 @@ Estas personas gastaron mucho más que el precio estándar y me invitaron un **B
 
 **diciembre 2026**
 
+- 🇳🇴&nbsp;Amaury&nbsp;Chateaubriand
 - 🇵🇱&nbsp;Jakub&nbsp;Czerniawski
 - 🇬🇧&nbsp;Taiyu&nbsp;Liang
 - 🇻🇳&nbsp;Pham&nbsp;Minh&nbsp;Khang

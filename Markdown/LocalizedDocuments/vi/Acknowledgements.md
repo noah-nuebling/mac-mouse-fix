@@ -95,6 +95,7 @@ Những người đã đóng góp nhiều hơn cả giá thông thường và �
 
 **Tháng 12 2026**
 
+- 🇳🇴&nbsp;Amaury&nbsp;Chateaubriand
 - 🇵🇱&nbsp;Jakub&nbsp;Czerniawski
 - 🇬🇧&nbsp;Taiyu&nbsp;Liang
 - 🇻🇳&nbsp;Pham&nbsp;Minh&nbsp;Khang

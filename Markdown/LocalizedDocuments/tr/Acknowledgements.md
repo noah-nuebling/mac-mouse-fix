@@ -95,6 +95,7 @@ Bu kişiler standart fiyattan çok daha fazlasını harcayarak bana **muhteşem 
 
 **Aralık 2026**
 
+- 🇳🇴&nbsp;Amaury&nbsp;Chateaubriand
 - 🇵🇱&nbsp;Jakub&nbsp;Czerniawski
 - 🇬🇧&nbsp;Taiyu&nbsp;Liang
 - 🇻🇳&nbsp;Pham&nbsp;Minh&nbsp;Khang

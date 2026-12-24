@@ -94,6 +94,7 @@ Mac Mouse Fixを世界中の人々に届けていただき、ありがとうご�
 
 **12月 2026**
 
+- 🇳🇴&nbsp;Amaury&nbsp;Chateaubriand
 - 🇵🇱&nbsp;Jakub&nbsp;Czerniawski
 - 🇬🇧&nbsp;Taiyu&nbsp;Liang
 - 🇻🇳&nbsp;Pham&nbsp;Minh&nbsp;Khang
