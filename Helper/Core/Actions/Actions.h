@@ -8,6 +8,7 @@
 //
 
 #import <Foundation/Foundation.h>
+#import <CoreGraphics/CoreGraphics.h>
 #import "Constants.h"
 #import "DisableSwiftBridging.h"
 
@@ -18,6 +19,8 @@ typedef enum {
     kMFActionPhaseEnd,
     kMFActionPhaseCombined,
 } MFActionPhase;
+
+void MFPostKeyboardShortcut(CGKeyCode keyCode, CGEventFlags modifierFlags);
 
 @interface Actions : NSObject
 

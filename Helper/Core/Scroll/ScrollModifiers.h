@@ -23,6 +23,7 @@ typedef enum {
     kMFScrollEffectModificationCommandTab,
     kMFScrollEffectModificationThreeFingerSwipeHorizontal,
     kMFScrollEffectModificationAddModeFeedback,
+    kMFScrollEffectModificationSwitchTabs,
 } MFScrollEffectModification;
 
 typedef struct {

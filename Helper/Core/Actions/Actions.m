@@ -134,15 +134,15 @@
                         }
                         bfmethod(bfmethod_commandBracket) {
                             MFVKCAndFlags *shortcut = MFEmulateNSMenuItemRemapping((isleft ? kVK_ANSI_LeftBracket : kVK_ANSI_RightBracket), kCGEventFlagMaskCommand);
-                            postKeyboardShortcut(shortcut.vkc,  (CGSModifierFlags)shortcut.modifierMask);
+                            MFPostKeyboardShortcut(shortcut.vkc,  (CGEventFlags)shortcut.modifierMask);
                         }
                         bfmethod(bfmethod_commandLeftRightArrow) {
-                            if (isleft)     postKeyboardShortcut(kVK_LeftArrow,  (CGSModifierFlags)kCGEventFlagMaskCommand);
-                            else            postKeyboardShortcut(kVK_RightArrow, (CGSModifierFlags)kCGEventFlagMaskCommand);
+                            if (isleft)     MFPostKeyboardShortcut(kVK_LeftArrow,  kCGEventFlagMaskCommand);
+                            else            MFPostKeyboardShortcut(kVK_RightArrow, kCGEventFlagMaskCommand);
                         }
                         bfmethod(bfmethod_optionCommandBracket) {
                             MFVKCAndFlags *shortcut  = MFEmulateNSMenuItemRemapping((isleft ? kVK_ANSI_LeftBracket : kVK_ANSI_RightBracket), (kCGEventFlagMaskAlternate|kCGEventFlagMaskCommand));
-                            postKeyboardShortcut(shortcut.vkc,  (CGSModifierFlags)shortcut.modifierMask);
+                            MFPostKeyboardShortcut(shortcut.vkc,  (CGEventFlags)shortcut.modifierMask);
                         }
                     }
                     endof_bfmethods: {}
@@ -160,7 +160,7 @@
             
             NSNumber *keycode = actionDict[kMFActionDictKeyKeyboardShortcutVariantKeycode];
             NSNumber *flags = actionDict[kMFActionDictKeyKeyboardShortcutVariantModifierFlags];
-            postKeyboardShortcut(keycode.intValue, flags.intValue);
+            MFPostKeyboardShortcut(keycode.unsignedShortValue, (CGEventFlags)flags.unsignedLongLongValue);
             
         } else if ([actionType isEqualToString:kMFActionDictTypeSystemDefinedEvent]) {
             
@@ -219,7 +219,7 @@ static void postSystemDefinedEvent(MFSystemDefinedEventType type, NSEventModifie
 
 #pragma mark - Keyboard shortcuts
 
-static void postKeyboardShortcut(CGKeyCode keyCode, CGSModifierFlags modifierFlags) {
+void MFPostKeyboardShortcut(CGKeyCode keyCode, CGEventFlags modifierFlags) {
     
     DDLogDebug("postKeyboardShortcut: Posting shortcut with %@", vardesc(keyCode, modifierFlags));
 

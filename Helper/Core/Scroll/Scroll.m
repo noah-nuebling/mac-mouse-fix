@@ -25,6 +25,8 @@
 #import "SharedUtility.h"
 #import "ScrollModifiers.h"
 #import "Actions.h"
+#import "SwitchTabs.h"
+#import "Modifiers.h"
 #import "EventUtility.h"
 #import "MathObjc.h"
 #import "Threads.h"
@@ -197,16 +199,15 @@ static void eventTapCallback(MFEventType eventType, CGEventRef *eventPtr) {
 
     /// Do the actual work
     ///     We used to do this on a separate dispatch queue before the 'No more dispatch queues' refactor. Deleted the comments about why [Oct 2026]
+    BOOL consumed = NO;
     allowNestedReadOrWrite()
-    heavyProcessing(event, scrollDeltaAxis1, scrollDeltaAxis2, tickTime);
-
-    /// Block original event
-    *eventPtr = NULL;
+    consumed = heavyProcessing(event, scrollDeltaAxis1, scrollDeltaAxis2, tickTime);
+    if (consumed) *eventPtr = NULL;
 }
 
 #pragma mark - Main event processing
 
-static void heavyProcessing(CGEventRef event, int64_t scrollDeltaAxis1, int64_t scrollDeltaAxis2, CFTimeInterval tickTS) {
+static BOOL heavyProcessing(CGEventRef event, int64_t scrollDeltaAxis1, int64_t scrollDeltaAxis2, CFTimeInterval tickTS) {
 
     assertRunLoop(IOThread.runLoop);
     readsAndWritesState(&_readWriteTracker);
@@ -275,7 +276,26 @@ static void heavyProcessing(CGEventRef event, int64_t scrollDeltaAxis1, int64_t 
     
     MFDirection scrollDirection = [ScrollUtility directionForInputAxis: inputAxis inputDelta: scrollDelta invertSetting: _scrollConfig.u_invertDirection horizontalModifier: (_modifications.effectMod == kMFScrollEffectModificationHorizontalScroll)];
 
-    BOOL firstConsecutive = [ScrollAnalyzer peekIsFirstConsecutiveTickWithTickOccuringAt: tickTS direction: scrollDirection config: _scrollConfig];
+    BOOL wasSwitchingTabs = _modifications.effectMod == kMFScrollEffectModificationSwitchTabs;
+    BOOL firstConsecutive = wasSwitchingTabs || [ScrollAnalyzer peekIsFirstConsecutiveTickWithTickOccuringAt: tickTS direction: scrollDirection config: _scrollConfig];
+
+    /// A button can be pressed during continuous scrolling. Keep the cached effect for
+    /// other gestures, and re-evaluate on release without relying on an analyzer timeout.
+    MFScrollModificationResult newMods = _modifications;
+    if (firstConsecutive || [Modifiers hasButtonModifiers]) {
+        newMods = [ScrollModifiers currentModificationsWithEvent:event firstConsecutive:firstConsecutive];
+        if (newMods.effectMod == kMFScrollEffectModificationSwitchTabs) {
+            return switchTabsForWheelEvent(event, ^(CGKeyCode key, CGEventFlags flags) {
+                if (!wasSwitchingTabs) {
+                    allowNestedReadOrWrite() [Scroll resetState];
+                    _modifications = newMods;
+                }
+                [TrialCounter.shared handleUse];
+                [Modifiers handleModificationHasBeenUsed];
+                MFPostKeyboardShortcut(key, flags);
+            });
+        }
+    }
 
     ///
     /// Update stuff
@@ -331,7 +351,6 @@ static void heavyProcessing(CGEventRef event, int64_t scrollDeltaAxis1, int64_t 
         }
         
         /// Update modfications
-        MFScrollModificationResult newMods = [ScrollModifiers currentModificationsWithEvent:event];
         if (![ScrollModifiers scrollModsAreEqual:newMods other:_modifications]) {
             allowNestedReadOrWrite() [Scroll resetState];
             _modifications = newMods;
@@ -463,7 +482,7 @@ static void heavyProcessing(CGEventRef event, int64_t scrollDeltaAxis1, int64_t 
             DDLogDebug("Scroll.m: Direction change – cancel scroll.");
             allowNestedReadOrWrite() /// [Sep 2026] `-cancel` can call back into our `_animator` callback (See `kMFAnimationCallbackPhaseCanceled`)
             [_animator cancel];
-            return;
+            return YES;
         }
         
         /// Debug
@@ -760,7 +779,7 @@ static void heavyProcessing(CGEventRef event, int64_t scrollDeltaAxis1, int64_t 
         }];
     }
     
-    //CFRelease(event);
+    return YES;
 }
 
 #pragma mark - Send Scroll events

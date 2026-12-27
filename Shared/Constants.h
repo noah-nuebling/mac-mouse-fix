@@ -165,6 +165,7 @@ typedef NSString*                                                       MFString
 #define kMFModifiedScrollEffectModificationTypeThreeFingerSwipeHorizontal                   @"threeFingerSwipeHorizontal"
 #define kMFModifiedScrollEffectModificationTypeRotate                                       @"rotate"
 #define kMFModifiedScrollEffectModificationTypeCommandTab                                   @"commandTab"
+#define kMFModifiedScrollEffectModificationTypeSwitchTabs                                   @"switchTabs"
 #define kMFModifiedScrollEffectModificationTypeAddModeFeedback                              @"addModeScroll"
 
 // Oneshot Actions
