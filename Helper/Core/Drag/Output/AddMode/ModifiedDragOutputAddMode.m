@@ -32,12 +32,7 @@ static BOOL _didConclude;
 }
 
 + (void)handleBecameInUse {
-    
-    return;
-}
-
-+ (void)handleMouseInputWhileInUseWithDeltaX:(double)deltaX deltaY:(double)deltaY {
-    
+    // The threshold-crossing event may be the last movement before release.
     if (!_didConclude) {
         if (_addModePayload != nil) {
             [Remap sendAddModeFeedback:_addModePayload];
@@ -47,6 +42,8 @@ static BOOL _didConclude;
         }
     }
 }
+
++ (void)handleMouseInputWhileInUseWithDeltaX:(double)deltaX deltaY:(double)deltaY {}
 
 + (void)handleDeactivationWhileInUseWithCancel:(BOOL)cancelation {
 }

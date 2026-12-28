@@ -231,6 +231,8 @@ static ModifiedDragState _drag = {
     else                                                                 assert(false);
 
     _drag.coalesceEvents = true;
+    // Record threshold crossings before a fast release clears the modifier.
+    if (isclass(p, ModifiedDragOutputAddMode)) _drag.coalesceEvents = false;
     if (1) if (isclass(p, ModifiedDragOutputTwoFingerSwipe)) _drag.coalesceEvents = false; /// `ModifiedDragOutputTwoFingerSwipe` already has its own `TouchAnimator` which effectively coalesces output events, we think coalescing again here might responsiveness (Didn't really test) [Sep 2026]
 
     /// TESTING

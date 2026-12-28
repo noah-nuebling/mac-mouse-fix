@@ -69,7 +69,7 @@ import Cocoa
             self.maxClickLevel = 0
             if mouseDown {
                 self.maxClickLevel = RemapsAnalyzer.maxLevel(forButton: button, remaps: self.remaps, modificationsActingOnThisButton: modifications)
-                DDLogInfo("[SMARTSHIFT] Buttons.swift handleInput - calculated maxClickLevel: \(self.maxClickLevel), modifications: \(self.modifications)")
+                DDLogInfo("Buttons: maxClickLevel=\(self.maxClickLevel), addMode=\(Remap.addModeIsEnabled), modifiersEnabled=\(useButtonModifiers)")
             }
             
         } else if self.remaps.count == 0 {
@@ -134,7 +134,19 @@ import Cocoa
             
             /// Map for hold actions
             if effectForMouseDownStateOfThisLevelExists.boolValue {
-                map[.hold]                  = ("hold", kMFActionPhaseStart)
+                // A drag can start after the hold timer. During recording, let
+                // drag/scroll consume the cycle first and commit a stationary
+                // hold only on release. Configured actions still fire on time.
+                if let levels = modifications[button] as? NSDictionary,
+                   let actions = levels[clickLevel] as? NSDictionary,
+                   let holds = actions["hold"] as? [NSDictionary],
+                   holds.first?[kMFActionDictKeyType] as? String == kMFActionDictTypeAddModeFeedback {
+                    if Remap.addModeIsEnabled {
+                        map[.releaseFromHold] = ("hold", kMFActionPhaseCombined)
+                    }
+                } else {
+                    map[.hold] = ("hold", kMFActionPhaseStart)
+                }
             }
             
             /// Get action for current trigger

@@ -13,7 +13,9 @@ private let eventType_KeyboardModifier: MFEventType = MFEventType(kMFEventType_K
 private let eventType_KeyPress: MFEventType         = MFEventType(kMFEventType_KeyPress)
 private let eventType_Sensor: MFEventType           = MFEventType(kMFEventType_Sensor)
 private let eventType_ScrollWheel: MFEventType      = MFEventType(kMFEventType_ScrollWheel)
-private let eventType_AllButtons: MFEventType       = MFEventType(kMFEventType_AllButtons)
+// Swift imports the C macro (0xFFFFFFFF << 32) as zero. Widen before
+// shifting so Add Mode listens to button modifiers, including HID++ CIDs.
+private let eventType_AllButtons: MFEventType       = MFEventType(UInt32.max) << 32
 
 @objc public final class SwitchMaster: NSObject {
 

@@ -3,13 +3,13 @@
     <channel>
         <title>Mac Mouse Fix</title>
         <item>
-            <title>3.1.17</title>
-            <pubDate>Fri, 13 Nov 2026 10:05:11 +0800</pubDate>
-            <sparkle:version>24855</sparkle:version>
-            <sparkle:shortVersionString>3.1.17</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>10.15</sparkle:minimumSystemVersion>
-            <enclosure url="https://github.com/ShawnRn/mac-mouse-fix/releases/download/v3.1.17/Mac_Mouse_Fix_3.1.17_arm64.zip" type="application/octet-stream" sparkle:os="macos" sparkle:nativeArchitecture="arm64" sparkle:edSignature="mnY1VLqkgH+7s8OU87wPXeBvdqggw1xBDfRrE0v8WRSQXh/uqYiJ3PcetY0KPtr1b+u9K8nE2kFN2S86JVDiDw==" length="4989454"/>
-            <enclosure url="https://github.com/ShawnRn/mac-mouse-fix/releases/download/v3.1.17/Mac_Mouse_Fix_3.1.17_x86_64.zip" type="application/octet-stream" sparkle:os="macos" sparkle:nativeArchitecture="x86_64" sparkle:edSignature="tqE8uX3BHwCu6cBa3TiKkWarWCaGC2DsJPjUL/ztbpBy18eP7qsWLnF5lZOjUOWDFW9XGpJTCBspl6aXHCrMCQ==" length="5262677"/>
+            <title>3.1.18</title>
+            <pubDate>Mon, 28 Dec 2026 17:50:00 +0800</pubDate>
+            <sparkle:version>24856</sparkle:version>
+            <sparkle:shortVersionString>3.1.18</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+            <enclosure url="https://github.com/ShawnRn/mac-mouse-fix/releases/download/v3.1.18/Mac_Mouse_Fix_3.1.18_arm64.zip" type="application/octet-stream" sparkle:os="macos" sparkle:nativeArchitecture="arm64" sparkle:edSignature="PWZmOA9mRCezaEjCUsFwH7c63BX3aEtMKHQl1UY5j3qAF6onVZXVJPqNypeGKjc0sDKzLE7TRffqNTDb2f9kBg==" length="5310344"/>
+            <enclosure url="https://github.com/ShawnRn/mac-mouse-fix/releases/download/v3.1.18/Mac_Mouse_Fix_3.1.18_x86_64.zip" type="application/octet-stream" sparkle:os="macos" sparkle:nativeArchitecture="x86_64" sparkle:edSignature="9BG4AFz1/axrXV2hNDQsR/ff17AKCIHpY2Xx7qVXV5RKCVpBPaKFJ6FMwGrgcrKm5H+rv+9NgV0JzrO2HcD4AQ==" length="5584388"/>
         </item>
     </channel>
 </rss>
