@@ -12,6 +12,7 @@
 #import "TouchSimulator.h"
 @import Cocoa;
 #import "PointerFreeze.h"
+#import "HapticsController.h"
 #import "Mac_Mouse_Fix_Helper-Swift.h"
 #import "CGSDisplays.h"
 
@@ -108,6 +109,16 @@ static NSSize _screenSize = {};
     
     [TouchSimulator postDockSwipeEventWithDelta:0.0 type:type phase:phase invertedFromDevice:_drag->naturalDirection];
     
+    /// Give haptic feedback for the completed gesture, if the user enabled it for this outcome.
+    ///     `triggerOutcome:` reads config on this run loop and hands the request to the non-blocking
+    ///     HID++ worker. We only do this for the successful end, not for cancels.
+    if (!cancel) {
+        MFHapticsOutcome outcome = (_drag->usageAxis == kMFAxisHorizontal)
+            ? MFHapticsOutcomeSpaces
+            : MFHapticsOutcomeMissionControl;
+        [HapticsController triggerOutcome:outcome];
+    }
+
     /// Unfreeze pointer
     if (GeneralConfig.freezePointerDuringModifiedDrag) {
         [PointerFreeze unfreeze];

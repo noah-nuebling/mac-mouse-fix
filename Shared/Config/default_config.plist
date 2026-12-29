@@ -61,6 +61,37 @@
 		<key>useSystemAcceleration</key>
 		<false/>
 	</dict>
+	<key>Haptics</key>
+	<dict>
+		<key>enabled</key>
+		<false/>
+		<key>intensity</key>
+		<integer>50</integer>
+		<key>waveform</key>
+		<integer>0</integer>
+		<key>gestureWaveforms</key>
+		<dict>
+			<key>spaces</key>
+			<integer>-1</integer>
+			<key>missionControl</key>
+			<integer>-1</integer>
+			<key>twoFingerSwipe</key>
+			<integer>-1</integer>
+			<key>fakeDrag</key>
+			<integer>-1</integer>
+		</dict>
+		<key>gestures</key>
+		<dict>
+			<key>spaces</key>
+			<true/>
+			<key>missionControl</key>
+			<true/>
+			<key>twoFingerSwipe</key>
+			<true/>
+			<key>fakeDrag</key>
+			<true/>
+		</dict>
+	</dict>
 	<key>Remaps</key>
 	<array/>
 	<key>State</key>
@@ -79,7 +110,7 @@
 	<key>Constants</key>
 	<dict>
 		<key>configVersion</key>
-		<integer>24</integer>
+		<integer>26</integer>
 		<key>defaultRemaps</key>
 		<dict>
 			<key>threeButtons</key>

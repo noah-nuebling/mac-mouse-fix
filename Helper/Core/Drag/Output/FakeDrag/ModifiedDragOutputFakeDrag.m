@@ -11,6 +11,7 @@
 #import "ModificationUtility.h"
 #import "SharedUtility.h"
 #import "HelperUtility.h"
+#import "HapticsController.h"
 #import "MFEventTap.h"
 
 @implementation ModifiedDragOutputFakeDrag
@@ -53,6 +54,13 @@ static MFMouseButtonNumber _fakeDragButtonNumber; /// Button number. Only used w
 
 + (void)handleDeactivationWhileInUseWithCancel:(BOOL)cancelation {
     [ModificationUtility postMouseButton:_fakeDragButtonNumber down:NO];
+
+    /// Give haptic feedback for the completed gesture, if the user enabled it for this outcome.
+    ///     `triggerOutcome:` reads config on this run loop and hands the request to the non-blocking
+    ///     HID++ worker. We only do this for the successful end, not for cancels.
+    if (!cancelation) {
+        [HapticsController triggerOutcome:MFHapticsOutcomeFakeDrag];
+    }
 }
 
 + (void)suspend {}

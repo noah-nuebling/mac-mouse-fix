@@ -38,6 +38,7 @@
 #import "SecureStorage.h"
 
 #if IS_HELPER
+    #import "HapticsConfig.h"
     #import "Mac_Mouse_Fix_Helper-Swift.h"
 #elif IS_MAIN_APP
     #import "Mac_Mouse_Fix-Swift.h"
@@ -175,6 +176,7 @@ static void updateDerivedStates(void) {
         [PointerConfig reload];
         [GeneralConfig reload];
         [MenuBarItem reload];
+        [HapticsConfig reload];
 
     #endif
     
@@ -582,6 +584,40 @@ static void _loadAndRepair(void) {
                     removeFromConfig(@"License.licenseReasonCache");
                     
                     currentVersion = 24;
+                } else if (currentVersion == 24) {
+
+                    /// 24 -> 25
+                    ///     (25 will be used in the release after 3.1.0) [Dec 2026]
+
+                    log(Info, "Upgrading configVersion from 24 to 25...");
+
+                    /// Add the new `Haptics` section.
+                    ///     All its values are disabled-by-default, so this doesn't change any behavior
+                    ///     until the user explicitly turns haptic feedback on.
+                    NSObject *haptics = [defaultConfig objectForCoolKeyPath:@"Haptics"];
+                    if (haptics != nil) {
+                        setConfig(@"Haptics", haptics);
+                    } else {
+                        fail("defaultConfig doesn't contain the new Haptics section.");
+                    }
+
+                    currentVersion = 25;
+                } else if (currentVersion == 25) {
+
+                    /// 25 -> 26
+                    ///     (26 will be used in the release after 3.1.0) [Dec 2026]
+
+                    log(Info, "Upgrading configVersion from 25 to 26...");
+
+                    /// Add per-gesture waveform overrides. `-1` means follow `Haptics.waveform`.
+                    NSObject *gestureWaveforms = [defaultConfig objectForCoolKeyPath:@"Haptics.gestureWaveforms"];
+                    if (gestureWaveforms != nil) {
+                        setConfig(@"Haptics.gestureWaveforms", gestureWaveforms);
+                    } else {
+                        fail("defaultConfig doesn't contain Haptics.gestureWaveforms.");
+                    }
+
+                    currentVersion = 26;
                 }
                 /// [Oct 2026], (For the release after 3.1.0) added `License.licenseStateCacheHash_AgainstLicenseKey` and `License.licenseStateCacheHash_AgainstDeviceUID` and removed `License.licenseStateCacheHash`
                 ///     but it doesn't need migration here or a new configVersion

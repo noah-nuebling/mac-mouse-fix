@@ -29,6 +29,7 @@ import Foundation
     
     @IBOutlet weak var scrollEnabledItem: NSMenuItem!
     @IBOutlet weak var buttonsEnabledItem: NSMenuItem!
+    @IBOutlet weak var hapticsEnabledItem: NSMenuItem!
     
     @IBOutlet weak var appCompatItem: NSMenuItem!
     @IBOutlet var appCompatView: NSView!
@@ -59,7 +60,7 @@ import Foundation
         /// Turn off menuItem autoenabling
         ///     So we can control enabling through SwitchMaster
         statusItem?.menu?.autoenablesItems = false
-        
+
         /// Setup group menu item
         /// `.indentationLevel` doesn't work. Do indentation in IB autolayout instead
         appCompatItem.view = appCompatView
@@ -88,6 +89,11 @@ import Foundation
         assertRunLoop(CFRunLoopGetMain())
         instance?.scrollEnabledItem.isEnabled = enable
     }
+
+    @objc static func hapticsSupportDidChange(_ supported: Bool) {
+        assertRunLoop(CFRunLoopGetMain())
+        instance?.hapticsEnabledItem.isHidden = !supported
+    }
     
     static func buttonsItemIsEnabled() -> Bool { /// This is for introspection for debugging SwitchMaster
         assertRunLoop(CFRunLoopGetMain())
@@ -105,8 +111,13 @@ import Foundation
         assertRunLoop(IOThread.runLoop())
 
         let shouldShow = config("General.showMenuBarItem") as? Bool ?? false
+        let hapticsEnabled = config("Haptics.enabled") as? Bool ?? false
+        let hapticsSupported = HapticsController.hasSupportedDevice()
+
         mfrun(CFRunLoopGetMain()) {
             instance?.statusItem?.isVisible = shouldShow
+            instance?.hapticsEnabledItem.isHidden = !hapticsSupported
+            instance?.hapticsEnabledItem.state = hapticsEnabled ? .on : .off
         }
 
         let buttonsKilled = config("General.buttonKillSwitch") as? Bool ?? false
@@ -162,6 +173,16 @@ import Foundation
         let killed = sender.state != .on
         mfrun(IOThread.runLoop()) {
             setConfig("General.buttonKillSwitch", killed as NSObject)
+            commitConfig()
+        }
+    }
+
+    @IBAction func toggleHaptics(_ sender: NSMenuItem) {
+        assertRunLoop(CFRunLoopGetMain())
+        sender.state = sender.state == .on ? .off : .on
+        let enabled = sender.state == .on
+        mfrun(IOThread.runLoop()) {
+            setConfig("Haptics.enabled", enabled as NSObject)
             commitConfig()
         }
     }

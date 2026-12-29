@@ -157,6 +157,20 @@ key: software.inspiration
 comment:
 ```
 
+```
+key: software.haptics
+```
+### Haptics protocol references
+
+Mac Mouse Fix's Logitech MX Master 4 haptics implementation was informed by:
+- [mx-haptics](https://github.com/dwjordan/mx-haptics) - MIT License, Copyright (c) 2026 Dave Jordan.
+- [mx4-sdk](https://github.com/citren0/mx4-sdk) - MIT License, Copyright (c) 2026 citren0.
+
+Their MIT license notices are retained in [ThirdPartyNotices.md]({repo_root}ThirdPartyNotices.md).
+```
+comment:
+```
+
 
 <!--
 

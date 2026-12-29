@@ -81,6 +81,10 @@
 		4F47C11C2C58931B009F6CE7 /* LicenseToasts.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4F47C11B2C58931B009F6CE7 /* LicenseToasts.swift */; };
 		4F47C11E2C58AD2E009F6CE7 /* ToastAndSheetTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4F47C11D2C58AD2E009F6CE7 /* ToastAndSheetTests.swift */; };
 		4F47C11F2C58B321009F6CE7 /* MFMessagePort.m in Sources */ = {isa = PBXBuildFile; fileRef = 4F44FF032606D73D00926A5E /* MFMessagePort.m */; };
+		4F48E00000000000000000A5 /* HIDPPProtocol.m in Sources */ = {isa = PBXBuildFile; fileRef = 4F48E00000000000000000A3 /* HIDPPProtocol.m */; };
+		4F48E00000000000000000B3 /* HapticsConfig.m in Sources */ = {isa = PBXBuildFile; fileRef = 4F48E00000000000000000B2 /* HapticsConfig.m */; };
+		4F48E00000000000000000C4 /* HapticsController.m in Sources */ = {isa = PBXBuildFile; fileRef = 4F48E00000000000000000C3 /* HapticsController.m */; };
+		4F48E00000000000000000D2 /* HapticsTabController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4F48E00000000000000000D1 /* HapticsTabController.swift */; };
 		4F4B5FFA2C67D1BF004051D3 /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 4F4B5FF92C67D1BF004051D3 /* InfoPlist.xcstrings */; };
 		4F4B5FFC2C67D1BF004051D3 /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 4F4B5FFB2C67D1BF004051D3 /* InfoPlist.xcstrings */; };
 		4F4C66172E636584005C2612 /* NSBox+Additions.m in Sources */ = {isa = PBXBuildFile; fileRef = 4F4C66162E636584005C2612 /* NSBox+Additions.m */; };
@@ -729,6 +733,13 @@
 		4F44FF032606D73D00926A5E /* MFMessagePort.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MFMessagePort.m; sourceTree = "<group>"; };
 		4F47C11B2C58931B009F6CE7 /* LicenseToasts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LicenseToasts.swift; sourceTree = "<group>"; };
 		4F47C11D2C58AD2E009F6CE7 /* ToastAndSheetTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ToastAndSheetTests.swift; sourceTree = "<group>"; };
+		4F48E00000000000000000A2 /* HIDPPProtocol.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = HIDPPProtocol.h; sourceTree = "<group>"; };
+		4F48E00000000000000000A3 /* HIDPPProtocol.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = HIDPPProtocol.m; sourceTree = "<group>"; };
+		4F48E00000000000000000B1 /* HapticsConfig.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = HapticsConfig.h; sourceTree = "<group>"; };
+		4F48E00000000000000000B2 /* HapticsConfig.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = HapticsConfig.m; sourceTree = "<group>"; };
+		4F48E00000000000000000C2 /* HapticsController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = HapticsController.h; sourceTree = "<group>"; };
+		4F48E00000000000000000C3 /* HapticsController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = HapticsController.m; sourceTree = "<group>"; };
+		4F48E00000000000000000D1 /* HapticsTabController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HapticsTabController.swift; sourceTree = "<group>"; };
 		4F4B5FF92C67D1BF004051D3 /* InfoPlist.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = InfoPlist.xcstrings; sourceTree = "<group>"; };
 		4F4B5FFB2C67D1BF004051D3 /* InfoPlist.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = InfoPlist.xcstrings; sourceTree = "<group>"; };
 		4F4C66132E6361CC005C2612 /* NSBox+Additions.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "NSBox+Additions.h"; sourceTree = "<group>"; };
@@ -1532,6 +1543,24 @@
 			path = MessagePort;
 			sourceTree = "<group>";
 		};
+		4F48E00000000000000000A1 /* Haptics */ = {
+			isa = PBXGroup;
+			children = (
+				4F48E00000000000000000A2 /* HIDPPProtocol.h */,
+				4F48E00000000000000000A3 /* HIDPPProtocol.m */,
+			);
+			path = Haptics;
+			sourceTree = "<group>";
+		};
+		4F48E00000000000000000C1 /* Haptics */ = {
+			isa = PBXGroup;
+			children = (
+				4F48E00000000000000000C2 /* HapticsController.h */,
+				4F48E00000000000000000C3 /* HapticsController.m */,
+			);
+			path = Haptics;
+			sourceTree = "<group>";
+		};
 		4F4C737A2C4FB04B001D97C3 /* Localization */ = {
 			isa = PBXGroup;
 			children = (
@@ -1777,6 +1806,7 @@
 			isa = PBXGroup;
 			children = (
 				4F909CF628A0C3D2009349A2 /* GeneralTabController.swift */,
+				4F48E00000000000000000D1 /* HapticsTabController.swift */,
 				4F6F67A128A8188000C6C40F /* ButtonTab */,
 				4F909CF728A0C3D2009349A2 /* ScrollTabController.swift */,
 				4F909CF828A0C3D2009349A2 /* PointerTabController.swift */,
@@ -2470,6 +2500,7 @@
 		4FF6652B25F2C7B000689B77 /* Shared */ = {
 			isa = PBXGroup;
 			children = (
+				4F48E00000000000000000A1 /* Haptics */,
 				4FF6653325F2C7B000689B77 /* Constants.h */,
 				4FCEDC91292D765600E7DA2A /* Constants.swift */,
 				4FF50108308B99660080000B /* Threads */,
@@ -2651,6 +2682,8 @@
 		4FF6660C25F2C93A00689B77 /* Config */ = {
 			isa = PBXGroup;
 			children = (
+				4F48E00000000000000000B1 /* HapticsConfig.h */,
+				4F48E00000000000000000B2 /* HapticsConfig.m */,
 				4F67978A2DCFB76100516167 /* DevToggles.h */,
 				4F67978B2DCFB76100516167 /* DevToggles.m */,
 				4FD0A71027B295F600FFCD12 /* GeneralConfig.swift */,
@@ -2670,6 +2703,7 @@
 			isa = PBXGroup;
 			children = (
 				4FD9820C292A9BEE00645FE3 /* Coordinate */,
+				4F48E00000000000000000C1 /* Haptics */,
 				4FF6660C25F2C93A00689B77 /* Config */,
 				4FF6663C25F2C93A00689B77 /* Remap */,
 				4FF6661525F2C93A00689B77 /* Modifiers */,
@@ -3588,6 +3622,7 @@
 				4F09283F28B8101600BDC2FF /* TrialSection.swift in Sources */,
 				4F909D3128A0C3D2009349A2 /* CAAnimation+Extensions.swift in Sources */,
 				4F25079330693264007B537E /* Threads.m in Sources */,
+				4F48E00000000000000000D2 /* HapticsTabController.swift in Sources */,
 				4FA40CFB28A0CCCB00499E53 /* Line.swift in Sources */,
 				4FE40B96283A49DD00880BEF /* SharedUtilitySwift.swift in Sources */,
 				4F909D3828A0C3D2009349A2 /* ReactiveFlags.swift in Sources */,
@@ -3689,6 +3724,9 @@
 				4FFBC5A8266977CA001D389B /* DoubleExponentialSmoother.swift in Sources */,
 				4F85C05528BBE6FA00E96E9C /* TrialSectionManager.swift in Sources */,
 				4F909D4828A0C4C2009349A2 /* Collection+Extensions.swift in Sources */,
+				4F48E00000000000000000A5 /* HIDPPProtocol.m in Sources */,
+				4F48E00000000000000000B3 /* HapticsConfig.m in Sources */,
+				4F48E00000000000000000C4 /* HapticsController.m in Sources */,
 				4FF6669625F2C93A00689B77 /* Actions.m in Sources */,
 				4FA08EE83092367E000DC578 /* SwitchMaster.m in Sources */,
 				4FA625582DA97CCE004F46DA /* MFDataClass.m in Sources */,

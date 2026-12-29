@@ -13,6 +13,7 @@
 #import "MFMessagePort.h"
 #import "DeviceManager.h"
 #import "Config.h"
+#import "HapticsController.h"
 #import "Scroll.h"
 #import "ButtonInputReceiver.h"
 #import "Constants.h"
@@ -203,6 +204,11 @@
             [PointerFreeze load_Manual];
 
             [MenuBarItem load_Manual];
+
+            /// Start the non-blocking HID++ haptics worker.
+            ///     Must come after `[Config load_Manual]` so it can seed its settings, and before
+            ///     `[IOThread start]` so gesture code can call it safely during startup [Dec 2026]
+            [HapticsController load_Manual];
 
             /// Send 'started' message to mainApp
             /// Notes:

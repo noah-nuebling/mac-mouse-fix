@@ -356,6 +356,11 @@ We put this NOTE here, because:
                                 <fragment content="Toolbar &gt; Pointer Tab Button"/>
                             </attributedString>
                         </tabViewItem>
+                        <tabViewItem label="Haptics" identifier="haptics" image="hands.sparkles" catalog="system" id="4FHP-0001-TAB1">
+                            <attributedString key="userComments">
+                                <fragment content="Toolbar &gt; Haptics Tab Button"/>
+                            </attributedString>
+                        </tabViewItem>
                         <tabViewItem label="About" identifier="about" image="info.circle" catalog="system" id="wal-3r-ZZs">
                             <attributedString key="userComments">
                                 <fragment content="Toolbar &gt; About Tab Button"/>
@@ -378,6 +383,7 @@ We put this NOTE here, because:
                         <segue destination="d9S-X9-qM1" kind="relationship" relationship="tabItems" id="rD6-Y3-OVe"/>
                         <segue destination="qcW-e9-BqR" kind="relationship" relationship="tabItems" id="8Vk-gd-khS"/>
                         <segue destination="1dS-BH-DIv" kind="relationship" relationship="tabItems" id="0ZF-Yb-Oso"/>
+                        <segue destination="4FHP-0001-VC01" kind="relationship" relationship="tabItems" id="4FHP-0001-SEG1"/>
                         <segue destination="buH-zX-xXu" kind="relationship" relationship="tabItems" id="LEK-6t-9Lm"/>
                     </connections>
                 </tabViewController>
@@ -2680,6 +2686,22 @@ Also see CFBundleName in InfoPlist.xcstrings.</string>
                 <customObject id="JtQ-5Y-Zck" userLabel="First Responder" customClass="NSResponder" sceneMemberID="firstResponder"/>
             </objects>
             <point key="canvasLocation" x="-844" y="869"/>
+        </scene>
+        <!--Haptics View Controller-->
+        <scene sceneID="4FHP-0001-SC01">
+            <objects>
+                <viewController title="Haptics" showSeguePresentationStyle="single" id="4FHP-0001-VC01" userLabel="Haptics View Controller" customClass="HapticsTabController" customModule="Mac_Mouse_Fix" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" id="4FHP-0001-VIEW">
+                        <rect key="frame" x="0.0" y="0.0" width="350" height="250"/>
+                        <autoresizingMask key="autoresizingMask"/>
+                    </view>
+                    <attributedString key="userComments">
+                        <fragment content="Toolbar &gt; Haptics Tab Title"/>
+                    </attributedString>
+                </viewController>
+                <customObject id="4FHP-0001-FR01" userLabel="First Responder" customClass="NSResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="-284" y="1580"/>
         </scene>
     </scenes>
     <resources>

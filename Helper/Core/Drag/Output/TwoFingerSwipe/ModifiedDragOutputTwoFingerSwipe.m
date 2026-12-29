@@ -14,6 +14,7 @@
 #import "CGSConnection.h"
 #import "PointerFreeze.h"
 #import "ScrollUtility.h"
+#import "HapticsController.h"
 
 ///
 /// - [May 2025] UX Problem: IDA Pro's Graph view is super unresponsive when scrolling it via "Scroll & Navigate".
@@ -248,6 +249,11 @@ static BOOL _smoothingAnimatorShouldStartMomentumScroll = NO;
     else {
 
         /// Handle non-cancelation
+
+        /// Give haptic feedback for the completed gesture, if the user enabled it for this outcome.
+        ///     `triggerOutcome:` reads config on this run loop and hands the request to the
+        ///     non-blocking HID++ worker. We only do this for the successful end, not for cancels.
+        [HapticsController triggerOutcome:MFHapticsOutcomeTwoFingerSwipe];
 
         /// Crash if continuation (below) times out [Oct 2026]
         ///     We added this before 'No more dispatch queues' refactor when this was prone to deadlocks. Now I don't think this can permanently freeze anymore?

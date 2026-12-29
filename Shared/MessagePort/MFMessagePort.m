@@ -45,6 +45,7 @@
 #if IS_HELPER
 #import "Mac_Mouse_Fix_Helper-Swift.h"
 #import "AccessibilityCheck.h"
+#import "HapticsController.h"
 #import "KeyCaptureMode.h"
 #endif
 
@@ -216,6 +217,11 @@ static CFDataRef _Nullable didReceiveMessage(CFMessagePortRef port, SInt32 messa
         }
         xxx(@"helperDisabled") {
             [EnabledState.shared reactToDidBecomeDisabled];
+            [HapticsSupportState.shared setSupported:NO]; /// The helper is no longer available to detect HID++ support.
+        }
+        xxx(@"hapticsSupportChanged") {
+            BOOL supported = [(NSNumber *)payload boolValue];
+            [HapticsSupportState.shared setSupported:supported];
         }
         xxx(@"configFileChanged") {
             [Config loadFileAndUpdateStates];
@@ -267,6 +273,9 @@ static CFDataRef _Nullable didReceiveMessage(CFMessagePortRef port, SInt32 messa
         }
         xxx(@"disableKeyCaptureMode") {
             [KeyCaptureMode disable];
+        }
+        xxx(@"getHapticsSupport") {
+            response = @([HapticsController hasSupportedDevice]);
         }
         xxx(@"getActiveDeviceInfo") {
             

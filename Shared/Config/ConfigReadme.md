@@ -17,3 +17,13 @@ Here, we document, what exactly changed as we increased the configVersion
 
 
     Update: [Jun 7 2025] ... Oup we forgot to ever update this. It's probably better to keep comments like these local to the updating code. 
+
+**24 -> 25**
+
+- Add the new `Haptics` section (copied from `default_config.plist`).
+    - `Haptics.enabled` is `false`, so this migration doesn't change behavior for existing users.
+    - See `Haptics.md` for the related protocol and hardware-verification notes.
+
+**25 -> 26**
+
+- Add `Haptics.gestureWaveforms` with `-1` for every gesture outcome, meaning "use the global `Haptics.waveform`". Existing configs keep their current sound; users can override the waveform per gesture in the Haptics tab.

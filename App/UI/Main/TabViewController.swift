@@ -45,7 +45,7 @@ class TabViewController: NSTabViewController {
     
     // MARK: Constants
     ///     TODO: Think about using validTabs in different places / if using it at all makes sense in the grand architecture
-    private let validTabs = ["general", "buttons", "scrolling", "about"]
+    private let validTabs = ["general", "buttons", "scrolling", "haptics", "about"]
     
     private var window: ResizingTabWindow? {
         if let w = self.tabView.window as? ResizingTabWindow {
@@ -162,6 +162,46 @@ class TabViewController: NSTabViewController {
         #endif
     }
     
+    @objc public func coolShowTab(identifier: String, window w: NSWindow? = nil) {
+
+        /// Show a tab that was previously hidden with `coolHideTab()`
+        ///     NSTabViewController doesn't expose this operation, so we insert the toolbar item at
+        ///     the position implied by the storyboard tab order. AppKit creates the item from the
+        ///     existing tabViewItem.
+
+        /// Get toolbar
+        guard let toolbar = _getToolbar(w) else {
+            assert(false)
+            return
+        }
+
+        /// Nothing to do
+        if _getToolbarItem(NSToolbarItem.Identifier(identifier), toolbar) != nil { return }
+
+        /// Find insertion index
+        let tabOrder = self.tabViewItems.compactMap { $0.identifier as? String }
+        guard let desiredIndex = tabOrder.firstIndex(of: identifier) else {
+            assert(false)
+            return
+        }
+
+        var insertionIndex = toolbar.items.count
+        for (index, item) in toolbar.items.enumerated() {
+            let itemIndex = tabOrder.firstIndex(of: item.itemIdentifier.rawValue)
+            if let itemIndex = itemIndex, itemIndex > desiredIndex {
+                insertionIndex = index
+                break
+            }
+        }
+
+        /// Insert and restore the accessibility identifier used by tests
+        toolbar.insertItem(withItemIdentifier: NSToolbarItem.Identifier(identifier), at: insertionIndex)
+        if let item = _getToolbarItem(NSToolbarItem.Identifier(identifier), toolbar),
+           let itemViewer = _getToolbarItemViewer(item) {
+            itemViewer.setAccessibilityIdentifier(identifier)
+        }
+    }
+
     @objc public func coolHideTab(identifier: String, window w: NSWindow? = nil) {
         
         ///
@@ -174,10 +214,12 @@ class TabViewController: NSTabViewController {
         DDLogDebug("TBS hiding tab \(identifier), windowIsNil: \(w == nil)")
         
         /// Get toolbar & item
-        guard let toolbar = _getToolbar(w),
-              let itemIndex = _getIndexOfToolBarItem(NSToolbarItem.Identifier(identifier), toolbar) else {
-            
+        guard let toolbar = _getToolbar(w) else {
             assert(false)
+            return
+        }
+        guard let itemIndex = _getIndexOfToolBarItem(NSToolbarItem.Identifier(identifier), toolbar) else {
+            /// Dynamic tabs (like Haptics) may already be hidden.
             return
         }
         
@@ -295,15 +337,31 @@ class TabViewController: NSTabViewController {
         coolHideTab(identifier: "initial", window: self.window)
         
         ///
+        /// Show the Haptics tab only when the connected mouse supports it
+        ///     The helper detects feature `0x19B0` and the waveform capability mask, then tells the
+        ///     mainApp through MFMessagePort. We also query once here so reopening the app gets the
+        ///     current state.
+        ///
+
+        let hapticsSupported = HapticsSupportState.shared.refreshFromHelper()
+        updateHapticsTabVisibility(hapticsSupported)
+        HapticsSupportState.shared.signal.observeValues { supported in
+            self.updateHapticsTabVisibility(supported)
+        }
+
+        ///
         /// Switch tab
         ///
-        
+
         var targetID: String?
-        
+
         if let lastID = config("State.autosave_tabID") as! String? {
             targetID = lastID
         }
         var targetIsValid = targetID != nil && validTabs.contains(targetID!)
+        if targetIsValid, targetID == "haptics", !hapticsSupported {
+            targetIsValid = false
+        }
         if targetIsValid {
             let isEnabled = EnabledState.shared.isEnabled()
             if !isEnabled && !alwaysEnabledTabs.contains(targetID!) {
@@ -314,13 +372,13 @@ class TabViewController: NSTabViewController {
             targetID = "general"
         }
         guard let targetID = targetID else { fatalError() }
-        
+
         coolSelectTab(identifier: targetID, window: self.window)
-        
+
         ///
         /// Change to general tab, when app is disabled
         ///
-        
+
         EnabledState.shared.signal.observeValues { isEnabled in
             if !isEnabled {
                 guard let currentTab = self.identifierOfSelectedTab() else { return }
@@ -330,6 +388,24 @@ class TabViewController: NSTabViewController {
                     Timer.mf_scheduledTimer(withTimeInterval: 0.01, mode: .common) { timer in /// Why are we delaying this?
                         self.coolSelectTab(identifier: "general", window: self.window)
                     }
+                }
+            }
+        }
+    }
+
+    // MARK: Haptics tab visibility
+
+    private func updateHapticsTabVisibility(_ isSupported: Bool) {
+
+        if isSupported {
+            coolShowTab(identifier: "haptics", window: self.window)
+        } else {
+            coolHideTab(identifier: "haptics", window: self.window)
+
+            if identifierOfSelectedTab() == "haptics" {
+                assertRunLoop(CFRunLoopGetMain())
+                Timer.mf_scheduledTimer(withTimeInterval: 0.01, mode: .common) { timer in
+                    self.coolSelectTab(identifier: "general", window: self.window)
                 }
             }
         }
@@ -546,6 +622,14 @@ class TabViewController: NSTabViewController {
         /// Get the stored size of the tab we're switching to
         ///     Note: The size of the general tab can change while we're in another tab (if the helper gets disabled), so we're always recalculating its size!
         var size: NSSize? = tabViewSizes[tabViewItem]
+        if size == nil && (tabViewItem.identifier as? String) == "haptics" {
+            /// The Haptics tab is built from plain NSViews. Unlike the storyboard tabs, its root view
+            /// stretches to fill the window when we temporarily enlarge the window to measure it below.
+            /// Use the fitted content size directly instead, so the window doesn't jump to ~100000pt tall.
+            tabViewItem.view?.needsLayout = true
+            tabViewItem.view?.layoutSubtreeIfNeeded()
+            size = tabViewItem.view?.fittingSize
+        }
         if size == nil || (tabViewItem.identifier as? String) == "general" {
             
             /// Manually calculate the size of the tab

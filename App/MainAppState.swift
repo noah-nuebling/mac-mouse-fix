@@ -67,6 +67,51 @@ import ReactiveSwift
     @objc var aboutTabController: AboutTabController? = nil
 }
 
+// MARK: Haptics support state
+
+/// The helper owns the HID++ handshake, so the mainApp learns whether the connected mouse supports
+/// haptics through MFMessagePort. The Haptics tab is only shown for supported devices.
+@objc class HapticsSupportState: NSObject, BindingSource {
+
+    /// Binding source protocol
+    var producer: SignalProducer<Bool, Never> {
+        return signal.producer.prefix(value: latest ?? false)
+    }
+    typealias Error = Never
+    typealias Value = Bool
+
+    /// Declare singleton instance
+    @objc static let shared = HapticsSupportState()
+
+    /// Storage
+    var latest: Bool? = nil
+    let signal: Signal<Bool, Never>
+    let observer: Signal<Bool, Never>.Observer
+
+    /// Init
+    override init() {
+        let (output, input) = Signal<Bool, Never>.pipe()
+        signal = output.skipRepeats()
+        observer = input
+        super.init()
+
+        signal.observeValues { supported in
+            self.latest = supported
+        }
+    }
+
+    /// Main interface
+    @objc func setSupported(_ supported: Bool) {
+        observer.send(value: supported)
+    }
+
+    @objc func refreshFromHelper() -> Bool {
+        let supported = (MFMessagePort.sendMessage("getHapticsSupport", withPayload: nil, waitForReply: true) as? NSNumber)?.boolValue ?? false
+        setSupported(supported)
+        return supported
+    }
+}
+
 // MARK: Helper enabled state
 
 @objc class EnabledState: NSObject, BindingSource {

@@ -14,6 +14,7 @@
                 <outlet property="appCompatItem" destination="MGH-3e-48B" id="ahj-ea-0u2"/>
                 <outlet property="appCompatView" destination="ZfV-T8-S42" id="wjR-ng-Amg"/>
                 <outlet property="buttonsEnabledItem" destination="IsJ-q8-i95" id="D1r-wv-CO6"/>
+                <outlet property="hapticsEnabledItem" destination="4FHP-0001-MENU" id="4FHP-0001-OUT1"/>
                 <outlet property="disableScroll" destination="KQ8-8Q-u6c" id="nAb-Hl-237"/>
                 <outlet property="menu" destination="5Wl-XF-cnf" id="Yr7-cv-QIK"/>
                 <outlet property="scrollEnabledItem" destination="KQ8-8Q-u6c" id="u4c-JB-0AU"/>
@@ -50,6 +51,19 @@
                     </attributedString>
                     <connections>
                         <action selector="disableScroll:" target="-2" id="RgH-C3-jva"/>
+                    </connections>
+                </menuItem>
+                <menuItem title="Haptics" state="off" indentationLevel="1" id="4FHP-0001-MENU">
+                    <imageReference key="image" image="hands.sparkles" catalog="system" symbolScale="default" variableValue="1"/>
+                    <modifierMask key="keyEquivalentModifierMask"/>
+                    <attributedString key="userComments">
+                        <fragment>
+                            <string key="content">This should match the title of the Haptics Tab
+(Search for "Toolbar &gt; Haptics Tab Button")</string>
+                        </fragment>
+                    </attributedString>
+                    <connections>
+                        <action selector="toggleHaptics:" target="-2" id="4FHP-0001-ACT1"/>
                     </connections>
                 </menuItem>
                 <menuItem title="&lt;App Compat hint&gt;" id="JFP-3w-VSr">
@@ -111,6 +125,7 @@
     </objects>
     <resources>
         <image name="arrow.up.and.down" catalog="system" width="11" height="15"/>
+        <image name="hands.sparkles" catalog="system" width="18" height="20"/>
         <image name="rectangle" catalog="system" width="18" height="14"/>
     </resources>
 </document>

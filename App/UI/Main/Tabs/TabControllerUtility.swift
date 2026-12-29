@@ -62,6 +62,25 @@ func applyHardcodedTabWidth(_ tabName: String, _ tabController: NSViewController
                     "it": 340,   /// 350 -> 340 makes text wrapping more aesthetic somehow (even though longer lines than English I think) (Questionable: Buttons tab is really wide by comparison) [Sep 2026]
                     "ar": 280,   /// 350 -> 280. You could go even narrower, but the aspect ratio of the window starts looking more bad [Dec 2026]) (Note: Not sure why we like wrapping for Arabic but not for Chinese? Layout at the narrowest unwrapped width (340) looks a bit weird to me [Dec 2026]) (Counter to making it so narrow: `Buttons` tab is much wider [Dec 2026])
                 ]
+            case "haptics":
+                map = [
+                    "en": 350,
+                    "zh": 320,
+                    "fr": 370,
+                    "de": 350,
+                    "ko": 320,
+                    "pt": 350,
+                    "vi": 350,
+                    "cs": 330,
+                    "tr": 350,
+                    "ru": 360,
+                    "es": 370,
+                    "ja": 330,
+                    "uk": 340,
+                    "nb": 350,
+                    "it": 350,
+                    "ar": 300,
+                ]
             case "scrolling":
                 map = [
                     "en": 340,  /// 340 looks great and is very close to what what our non-semantic linebreaks produced. Being different from general tab makes animation a bit more interesting. [Sep 2025]
