@@ -15,7 +15,7 @@ if [[ "$ROOT" == *"/Library/Mobile Documents/"* ]]; then
     echo "==> Detected iCloud Drive path. Redirecting compilation to ${BUILD_DIR} to avoid NSFileCoordinator deadlocks..."
     rm -rf "$BUILD_DIR"
     mkdir -p "$BUILD_DIR"
-    rsync -a --exclude=".git" --exclude="DerivedData" --exclude="build" --exclude="*.app" --exclude="releases" "$ROOT/" "$BUILD_DIR/"
+    rsync -a --exclude=".git" --exclude="DerivedData" --exclude="build" --exclude="/.build" --exclude="/*.app" --exclude="releases" "$ROOT/" "$BUILD_DIR/"
     ROOT="$BUILD_DIR"
 fi
 cd "$ROOT"
@@ -92,7 +92,7 @@ create_dmg_with_layout() {
 if [[ -n "${BUILD_ARCHS:-}" ]]; then
     read -r -a TARGET_ARCHS <<< "${BUILD_ARCHS}"
 else
-    TARGET_ARCHS=("arm64" "x86_64")
+    TARGET_ARCHS=("universal")
 fi
 
 if [[ "$CONF" == "debug" ]]; then
@@ -128,6 +128,10 @@ for TARGET_ARCH in "${TARGET_ARCHS[@]}"; do
     echo "==> Starting build process for architecture: ${TARGET_ARCH}"
     echo "=================================================="
     
+    XCODE_ARCHS="$TARGET_ARCH"
+    if [[ "$TARGET_ARCH" == universal ]]; then
+        XCODE_ARCHS="arm64 x86_64"
+    fi
     ARCH_APP_BUNDLE="${ROOT}/Mac Mouse Fix_${TARGET_ARCH}.app"
     ARCH_ARCHIVE_PATH="${ROOT}/.build/archive/Mac_Mouse_Fix_${TARGET_ARCH}.xcarchive"
     
@@ -143,7 +147,7 @@ for TARGET_ARCH in "${TARGET_ARCHS[@]}"; do
             -scmProvider xcode \
             MARKETING_VERSION="${MARKETING_VERSION}" \
             CURRENT_PROJECT_VERSION="${BUILD_NUMBER}" \
-            ARCHS="${TARGET_ARCH}" \
+            ARCHS="${XCODE_ARCHS}" \
             COMPILER_INDEX_STORE_ENABLE=NO \
             CODE_SIGN_IDENTITY="${SIGNING_IDENTITY}" \
             DEVELOPMENT_TEAM="${DEVELOPMENT_TEAM}"
@@ -170,7 +174,7 @@ for TARGET_ARCH in "${TARGET_ARCHS[@]}"; do
             -scmProvider xcode \
             MARKETING_VERSION="${MARKETING_VERSION}" \
             CURRENT_PROJECT_VERSION="${BUILD_NUMBER}" \
-            ARCHS="${TARGET_ARCH}" \
+            ARCHS="${XCODE_ARCHS}" \
             CODE_SIGN_IDENTITY="${SIGNING_IDENTITY}" \
             DEVELOPMENT_TEAM="${DEVELOPMENT_TEAM}" \
             SKIP_INSTALL=NO
@@ -188,6 +192,15 @@ for TARGET_ARCH in "${TARGET_ARCHS[@]}"; do
     find -L "${TEMP_SIGN_DIR}/${APP_NAME}" -xattrname com.apple.FinderInfo \
         -exec xattr -d -s com.apple.FinderInfo {} \; \
         -exec xattr -d com.apple.FinderInfo {} \; 2>/dev/null || true
+
+    # A valid outer signature alone does not guarantee Sparkle can relaunch.
+    updater="${TEMP_SIGN_DIR}/${APP_NAME}/Contents/Frameworks/Sparkle.framework/Resources/Autoupdate.app/Contents/MacOS"
+    for executable in Autoupdate fileop; do
+        if [[ ! -x "$updater/$executable" ]]; then
+            echo "Missing Sparkle executable: $updater/$executable" >&2
+            exit 1
+        fi
+    done
 
     if [[ "${SIGNING_IDENTITY}" == "-" ]]; then
         echo "==> Signing app bundle (Ad-hoc) for ${TARGET_ARCH}..."
@@ -214,6 +227,12 @@ for TARGET_ARCH in "${TARGET_ARCHS[@]}"; do
         codesign --verify --strict --verbose=2 "${TEMP_SIGN_DIR}/${APP_NAME}/Contents/Library/LoginItems/Mac Mouse Fix Helper.app"
     fi
 
+    if [[ "$TARGET_ARCH" == universal ]]; then
+        for binary in "MacOS/Mac Mouse Fix" "Library/LoginItems/Mac Mouse Fix Helper.app/Contents/MacOS/Mac Mouse Fix Helper"; do
+            lipo "${TEMP_SIGN_DIR}/${APP_NAME}/Contents/$binary" -verify_arch arm64
+            lipo "${TEMP_SIGN_DIR}/${APP_NAME}/Contents/$binary" -verify_arch x86_64
+        done
+    fi
     rm -rf "${ARCH_APP_BUNDLE}"
     cp -R "${TEMP_SIGN_DIR}/${APP_NAME}" "${ARCH_APP_BUNDLE}"
     rm -rf "${TEMP_SIGN_DIR}"

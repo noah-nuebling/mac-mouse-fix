@@ -14,6 +14,7 @@ import ApplicationServices
 import IOKit
 
 private let kScrollListenerID = "Scroll"
+private let zoomListenerID = "Scroll.ZoomModifiers"
 
 private let eventTapCallback: MFEventTapCallback = { eventType, eventPtr in
     assertRunLoop(IOThread.runLoop())
@@ -38,6 +39,8 @@ public class Scroll: NSObject {
     
     // 动态变量
     private static var _modifications = MFScrollModificationResult(inputMod: kMFScrollInputModificationNone, effectMod: kMFScrollEffectModificationNone)
+    private static let keyboardMask: CGEventFlags = [.maskCommand, .maskControl, .maskAlternate, .maskShift, .maskSecondaryFn]
+    private static var lastWheelFlags: CGEventFlags = []
     private static var _scrollConfig: ScrollConfig?
     private static var _animationParams: MFScrollAnimationCurveParameters?
     private static var _lastScrollAnalysisResult = ScrollAnalysisResult(
@@ -69,6 +72,13 @@ public class Scroll: NSObject {
         MFEventTap.registerListener(kScrollListenerID, forEvents: MFEventType(kMFEventType_ScrollWheel), callback: eventTapCallback)
         MFEventTap.enable(false, forListener: kScrollListenerID)
         
+        // A key release may be the last input, with no wheel tick to stop the animation.
+        MFEventTap.registerListener(zoomListenerID, forEvents: MFEventType(kMFEventType_KeyboardModifier)) { _, ptr in
+            guard let flags = ptr?.pointee?.takeUnretainedValue().flags,
+                  flags.intersection(Scroll.keyboardMask) != Scroll.lastWheelFlags else { return }
+            Scroll.resetState_Unsafe()
+        }
+
         _animator = TouchAnimator(phaseShift: kVBLPhase_DefaultForEventSending, runLoop: IOThread.runLoop(), name: "ScrollAnimator")
         _scrollConfig = nil
     }
@@ -272,7 +282,10 @@ public class Scroll: NSObject {
         
         let firstConsecutive = ScrollAnalyzer.peekIsFirstConsecutiveTick(withTickOccuringAt: tickTS, direction: scrollDirection, config: _scrollConfig!)
         
-        if firstConsecutive {
+        // A modifier transition starts a new gesture even during a continuous wheel burst.
+        let flags = event.flags.intersection(keyboardMask)
+        if firstConsecutive || flags != lastWheelFlags {
+            lastWheelFlags = flags
             TrialCounter.shared.handleUse()
             HelperState.shared.updateActiveDevice(event: event)
             ScrollUtility.updateMouseDidMoveWithEvent(event)
@@ -305,7 +318,7 @@ public class Scroll: NSObject {
         let finalScrollDirection = ScrollUtility.directionForInputAxis(inputAxis,
                                                                        inputDelta: scrollDelta,
                                                                        invertSetting: _scrollConfig!.u_invertDirection,
-                                                                       horizontalModifier: isHorizontalEffect)
+                                                                       horizontalModifier: _modifications.effectMod == kMFScrollEffectModificationHorizontalScroll)
         
         let scrollAnalysisResult = ScrollAnalyzer.update(withTickOccuringAt: tickTS, direction: finalScrollDirection, config: _scrollConfig!)
         _lastScrollAnalysisResult = scrollAnalysisResult
@@ -500,8 +513,18 @@ public class Scroll: NSObject {
             guard let validCurve = c else { return }
             let vector = vectorFromDeltaAndDirection(delta, finalScrollDirection)
             
+            if !isRunning && _modifications.effectMod == kMFScrollEffectModificationZoom {
+                MFEventTap.enable(true, forListener: zoomListenerID)
+            }
             _animator.start(duration: duration, durationInFrames: -1, vector: vector, curve: validCurve) { (distanceDeltaVec, animationPhase, momentumHint) in
                 DDLogDebug("Scroll.swift: in-animator with vec: \(distanceDeltaVec), phase: \(animationPhase), momentum: \(momentumHint)")
+                if _modifications.effectMod == kMFScrollEffectModificationZoom,
+                   animationPhase == kMFAnimationCallbackPhaseEnd ||
+                   animationPhase == kMFAnimationCallbackPhaseCanceled ||
+                   animationPhase == kMFAnimationCallbackPhaseStoppedBeforeStart {
+                    MFEventTap.enable(false, forListener: zoomListenerID)
+                }
+                guard animationPhase != kMFAnimationCallbackPhaseStoppedBeforeStart else { return }
                 let distanceDelta = magnitudeOfVector(distanceDeltaVec)
                 let config = configCopyForBlock
                 
