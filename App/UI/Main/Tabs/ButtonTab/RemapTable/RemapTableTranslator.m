@@ -970,8 +970,9 @@ static NSMenuItem * _Nullable findMenuItemWithEffect(NSMenu *menu, NSDictionary 
         } else {
             @throw [NSException exceptionWithName:@"Invalid click level" reason:@"Modification precondition contains undisplayable click level" userInfo:@{@"Trigger dict containing invalid value": triggerGeneric}];
         }
-        buttonModString = buttonModString.firstCapitalized; /// Capitalize each button mod string.
-        [buttonModifierStrings addObject:buttonModString];
+        // Keep the localized separator on the same line as its button.
+        buttonModString = [buttonModString stringByTrimmingCharactersInSet:NSCharacterSet.whitespaceAndNewlineCharacterSet].firstCapitalized;
+        [buttonModifierStrings addObject:[buttonModString stringByAppendingString:@"\n"]];
     }
     if (buttonModifierStrings.count > 0) {
         btnMod = [buttonModifierStrings componentsJoinedByString:@""];
@@ -986,6 +987,7 @@ static NSMenuItem * _Nullable findMenuItemWithEffect(NSMenu *menu, NSDictionary 
     
     NSNumber *flags = rowDict[kMFRemapsKeyModificationPrecondition][kMFModificationPreconditionKeyKeyboard];
     NSString *kbMod = [UIStrings getKeyboardModifierString:flags.unsignedIntegerValue];
+    if (kbMod.length) kbMod = [kbMod stringByAppendingString:@" "];
     
     ///
     /// Post processing on the substrings
@@ -1019,7 +1021,7 @@ static NSMenuItem * _Nullable findMenuItemWithEffect(NSMenu *menu, NSDictionary 
     /// Join all substrings to get result
     ///
     
-    NSAttributedString *fullTriggerCellString = astringf(@"%@ %@ %@", [kbMod attributed], [btnMod attributed], tr);
+    NSAttributedString *fullTriggerCellString = astringf(@"%@%@%@", [kbMod attributed], [btnMod attributed], tr);
     
     /// Clean up string
     fullTriggerCellString = [fullTriggerCellString attributedStringByTrimmingWhitespace];

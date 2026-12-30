@@ -762,7 +762,10 @@ public class Scroll: NSObject {
                         || bundleID.contains("com.operasoftware.Opera")
                         || bundleID.contains("com.microsoft.edgemac")
                         || bundleID.contains("com.vivaldi.Vivaldi")
-                        || bundleID.contains("com.brave.Browser") {
+                        || bundleID.contains("com.brave.Browser")
+                        // Steam's Chromium store can run in a helper process.
+                        || bundleID == "com.valvesoftware.steam"
+                        || bundleID.hasPrefix("com.valvesoftware.steam.helper") {
                         TouchSimulator.postMagnificationEvent(withMagnification: eventDelta, phase: IOHIDEventPhaseBits(kIOHIDEventPhaseBegan))
                         eventPhase = IOHIDEventPhaseBits(kIOHIDEventPhaseChanged)
                         assert(eventDelta != 0)

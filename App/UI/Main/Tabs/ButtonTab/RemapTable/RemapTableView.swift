@@ -135,7 +135,8 @@ public class RemapTableView: NSTableView {
         self.scrollViewMaxHeightConstraint?.constant = maxH
         
         if heightConstraint == nil {
-            heightConstraint = self.heightAnchor.constraint(equalToConstant: 0)
+            // The first update may already be animated if another tab opened first.
+            heightConstraint = self.heightAnchor.constraint(equalToConstant: scrollH > 0 ? scrollH : frame.height)
             heightConstraint?.priority = .required
             heightConstraint?.isActive = true
         }

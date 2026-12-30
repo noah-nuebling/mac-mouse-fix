@@ -748,8 +748,12 @@ NSMutableDictionary<NSFontDescriptorAttributeName, id> *getIntentionalFontAttrib
     
     NSMutableAttributedString *result = [self mutableCopy];
     
-    /// Add baseAttributes
-    ///     baseAttributes will override current attributes
+    // AppKit's field editor can restore the fallback font over Markdown emphasis.
+    if (baseAttributes[@"NSOriginalFont"]) {
+        NSMutableDictionary *filtered = [baseAttributes mutableCopy];
+        [filtered removeObjectForKey:@"NSOriginalFont"];
+        baseAttributes = filtered;
+    }
     [result addAttributes: baseAttributes range: NSMakeRange(0, result.length)]; /// I observed this *not* override the `NSFont`. Perhaps because the `NSFonts` were `isEqual:`. However this could lead to issues with our `IntentionalFontAttributes` mechanism in edge cases. [Oct 2025]
     
     /// Add original string attributes

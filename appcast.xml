@@ -3,12 +3,12 @@
     <channel>
         <title>Mac Mouse Fix</title>
         <item>
-            <title>3.1.19</title>
-            <pubDate>Wed, 30 Dec 2026 11:54:11 +0800</pubDate>
-            <sparkle:version>24857</sparkle:version>
-            <sparkle:shortVersionString>3.1.19</sparkle:shortVersionString>
+            <title>3.1.20</title>
+            <pubDate>Wed, 30 Dec 2026 16:11:51 +0800</pubDate>
+            <sparkle:version>24858</sparkle:version>
+            <sparkle:shortVersionString>3.1.20</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
-            <enclosure url="https://github.com/ShawnRn/mac-mouse-fix/releases/download/v3.1.19/Mac_Mouse_Fix_3.1.19_universal.zip" type="application/octet-stream" sparkle:os="macos" sparkle:edSignature="JNqfob55OtiI4WoE4ZxQWtkaLL9fBxRh6JzYHJwgbiSnIZuDCO2Wx7rbdbtXJUhjZSZpQTKldzqHNyuKBiMqBg==" length="8589207"/>
+            <enclosure url="https://github.com/ShawnRn/mac-mouse-fix/releases/download/v3.1.20/Mac_Mouse_Fix_3.1.20_universal.zip" type="application/octet-stream" sparkle:os="macos" sparkle:edSignature="zxxj75QJkkns//TzUMemtO/ZrX0tUYlv2uGC3Ih0geIAb9p3b/xddBPowR2judIBukT6M68mJRlNl7nHKoidBw==" length="8588232"/>
         </item>
     </channel>
 </rss>
