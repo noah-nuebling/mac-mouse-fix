@@ -35,6 +35,7 @@
 
 @implementation Device {
     int _nOfButtons;
+    RazerSideButtons *_razerSideButtons;
 }
 
 #pragma mark - Init
@@ -132,8 +133,11 @@
             maxButtonNumber = MAX(maxButtonNumber, buttonNumber);
         }
         
-        /// Store result
-        _nOfButtons = maxButtonNumber;
+        /// Both the button tap and the recommended preset depend on this count.
+#if IS_HELPER
+        _razerSideButtons = [RazerSideButtons sideButtonsForDevice:device opened:(ret == kIOReturnSuccess)];
+#endif
+        _nOfButtons = _razerSideButtons ? 6 : maxButtonNumber;
         
 #if IS_HELPER
         

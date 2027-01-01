@@ -44,6 +44,7 @@
 #import "NSScreen+Additions.h"
 #import "Device.h"
 #import "ButtonModifiers.h"
+#import "RazerBLEBindingConfigurator.h"
 #import "NSString+Additions.h"
 #import "DeviceUID.h"
 #import "MFCoding.h"
