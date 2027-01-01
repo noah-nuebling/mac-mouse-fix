@@ -93,6 +93,10 @@ Cám ơn bạn đã hỗ trợ! :)
 
 Những người đã đóng góp nhiều hơn cả giá thông thường và ủng hộ tôi **ly sữa lắc siêu xịn**.(Và một số tin nhắn để lại) Cám ơn vì đã *ủng hộ tôi hết mình*!
 
+**Tháng 1 2027**
+
+- 🇺🇸&nbsp;James&nbsp;Oliver
+
 **Tháng 12 2026**
 
 - 🇹🇼&nbsp;Joey - "amazing"

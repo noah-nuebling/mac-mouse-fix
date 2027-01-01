@@ -92,6 +92,10 @@ Děkujeme za vaši podporu! :)
 
 Tito lidé utratili mnohem víc, než je standardní cena, a pohostili mě **Neuvěřitelným milkšejkem**. (A někteří mi dokonce zanechali zprávu) Díky za *cukrovou nálož*!
 
+**leden 2027**
+
+- 🇺🇸&nbsp;James&nbsp;Oliver
+
 **prosinec 2026**
 
 - 🇹🇼&nbsp;Joey - "amazing"

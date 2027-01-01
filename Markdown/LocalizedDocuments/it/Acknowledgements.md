@@ -92,6 +92,10 @@ Grazie per il vostro supporto! :)
 
 Queste persone hanno speso molto più del prezzo standard e mi hanno offerto un **Milkshake Incredibile**. (E alcune hanno persino lasciato un messaggio) Grazie per la *scarica di zuccheri*!
 
+**gennaio 2027**
+
+- 🇺🇸&nbsp;James&nbsp;Oliver
+
 **dicembre 2026**
 
 - 🇹🇼&nbsp;Joey - "amazing"

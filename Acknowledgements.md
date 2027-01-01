@@ -92,6 +92,10 @@ Thanks for your support! :)
 
 These people spent a lot more than the standard price and treated me to an **Incredible Milkshake**. (And some even left a message) Thanks for the *sugar rush*!
 
+**January 2027**
+
+- 🇺🇸&nbsp;James&nbsp;Oliver
+
 **December 2026**
 
 - 🇹🇼&nbsp;Joey - "amazing"

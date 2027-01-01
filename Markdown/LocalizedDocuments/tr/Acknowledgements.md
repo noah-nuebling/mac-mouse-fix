@@ -93,6 +93,10 @@ Desteğiniz için teşekkürler! :)
 
 Bu kişiler standart fiyattan çok daha fazlasını harcayarak bana **muhteşem bir Milkshake** ısmarladılar. (Hatta bazıları bir mesaj bile gönderdi!) *Ekstra şeker* için teşekkürler!
 
+**Ocak 2027**
+
+- 🇺🇸&nbsp;James&nbsp;Oliver
+
 **Aralık 2026**
 
 - 🇹🇼&nbsp;Joey - "amazing"

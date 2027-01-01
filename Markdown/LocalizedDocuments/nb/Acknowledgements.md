@@ -92,6 +92,10 @@ Takk for støtten! :)
 
 Disse menneskene brukte mye mer enn standardprisen og spanderte en **fantastisk milkshake** på meg. (Og noen la til og med igjen en beskjed) Takk for *sukkerrushet*!
 
+**januar 2027**
+
+- 🇺🇸&nbsp;James&nbsp;Oliver
+
 **desember 2026**
 
 - 🇹🇼&nbsp;Joey - "amazing"
