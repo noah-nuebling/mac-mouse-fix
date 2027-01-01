@@ -34,6 +34,10 @@
     [MFEventTap setEvents: buttons forListener: kListenerID];
 }
 
++ (BOOL) listensToButton: (MFMouseButtonNumber)button {
+    return ([MFEventTap eventsForListener: kListenerID] & kMFEventType_Button(button - 1)) != 0;
+}
+
 + (NSString *) listenedToEventsDescription {
     return MFEventTypeDescription([MFEventTap eventsForListener: kListenerID]);
 }

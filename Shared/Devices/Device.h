@@ -9,12 +9,18 @@
 
 #import <Foundation/Foundation.h>
 #import <IOKit/hid/IOHIDManager.h>
+#if IS_HELPER
+#import "HiddenSideButtons.h"
+#endif
 
 NS_ASSUME_NONNULL_BEGIN
 
 @interface Device : NSObject
 
 @property (atomic, assign, readonly, nullable) IOHIDDeviceRef iohidDevice;
+#if IS_HELPER
+@property (nonatomic, strong, readonly, nullable) HiddenSideButtons *hiddenSideButtons;
+#endif
 
 + (instancetype)new NS_UNAVAILABLE;
 
