@@ -365,6 +365,11 @@ static NSDictionary *sideButtonActions;
     }
     
 }
+- (BOOL)applicationShouldHandleReopen:(NSApplication *)sender hasVisibleWindows:(BOOL)flag {
+    [MainAppState.shared.window moveToActiveScreenIfNeeded];
+    return YES;
+}
+
 - (NSApplicationTerminateReply)applicationShouldTerminate:(NSApplication *)sender {
     DDLogInfo("Mac Mouse Fix should terminate");
 

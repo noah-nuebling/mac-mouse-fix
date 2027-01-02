@@ -38,6 +38,52 @@ import Cocoa
         }
     }
     
+    // MARK: Placement
+
+    @objc func moveToActiveScreenIfNeeded() {
+        let screens = NSScreen.screens
+        guard let primaryScreen = screens.first else { return }
+
+        // Once this app activates, AppKit can report the display of its own restored window.
+        let activeScreen = !NSApp.isActive && NSScreen.screensHaveSeparateSpaces ? NSScreen.main : frontWindowScreen(in: screens)
+        let pointer = NSEvent.mouseLocation
+        let targetScreen = activeScreen ?? screens.first { $0.frame.contains(pointer) } ?? primaryScreen
+        let visibleFrame = targetScreen.visibleFrame
+        let windowFrame = frame
+        guard !visibleFrame.contains(windowFrame) else { return }
+
+        setFrameOrigin(NSPoint(
+            x: max(visibleFrame.minX, visibleFrame.midX - windowFrame.width / 2),
+            y: min(visibleFrame.maxY - windowFrame.height, visibleFrame.midY - windowFrame.height / 2)
+        ))
+    }
+
+    private func frontWindowScreen(in screens: [NSScreen]) -> NSScreen? {
+        let options: CGWindowListOption = [.optionOnScreenOnly, .excludeDesktopElements]
+        guard let windows = CGWindowListCopyWindowInfo(options, kCGNullWindowID) as? [[String: Any]] else { return nil }
+
+        let ownPID = ProcessInfo.processInfo.processIdentifier
+        let normalLevel = CGWindowLevelForKey(.normalWindow)
+
+        // Quartz lists onscreen windows front to back. Ignore our own windows and non-app overlays.
+        for window in windows {
+            guard let pid = window[kCGWindowOwnerPID as String] as? pid_t, pid != ownPID,
+                  window[kCGWindowLayer as String] as? CGWindowLevel == normalLevel,
+                  let alpha = window[kCGWindowAlpha as String] as? Double, alpha > 0,
+                  NSRunningApplication(processIdentifier: pid)?.activationPolicy == .regular,
+                  let bounds = window[kCGWindowBounds as String] as? [String: Any],
+                  let quartzFrame = CGRect(dictionaryRepresentation: bounds as CFDictionary) else { continue }
+
+            let frame = SharedUtility.quartz(toCocoaScreenSpace: quartzFrame)
+            let overlaps = screens.map { screen in (screen, frame.intersection(screen.frame)) }
+            if let (screen, overlap) = overlaps.max(by: { $0.1.width * $0.1.height < $1.1.width * $1.1.height }),
+               !overlap.isEmpty {
+                return screen
+            }
+        }
+        return nil
+    }
+
     // MARK: Resizing interface
     
     func setFrame(_ newFrame: NSRect, withSpringAnimation animation: CASpringAnimation?) {
