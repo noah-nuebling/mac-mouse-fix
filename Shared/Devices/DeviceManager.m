@@ -287,6 +287,19 @@ static void handleDeviceMatching(void *context, IOReturn result, void *sender, I
         allowNestedReadOrWrite() /// [Sep 2026] SwitchMaster reads our state back (`someDeviceHasScrollWheel`, `maxButtonNumberAmongDevices`, etc.)
         SwitchMaster_AttachedDevicesChanged(_attachedDevices);
 
+        HiddenSideButtons *reader = newDevice.hiddenSideButtons;
+        if (reader) {
+            __weak Device *weakDevice = newDevice;
+            reader.userIsActive = ^{ return HelperState.shared.userIsActive; };
+            reader.handleReleaseOnStop = ^BOOL(NSNumber *button, CGEventRef event) {
+                Device *owner = weakDevice;
+                /// If this button isn't tapped, apps received the down directly and still need the up.
+                if (!owner || ![ButtonInputReceiver listensToButton: button.unsignedIntValue]) return YES;
+                return [Buttons handleInputWithDevice:owner button:button downNotUp:NO event:event] == kMFEventPassThroughApproval;
+            };
+            [reader startOnRunLoop:IOThread.runLoop];
+        }
+
         ///  Notify other objects
         //[Scroll decide];
         //[ButtonInputReceiver decide];
@@ -346,6 +359,10 @@ static void handleDeviceRemoval(void *context, IOReturn result, void *sender, IO
         
     } else {
         
+        /// Finish clicks before detaching their owner or changing the tap mask.
+        allowNestedReadOrWrite() /// Releasing a modifier can make SwitchMaster read our state.
+        [attachedDevice.hiddenSideButtons stop];
+
         /// Remove
         [_attachedDevices removeObject:attachedDevice];
         

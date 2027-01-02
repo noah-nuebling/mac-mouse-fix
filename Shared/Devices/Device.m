@@ -132,8 +132,9 @@
             maxButtonNumber = MAX(maxButtonNumber, buttonNumber);
         }
         
-        /// Store result
-        _nOfButtons = maxButtonNumber;
+        /// Both the button tap and the recommended preset depend on this count.
+        _hiddenSideButtons = [HiddenSideButtons hiddenSideButtonsForDevice:device opened:ret == kIOReturnSuccess];
+        _nOfButtons = _hiddenSideButtons ? 5 : maxButtonNumber;
         
 #if IS_HELPER
         
@@ -277,7 +278,8 @@ static void handleInput(void *context, IOReturn result, void *sender, IOHIDValue
         return NO;
     } else if (other == self) { /// Check for pointer equality
         return YES;
-    } else if (![other isKindOfClass:self.class]) { ///  Check for class equality
+    } else if (![other isMemberOfClass:self.class]) {
+        /// An up already in flight when its sender detaches can arrive as StrangeDevice, which has no IOHIDDevice.
         return NO;
     } else { /// Custom equality logic
         
