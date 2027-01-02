@@ -49,6 +49,7 @@ typedef enum {
 
 + (void)buttonModsChangedTo:(MF_SWIFT_UNBRIDGED(ButtonModifierState))newModifiers NS_REFINED_FOR_SWIFT;
 
++ (BOOL)hasButtonModifiers;
 + (void)handleModificationHasBeenUsed;
 
 + (MFModifierPriority)kbModPriority;

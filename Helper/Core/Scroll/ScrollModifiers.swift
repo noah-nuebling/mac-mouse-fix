@@ -28,8 +28,7 @@ extension MFScrollModificationResult: Hashable {
 
     static var activeModifications = NSDictionary()
     
-    @objc public static func currentModifications(event: CGEvent) -> MFScrollModificationResult {
-        
+    @objc static func currentModifications(event: CGEvent, firstConsecutive: Bool) -> MFScrollModificationResult {
         /// Debug
         
 //        DDLogDebug("ScrollMods being evaluated...")
@@ -59,6 +58,15 @@ extension MFScrollModificationResult: Hashable {
             return result;
         }
         
+        /// Mid-burst we only check for a newly pressed Switch Tabs binding.
+        /// Its feedback is deferred until Scroll has accepted a vertical wheel tick.
+        let effect = modifiedScrollDict[kMFModifiedScrollDictKeyEffectModificationType] as? String
+        if effect == kMFModifiedScrollEffectModificationTypeSwitchTabs {
+            result.effectMod = kMFScrollEffectModificationSwitchTabs
+            return result
+        }
+        guard firstConsecutive else { return emptyResult }
+
         /// Input modification
         
         if let inputModification = modifiedScrollDict[kMFModifiedScrollDictKeyInputModificationType] as? String {
@@ -76,7 +84,7 @@ extension MFScrollModificationResult: Hashable {
         
         /// Effect modification
         
-        if let effectModification = modifiedScrollDict[kMFModifiedScrollDictKeyEffectModificationType] as? String {
+        if let effectModification = effect {
             
             switch effectModification {
                 

@@ -585,6 +585,10 @@ static void _loadAndRepair(void) {
                 }
                 /// [Oct 2026], (For the release after 3.1.0) added `License.licenseStateCacheHash_AgainstLicenseKey` and `License.licenseStateCacheHash_AgainstDeviceUID` and removed `License.licenseStateCacheHash`
                 ///     but it doesn't need migration here or a new configVersion
+                else if (currentVersion == 24) {
+                    /// Older effects tables cannot display Switch Tabs. Existing remaps need no changes.
+                    currentVersion = 25;
+                }
                 else {
 
                     log(Info, "No upgrades from configVersion %d. Target is %d.", currentVersion, targetVersion);

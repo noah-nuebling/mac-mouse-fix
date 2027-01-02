@@ -15255,6 +15255,28 @@
         }
       }
     },
+    "scroll-effect.switch-tabs" : {
+      "comment" : "Click and Scroll action for moving between tabs in the current app.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Switch Tabs"
+          }
+        }
+      }
+    },
+    "scroll-effect.switch-tabs.hint" : {
+      "comment" : "Tooltip describing physical wheel directions. ⌃ means Control and ⇧ means Shift.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scroll up for the previous tab (⌃⇧Tab) or down for the next tab (⌃Tab)."
+          }
+        }
+      }
+    },
     "scroll-effect.zoom" : {
       "comment" : "",
       "localizations" : {

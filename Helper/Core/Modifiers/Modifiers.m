@@ -356,6 +356,10 @@ static NSUInteger flagsFromEvent(CGEventRef _Nullable event) {
     return _modifiers;
 }
 
++ (BOOL)hasButtonModifiers {
+    return _modifiers[kMFModificationPreconditionKeyButtons] != nil;
+}
+
 #pragma mark Handle mod usage
 
 + (void)handleModificationHasBeenUsed {
