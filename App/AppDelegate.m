@@ -126,6 +126,11 @@
         
         NSString *delay = queryItems[@"delay"];
         [HelperServices restartHelperWithDelay:delay.doubleValue];
+
+    } else if ([path isEqual:@"configure-razer-v3x"]) {
+
+        /// Explicitly write the canonical Razer Basilisk V3 X side-button bindings in the mouse's onboard profile.
+        [MFMessagePort sendMessage:@"configureRazerV3X" withPayload:nil waitForReply:NO];
         
     } else {
         DDLogWarn("Received URL with unknown path: %@", address);

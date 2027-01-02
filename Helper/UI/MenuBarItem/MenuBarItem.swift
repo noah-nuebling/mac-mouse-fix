@@ -35,6 +35,9 @@ import Foundation
     
     @IBOutlet weak var appCompatHintItem: NSMenuItem!
     @IBOutlet var appCompatHintView: NSView!
+
+    var razerSetupSeparator: NSMenuItem?
+    var razerSetupItem: NSMenuItem?
     
     // MARK: Init
     
@@ -72,6 +75,20 @@ import Foundation
         
         /// Turn off hint
         menu.removeItem(appCompatHintItem)
+
+        /// Explicit Razer Basilisk V3 X HyperSpeed setup entry.
+        /// Hidden unless a Razer V3 X is actually attached; refreshed from DeviceManager events.
+        let razerSetupItem = NSMenuItem(title: "Configure Razer Basilisk V3 X Side Buttons",
+                                        action: #selector(configureRazerSideButtons(_:)),
+                                        keyEquivalent: "")
+        razerSetupItem.target = self
+        razerSetupItem.isHidden = true
+        let razerSetupSeparator = NSMenuItem.separator()
+        razerSetupSeparator.isHidden = true
+        menu.addItem(razerSetupSeparator)
+        menu.addItem(razerSetupItem)
+        self.razerSetupSeparator = razerSetupSeparator
+        self.razerSetupItem = razerSetupItem
         
         /// Load state
         MenuBarItem.reload()
@@ -96,6 +113,24 @@ import Foundation
     static func scrollItemIsEnabled() -> Bool {
         assertRunLoop(CFRunLoopGetMain())
         return instance?.scrollEnabledItem.isEnabled ?? false
+    }
+
+    /// Only show the Razer-specific setup entry while a Razer Basilisk V3 X HyperSpeed is attached.
+    /// Must be called on the event tap run loop (same run loop as DeviceManager state).
+    @objc static func updateRazerSetupItemVisibility() {
+        assertRunLoop(IOThread.runLoop())
+        var hasRazerV3X = false
+        for case let device as Device in DeviceManager.attachedDevices {
+            if device.razerSideButtons != nil {
+                hasRazerV3X = true
+                break
+            }
+        }
+        let visible = hasRazerV3X
+        mfrun(CFRunLoopGetMain()) {
+            instance?.razerSetupSeparator?.isHidden = !visible
+            instance?.razerSetupItem?.isHidden = !visible
+        }
     }
     
     // MARK: Reload
@@ -131,6 +166,8 @@ import Foundation
                 commitConfig()
             }
         }
+
+        MenuBarItem.updateRazerSetupItemVisibility()
     }
     
     // MARK: IBActions
@@ -163,6 +200,17 @@ import Foundation
         mfrun(IOThread.runLoop()) {
             setConfig("General.buttonKillSwitch", killed as NSObject)
             commitConfig()
+        }
+    }
+
+    @IBAction func configureRazerSideButtons(_ sender: Any) {
+        RazerBLEBindingConfigurator.shared().configureV3XSideButtons { success, message in
+            let alert = NSAlert()
+            alert.alertStyle = success ? .informational : .warning
+            alert.messageText = success ? "Razer Basilisk V3 X Side Buttons Configured" : "Could not Configure Razer Basilisk V3 X Side Buttons"
+            alert.informativeText = message
+            alert.addButton(withTitle: "OK")
+            alert.runModal()
         }
     }
     

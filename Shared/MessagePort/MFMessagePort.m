@@ -28,6 +28,10 @@
 ///             https://dennisbabkin.com/blog/?t=interprocess-communication-using-mach-messages-for-macos
 
 #import "MFMessagePort.h"
+#if IS_HELPER
+#import "DeviceManager.h"
+#import "RazerBLEBindingConfigurator.h"
+#endif
 #import <Cocoa/Cocoa.h>
 #import "Constants.h"
 #import "SharedUtility.h"
@@ -267,6 +271,21 @@ static CFDataRef _Nullable didReceiveMessage(CFMessagePortRef port, SInt32 messa
         }
         xxx(@"disableKeyCaptureMode") {
             [KeyCaptureMode disable];
+        }
+        xxx(@"configureRazerV3X") {
+            /// Explicit, user-triggered write of the canonical Razer V3 X side-button bindings over BLE.
+            /// Ignore the request unless a supported Razer mouse is actually attached.
+            BOOL hasRazerV3X = NO;
+            for (Device *device in DeviceManager.attachedDevices) {
+                if (device.razerSideButtons != nil) { hasRazerV3X = YES; break; }
+            }
+            if (!hasRazerV3X) {
+                DDLogInfo("Ignoring configureRazerV3X: no Razer Basilisk V3 X HyperSpeed attached");
+            } else {
+                [[RazerBLEBindingConfigurator shared] configureV3XSideButtonsWithCompletion:^(BOOL success, NSString *message) {
+                    DDLogInfo("Razer V3 X side-button configuration: %@", message);
+                }];
+            }
         }
         xxx(@"getActiveDeviceInfo") {
             
