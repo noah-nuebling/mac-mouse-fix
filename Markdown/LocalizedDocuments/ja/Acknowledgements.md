@@ -94,6 +94,7 @@ Mac Mouse Fixを世界中の人々に届けていただき、ありがとうご�
 
 **1月 2027**
 
+- 🇨🇭&nbsp;Milos&nbsp;Mirkovic
 - 🇺🇸&nbsp;James&nbsp;Oliver
 
 **12月 2026**

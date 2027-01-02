@@ -94,6 +94,7 @@ Diese Leute haben viel mehr als den Standardpreis ausgegeben und mir einen **ung
 
 **Januar 2027**
 
+- 🇨🇭&nbsp;Milos&nbsp;Mirkovic
 - 🇺🇸&nbsp;James&nbsp;Oliver
 
 **Dezember 2026**

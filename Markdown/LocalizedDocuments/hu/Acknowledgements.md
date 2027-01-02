@@ -100,6 +100,7 @@ These people spent a lot more than the standard price and treated me to an **Inc
 
 **január 2027**
 
+- 🇨🇭&nbsp;Milos&nbsp;Mirkovic
 - 🇺🇸&nbsp;James&nbsp;Oliver
 
 **december 2026**
